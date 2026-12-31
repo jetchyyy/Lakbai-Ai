@@ -1,0 +1,242 @@
+# Used ideas: HEMA (Hematology)
+
+- hema-001: CLSI GP41 venous order of draw (blood culture -> citrate -> serum -> EDTA)
+- hema-002: Discard tube before light blue citrate when using winged infusion set (9:1 ratio)
+- hema-003: CLSI GP41 skin puncture order of draw (EDTA first when no blood gas)
+- hema-004: Immediate post-venipuncture direct pressure with dry gauze
+- hema-005: Gentle 8-10 inversions of K2EDTA tube to prevent microclots and hemolysis
+- hema-006: Safety shield engagement and yellow puncture-proof sharps bin (DOH HCWM4)
+- hema-007: Prolonged direct pressure for anticoagulated patient with continued oozing
+- hema-008: Wet alcohol at puncture site causing artifactual hemolysis and stinging
+- hema-009: Median cubital vein as first choice in antecubital fossa
+- hema-010: Basilic vein as last antecubital choice due to brachial artery/median nerve proximity
+- hema-011: Cephalic vein as second antecubital choice
+- hema-012: Hematoma management (release tourniquet, remove needle, firm direct pressure)
+- hema-013: Nerve contact/injury (radiating electric pain -> terminate draw immediately)
+- hema-014: Diagnostic sensitivity calculation (D-dimer vs ultrasonography)
+- hema-015: Diagnostic specificity calculation (immature granulocyte flag)
+- hema-016: Positive predictive value (PPV) calculation (HIT ELISA)
+- hema-017: Negative predictive value (NPV) calculation (sickle solubility screen)
+- hema-018: Diagnostic efficiency calculation (malaria smear protocol)
+- hema-019: Underfilled 3.2% sodium citrate tube (<90% fill) rejection
+- hema-020: Citrate volume adjustment for polycythemia (Hct >55%)
+- hema-021: Delta check failure on MCV/Hb indicating specimen misidentification
+- hema-022: Smear review for platelet clumping before releasing critical low platelet count
+- hema-023: Critical value telephone read-back and LIS documentation protocol
+- hema-024: RA 10173 confidentiality for flow cytometry results over telephone
+- hema-025: Electrical impedance (Coulter) pulse height proportional to cell volume
+- hema-026: Flow cytometry side scatter (SSC) reflects internal granularity/complexity
+- hema-027: Cyanmethemoglobin (Drabkin's) method measured at 540 nm
+- hema-028: Flow cytometry immunophenotyping with fluorochrome-labeled CD antibodies
+- hema-029: FISH detection of rearrangements in non-dividing interphase cells
+- hema-030: RT-qPCR sensitivity for BCR::ABL1 minimal residual disease monitoring
+- hema-031: Automated reticulocyte fluorescent dyes staining residual ribosomal RNA
+- hema-032: Immersion oil refractive index matching on 100x objective
+- hema-033: Westergren ESR reading from top of plasma meniscus to red cell column at 1 hour
+- hema-034: Wedge blood smear monolayer zone selection for differential and RBC morphology
+- hema-035: Manual WBC hemacytometer count calculation (1:20 dilution, 4 corner squares)
+- hema-036: Manual RBC hemacytometer count calculation (1:200 dilution, 5 small squares)
+- hema-037: Manual platelet hemacytometer count calculation (1:100 dilution, central 1 mm2)
+- hema-038: Inadequate microhematocrit centrifugation causing trapped plasma and falsely high Hct
+- hema-039: Acidic buffer (<6.4) or over-washing causing pink RBCs and pale nuclei
+- hema-040: Manual reticulocyte count calculation using Miller ocular disc (9:1 ratio)
+- hema-041: Corrected WBC count for 20 nRBCs per 100 WBCs
+- hema-042: Corrected reticulocyte count (CRC) for Hct 25%
+- hema-043: Reticulocyte production index (RPI) with 2.0-day maturation factor
+- hema-044: Absolute reticulocyte count from RBC and reticulocyte percentage
+- hema-045: Microscopy figure — Howell-Jolly body post-splenectomy
+- hema-046: Microscopy figure — schistocyte in prosthetic heart valve hemolysis
+- hema-047: Increased osmotic fragility in hereditary spherocytosis
+- hema-048: Kleihauer-Betke acid elution test staining HbF bright pink
+- hema-049: Microscopy figure — teardrop cell (dacrocyte) in primary myelofibrosis
+- hema-050: nRBC resistance to 2% acetic acid inflating manual WBC count
+- hema-051: Daily analyzer background count before patient testing
+- hema-052: Partial aperture clog signs (prolonged count time, erratic pulses, low counts)
+- hema-053: Calibration (accuracy vs reference) vs internal QC (daily precision)
+- hema-054: Plot figure — Levey-Jennings 1_3s Westgard rule violation
+- hema-055: Plot figure — Levey-Jennings 4_1s Westgard rule violation
+- hema-056: Bull's moving average (XB) on 20-patient batches of RBC indices
+- hema-057: Rule of Three validity limited to normocytic, normochromic RBCs
+- hema-058: Hydrodynamic focusing with sheath fluid preventing coincidence
+- hema-059: Carryover check (high sample followed by three low/blank runs)
+- hema-060: Manual peripheral smear review required for Blasts/IG suspect flag
+- hema-061: MCV calculation from Hct and RBC
+- hema-062: MCH calculation from Hb and RBC
+- hema-063: MCHC calculation from Hb and Hct
+- hema-064: Chart figure — cold agglutinin spurious MCHC/MCV resolved by 37C warming
+- hema-065: Lipemia spurious Hb/MCHC resolved by saline plasma replacement
+- hema-066: Schistocytes/microspherocytes falsely elevating impedance platelet count
+- hema-067: Cryoglobulins causing spurious leukocytosis resolved by 37C warming
+- hema-068: RDW distinguishing iron deficiency (high RDW) from beta-thalassemia trait (normal RDW)
+- hema-069: Elevated MPV in ITP reflecting large young marrow platelets
+- hema-070: Reticulocyte hemoglobin content (CHr/Ret-He) for early functional iron deficiency
+- hema-071: Elevated immature platelet fraction (IPF) signaling marrow megakaryocytic recovery
+- hema-072: MPO deficiency causing false neutropenia and elevated LUC on peroxidase analyzers
+- hema-073: Prolonged EDTA storage (>24h) swelling RBCs (high MCV, low MCHC)
+- hema-074: Severe hyperglycemia (>600 mg/dL) causing osmotic RBC swelling in isotonic diluent
+- hema-075: Automated ESR validation spanning normal, high, and anemic specimens
+- hema-076: Electromechanical clot detection bypassing icteric/lipemic optical interference
+- hema-077: New thromboplastin lot MNPT and ISI verification before clinical use
+- hema-078: Automated slide stainer buffer pH 6.4-6.8 maintenance
+- hema-079: AMR linearity/calibration verification after laser replacement
+- hema-080: Auto-verification holding high MCHC and dimorphic RBC flag for manual review
+- hema-081: Chart figure — extreme leukocytosis (145 x 10^9/L) causing spurious Hb/MCHC
+- hema-082: Plot figure — two-level Levey-Jennings 2_2s across-materials systematic error
+- hema-083: Myeloperoxidase (MPO) cytochemical stain distinguishing AML from ALL
+- hema-084: Nonspecific esterase inhibited by NaF identifying monocytic lineage (M5)
+- hema-085: LAP score low in CML vs elevated in bacterial leukemoid reaction
+- hema-086: TRAP cytochemical positivity in hairy cell leukemia
+- hema-087: Prussian blue (Perl's) stain for ferric iron and ring sideroblasts
+- hema-088: Alkaline cellulose acetate electrophoresis co-migration of Hb S, D, and G
+- hema-089: Citrate agar acid electrophoresis (pH 6.0-6.2) separating Hb S from D/G
+- hema-090: Flow cytometry CD55/CD59 deficiency in PNH
+- hema-091: Flow cytometry CD19+/CD20dim/CD5+/CD23+/FMC7- immunophenotype of CLL
+- hema-092: t(15;17)(q24;q21) PML::RARA in APL (FAB M3 / WHO APL)
+- hema-093: Chart figure — beta-thalassemia major (Hb A 0%, Hb F 96.5%, microcytic anemia)
+- hema-094: JAK2 V617F mutation in >95% of polycythemia vera
+- hema-095: Dithionite sickle solubility test cannot distinguish Hb AS from Hb SS
+- hema-096: Ham's acidified serum test activating alternative complement pathway in PNH
+- hema-097: PAS block positivity in ALL vs diffuse/granular positivity in M6 erythroblasts
+- hema-098: Chart figure — flow cytometry AML profile (CD34+/HLA-DR+/CD13+/CD33+/CD117+/MPO+)
+- hema-099: Hb C-Harlem positive sickle solubility with band in Hb C position
+- hema-100: Chronic-phase CML diagnosis (low LAP, basophilia, t(9;22) BCR::ABL1, 1% blasts)
+- hema-101: Aberrant CD19/CD56 in t(8;21) AML vs MPAL under WHO criteria
+- hema-102: Erythrocyte biconcave disc and spectrin-actin cytoskeleton function
+- hema-103: Megakaryocyte endomitosis producing polyploid multilobed nuclei
+- hema-104: Ontogeny of hematopoiesis (yolk sac -> fetal liver/spleen -> bone marrow)
+- hema-105: Hematopoietic stem cell immunophenotype (CD34+, CD38-, Lin-)
+- hema-106: Common myeloid progenitor (CMP/CFU-GEMM) vs common lymphoid progenitor
+- hema-107: Renal peritubular interstitial cells as primary site of EPO synthesis
+- hema-108: Thrombopoietin (TPO) acting via c-Mpl receptor on megakaryocytes/platelets
+- hema-109: Decreased cell diameter and N:C ratio during normal blood cell maturation
+- hema-110: Chromatin condensation from fine euchromatin to coarse heterochromatin
+- hema-111: Nucleoli fading and disappearing with maturation
+- hema-112: Cytoplasmic basophilia fading as ribosomal RNA declines and Hb/granules rise
+- hema-113: Primary granules at promyelocyte stage; secondary granules at myelocyte stage
+- hema-114: Polychromatophilic normoblast (rubricyte) as last mitotic erythroid stage
+- hema-115: Orthochromic normoblast (metarubricyte) pyknotic ink-black nucleus and pink cytoplasm
+- hema-116: Embden-Meyerhof anaerobic glycolysis generating ~90% of RBC ATP
+- hema-117: Hexose monophosphate shunt (G6PD -> NADPH -> reduced glutathione)
+- hema-118: Methemoglobin reductase (NADH-cytochrome b5 reductase) reducing Fe3+ to Fe2+
+- hema-119: Extravascular RBC destruction recycling iron to transferrin and heme to bilirubin
+- hema-120: Elevated 2,3-BPG shifting oxygen dissociation curve right to unload O2
+- hema-121: Transferrin saturation calculation from serum iron and TIBC
+- hema-122: Chart figure — anemia of chronic inflammation iron panel (low Fe, low TIBC, normal/high ferritin)
+- hema-123: Hepcidin binding and degrading ferroportin on enterocytes and macrophages
+- hema-124: ALA synthase with vitamin B6 as rate-limiting step of heme synthesis
+- hema-125: Adult Hb A (alpha2beta2, 96-98%) globin tetramer composition
+- hema-126: Myelocyte as last mitotic stage in granulopoiesis
+- hema-127: Eosinophil bilobed nucleus and bright orange granules with major basic protein
+- hema-128: Basophil FceRI IgE receptors and water-soluble purple-black histamine granules
+- hema-129: Monocyte kidney-shaped nucleus and ground-glass blue-gray cytoplasm
+- hema-130: Natural killer (NK) cell CD16+/CD56+ innate cytotoxicity
+- hema-131: Neutrophil NADPH oxidase respiratory burst generating superoxide
+- hema-132: Beta2 integrins (CD11b/CD18) binding ICAM-1 for firm endothelial arrest
+- hema-133: Exercise-induced demargination shifting marginating neutrophils into circulating pool
+- hema-134: Corticosteroid-induced neutrophilia (reduced tissue egress, marrow release, demargination)
+- hema-135: Intravascular neutrophil half-life of 6-8 hours before tissue migration
+- hema-136: Bone marrow post-mitotic neutrophil storage pool (10-15x circulating pool)
+- hema-137: Continuous lymphocyte recirculation between blood, lymphatics, and lymphoid organs
+- hema-138: Platelet GPIIb/IIIa binding fibrinogen for aggregation
+- hema-139: Platelet dense (delta) granules storing ADP, ATP, calcium, and serotonin
+- hema-140: Platelet dense tubular system (DTS) as calcium store and COX-1 TXA2 site
+- hema-141: Demarcation membrane system (DMS) subdividing megakaryocyte cytoplasm
+- hema-142: Normal splenic platelet pool (~30%) in equilibrium with circulating pool
+- hema-143: Normal circulating platelet lifespan of 8 to 10 days
+- hema-144: Circumferential microtubule coil and actin-myosin filaments in sol-gel zone
+- hema-145: High-shear platelet adhesion via vWF bridging collagen to GPIb/IX/V
+- hema-146: Platelet activation shape change to spiny spheres with filopodia
+- hema-147: Aspirin irreversible COX-1 acetylation lasting 8-10 days in anucleate platelets
+- hema-148: Scramblase phosphatidylserine exposure supporting tenase and prothrombinase assembly
+- hema-149: P2Y12 ADP receptor amplifying sustained GPIIb/IIIa aggregation
+- hema-150: Microscopy figure — spherocyte in hereditary spherocytosis (high MCHC)
+- hema-151: Microscopy figure — target cell (codocyte) in Hb C disease and liver disease
+- hema-152: Microscopy figure — burr cell (echinocyte) in uremia
+- hema-153: Microscopy figure — acanthocyte (spur cell) in abetalipoproteinemia
+- hema-154: Microscopy figure — basophilic stippling in lead poisoning
+- hema-155: Microscopy figure — Pappenheimer bodies (iron granules) in sideroblastic anemia
+- hema-156: Peripheral smear platelet estimate calculation (14/OIF x 20 x 10^9/L)
+- hema-157: Microscopy figure — stomatocyte in Rh-null disease
+- hema-158: Chart figure — megaloblastic anemia pancytopenia, high MCV, hypersegmented neutrophils
+- hema-159: Saline wet prep dispersing rouleaux stacks while true agglutinates persist
+- hema-160: Congenital Pelger-Huet anomaly vs acquired pseudo-Pelger-Huet in MDS
+- hema-161: Microscopy figure — sickle cell (drepanocyte) in vaso-occlusive crisis
+- hema-162: Absolute neutrophil count (ANC) calculation including segs + bands
+- hema-163: Absolute lymphocyte count (ALC) calculation
+- hema-164: Mentzer index (MCV/RBC) calculation favoring thalassemia trait (<13)
+- hema-165: Bimodal RBC volume histogram in transfused iron deficiency anemia
+- hema-166: Platelet histogram failing to return to baseline at 20 fL (giant platelets/microcytes)
+- hema-167: Chart figure — beta-thalassemia minor CBC (low MCV, high-normal RBC, normal RDW)
+- hema-168: Chart figure — thrombotic microangiopathy (TTP/HUS: schistocytes, low plt, DAT-)
+- hema-169: Direct antiglobulin test (DAT) distinguishing warm AIHA from hereditary spherocytosis
+- hema-170: Reactive Downey type II lymphocytes vs ALL lymphoblasts
+- hema-171: Polycythemia vera (low EPO, JAK2+, panmyelosis) vs secondary erythrocytosis (high EPO)
+- hema-172: Initial anemia work-up (CBC with indices, reticulocyte count, peripheral smear)
+- hema-173: Delaying quantitative G6PD assay after acute hemolytic crisis due to reticulocyte elevation
+- hema-174: Intravascular hemolysis panel (undetectable haptoglobin, hemoglobinuria, hemosiderinuria)
+- hema-175: Alpha-thalassemia trait (normal Hb A2) vs beta-thalassemia minor (elevated Hb A2)
+- hema-176: Elevated methylmalonic acid (MMA) + homocysteine confirming vitamin B12 deficiency
+- hema-177: Aplastic anemia (pancytopenia, reticulocytopenia, hypocellular fatty marrow)
+- hema-178: Sideroblastic anemia (dimorphic smear, Pappenheimer bodies, >=15% ring sideroblasts)
+- hema-179: Acute leukemia work-up (marrow blasts, flow cytometry, cytogenetics/molecular)
+- hema-180: EBV infectious mononucleosis (>=50% lymphs, >=10% Downey cells, positive heterophile)
+- hema-181: Chediak-Higashi syndrome giant fused azurophilic granules and albinism
+- hema-182: Leukocyte adhesion deficiency type 1 (LAD-1, absent CD18, neutrophilia without pus)
+- hema-183: May-Hegglin anomaly (Dohle-like inclusions + giant platelets) vs toxic sepsis
+- hema-184: AML M4Eo inv(16) CBFB::MYH11 with abnormal basophilic-granule eosinophils
+- hema-185: Waldenstrom macroglobulinemia (IgM, lymphoplasmacytic, hyperviscosity, no lytic lesions)
+- hema-186: Smear review for platelet clumping as first step in unexpected thrombocytopenia
+- hema-187: Light transmission platelet aggregometry (LTA) measuring PRP transmittance increase
+- hema-188: Chart figure — Bernard-Soulier syndrome (giant platelets, absent ristocetin without plasma correction)
+- hema-189: Chart figure — Glanzmann thrombasthenia (absent ADP/collagen/epi/AA, normal ristocetin)
+- hema-190: Heparin-induced thrombocytopenia (HIT: >50% drop, thrombosis, anti-PF4/SRA)
+- hema-191: Essential thrombocythemia (CALR+, giant platelets, splenomegaly) vs reactive thrombocytosis
+- hema-192: von Willebrand disease (low FVIII, prolonged aPTT, RIPA corrects with normal plasma)
+- hema-193: Vitamin K-dependent procoagulants (Factors II, VII, IX, X)
+- hema-194: Contact activation group (Factor XII, XI, prekallikrein, HMWK)
+- hema-195: Fibrinogen group consumed during clotting (Factors I, V, VIII, XIII)
+- hema-196: Factor XIIIa covalent cross-linking rendering fibrin clot insoluble in 5M urea
+- hema-197: Extrinsic pathway initiation by Tissue Factor + Factor VIIa + Ca2+
+- hema-198: Prothrombinase complex (Xa-Va-PL-Ca2+) cleaving prothrombin to thrombin
+- hema-199: Plasmin cleaving cross-linked fibrin into D-dimers
+- hema-200: Activated Protein C with Protein S inactivating Factors Va and VIIIa
+- hema-201: Heparin conformational activation of antithrombin (>1000-fold)
+- hema-202: TFPI forming quaternary complex with FXa to inhibit TF-FVIIa
+- hema-203: Why Factor XII deficiency prolongs aPTT without clinical bleeding
+- hema-204: Short half-life of Factor VII (4-6 h) causing early PT/INR prolongation
+- hema-205: Chart figure — intrinsic factor deficiency (immediate & incubated mix correct)
+- hema-206: Chart figure — time/temp-dependent FVIII inhibitor (immediate corrects, 2h mix prolongs)
+- hema-207: Factor XIII deficiency detected by 5M urea clot solubility test
+- hema-208: Isolated prolonged PT correcting on 1:1 mix indicating Factor VII deficiency
+- hema-209: INR calculation (PT 24.0, MNPT 12.0, ISI 1.25)
+- hema-210: ISTH criteria for lupus anticoagulant (prolonged PL test, no mix correction, high-PL correction)
+- hema-211: Factor V Leiden (R506Q) causing APC resistance
+- hema-212: Avoiding Protein C/S testing during warfarin therapy
+- hema-213: Prothrombin G20210A mutation diagnosed by PCR (normal PT/aPTT)
+- hema-214: Negative D-dimer excluding acute VTE in low pretest probability
+- hema-215: Prothrombin time (PT) evaluating extrinsic (VII) and common pathways
+- hema-216: aPTT evaluating intrinsic (XII, XI, IX, VIII) and common pathways
+- hema-217: Reptilase time unaffected by unfractionated heparin unlike thrombin time
+- hema-218: INR calculation with sub-1.0 ISI (PT 44.0, MNPT 11.0, ISI 0.80)
+- hema-219: Chart figure — heparin contamination (prolonged aPTT/TT, normal PT/Reptilase/fibrinogen)
+- hema-220: Chromogenic anti-Xa assay for monitoring LMWH or UFH with lupus anticoagulant
+- hema-221: Clauss fibrinogen assay with excess thrombin on diluted plasma
+- hema-222: Bethesda assay quantifying Factor VIII inhibitor titer (50% neutralization at 2h/37C)
+- hema-223: Double centrifugation for PPP (<10 x 10^9/L platelets) before freezing LA samples
+- hema-224: Avoiding refrigeration of uncentrifuged citrate blood (cold activation of Factor VII)
+- hema-225: Rosner index calculation for 1:1 mixing study
+- hema-226: CLSI H21-A5 citrate volume adjustment calculation for Hct 64%
+- hema-227: Chart figure — common pathway factor deficiency (X/V/II: prolonged PT/aPTT correcting, normal TT)
+- hema-228: Chart figure — lupus anticoagulant (prolonged aPTT/dRVVT, no mix correction, high-PL confirm)
+- hema-229: Chart figure — acute DIC (low plts, prolonged PT/aPTT, low fibrinogen, high D-dimer, schistocytes)
+- hema-230: Factor VIII normal/high in liver disease vs low in acute DIC
+- hema-231: Factor V normal in vitamin K deficiency vs decreased in hepatocellular failure
+- hema-232: Primary hyperfibrinolysis (high FDPs, normal platelets/D-dimer) vs DIC
+- hema-233: Hemophilia A/B (hemarthroses, isolated prolonged aPTT correcting on mix, normal vWF/RIPA)
+- hema-234: Acquired von Willebrand syndrome in aortic stenosis (Heyde syndrome shear cleavage)
+- hema-235: TTP severe ADAMTS13 deficiency (<10%) with normal PT/aPTT and schistocytes
+- hema-236: Dabigatran prolonging TT and aPTT while leaving Reptilase time normal
+- hema-237: Dysfibrinogenemia (low Clauss activity, normal immunologic antigen, prolonged TT/Reptilase)
+- hema-238: Massive transfusion dilutional coagulopathy and citrate-induced hypocalcemia
+- hema-239: Factor VIII inhibitor (bleeding, low FVIII, normal dRVVT) vs lupus anticoagulant (thrombosis, normalizes dRVVT)
+- hema-240: Selective vitamin K-dependent factor reduction (II, VII, IX, X) with normal Factor V
