@@ -140,3 +140,23 @@
 - bbsr-138: DTT cleaves IgM pentamer disulfide bonds while sparing IgG
 - bbsr-139: Postzone (antigen excess) forms small soluble complexes instead of lattice
 - bbsr-140: Avidity (multivalent IgM 10 sites) vs single-site affinity
+- bbsr-141: Mancini endpoint RID (diameter squared vs concentration)
+- bbsr-142: Ouchterlony partial identity (fused arc with spur pointing from extra epitope)
+- bbsr-143: Nephelometry (angled light scatter) vs turbidimetry (reduced transmission)
+- bbsr-144: Competitive ELISA inverse relationship (high antigen -> low absorbance)
+- bbsr-145: Hemagglutination inhibition (HAI) positive result = absence of agglutination
+- bbsr-146: Flow cytometry CD3+ CD4+ helper T-cell quadrant (upper right)
+- bbsr-147: IFA PBS wash removes unbound IgG that would neutralize FITC conjugate
+- bbsr-148: One-step sandwich CMIA high-dose hook effect resolved by 1:100 dilution
+- bbsr-149: Cytokine pleiotropy (one cytokine acting on multiple target cell types)
+- bbsr-150: Autocrine cytokine signaling (e.g., IL-2 acting on secreting T cell)
+- bbsr-151: Proinflammatory macrophage triad (IL-1beta, TNF-alpha, IL-6)
+- bbsr-152: IFN-gamma activates macrophages against intracellular M. tuberculosis
+- bbsr-153: Treg immunosuppressive cytokines IL-10 and TGF-beta
+- bbsr-154: Th2 cytokines IL-4 (IgE class switching) and IL-5 (eosinophil maturation)
+- bbsr-155: IL-8 (CXCL8) chemokine recruits neutrophils to infection sites
+- bbsr-156: IGRA (QuantiFERON) measures T-cell IFN-gamma secretion by ELISA
+- bbsr-157: Serum IL-6 monitoring in CAR T-cell cytokine release syndrome (CRS)
+- bbsr-158: Multiplex fluorescent bead array (Luminex) for simultaneous cytokine panels
+- bbsr-159: Prompt plasma separation and -70C freezing for labile cytokines
+- bbsr-160: Indeterminate IGRA result when mitogen positive control fails
