@@ -180,3 +180,18 @@
 - claj-178 ordinary witness opinion: handwriting/identity
 - claj-179 exclusionary rule: private person search vs state agent - instead private secretly recorded phone call
 - claj-180 accused good moral character; prosecution rebuttal
+- claj-181 no formal offer, not considered
+- claj-182 when testimony is offered
+- claj-183 objection timing to question
+- claj-184 continuing objection
+- claj-185 tender of excluded evidence
+- claj-186 public document: notarized; authentication not needed
+- claj-187 ancient document
+- claj-188 unofficial language needs translation
+- claj-189 altered document must be accounted for
+- claj-190 private document authentication methods
+- claj-191 circumstantial evidence sufficiency
+- claj-192 extrajudicial confession needs corpus delicti
+- claj-193 expert testimony weight factors
+- claj-194 administrative case standard: substantial evidence applied
+- claj-195 burden of proof never shifts
