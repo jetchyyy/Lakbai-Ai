@@ -20,3 +20,23 @@
 - cdin-b01-018: side skid definition versus critical speed scuff
 - cdin-b01-019: filing fees for environmental citizen suit are deferred
 - cdin-b01-020: distracted driving: pulled over to the roadside is not covered
+- cdin-b01-021: contusion can appear away from the point of impact
+- cdin-b01-022: conspirator statement during the conspiracy used against co-conspirator
+- cdin-b01-023: checkpoint search of luggage on an anonymous tip
+- cdin-b01-024: agreement to commit arson is punishable before the fire is set
+- cdin-b01-025: third fire within the policy period is prima facie evidence of arson
+- cdin-b01-026: professional license and first DUI conviction
+- cdin-b01-027: missing justification in sworn statements: prosecutor should investigate further
+- cdin-b01-028: progress report ends by saying a final report will follow
+- cdin-b01-029: traffic data under the Cybercrime Prevention Act
+- cdin-b01-030: burning own property that endangers no one is not arson
+- cdin-b01-031: warrant to search, seize and examine computer data
+- cdin-b01-032: dangerous drugs defined by the international conventions and Board additions
+- cdin-b01-033: phase II of investigation: locating and apprehending the suspect
+- cdin-b01-034: best presidential issuance for internal administration addressed to agencies
+- cdin-b01-035: res gestae shout of a surviving victim is not a dying declaration
+- cdin-b01-036: processing step of the intelligence cycle
+- cdin-b01-037: last stage of the NIST compartment fire curve
+- cdin-b01-038: acknowledgment as the notarial act for a voluntary deed
+- cdin-b01-039: answer as the pleading that sets up defenses
+- cdin-b01-040: attempt to sell dangerous drugs is punished like the consummated act
