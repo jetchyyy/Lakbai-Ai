@@ -1545,5 +1545,435 @@
     "answer": 0,
     "explanation": "Auto-verification rules hold any specimen with out-of-range critical/rule-violating indices (such as MCHC >37.0 g/dL, which may indicate spherocytes, cold agglutinins, or lipemia) or morphologic suspect flags for manual review. Flag-free results within reference limits or stable delta-check limits can be safely auto-verified per validated lab rules.",
     "reference": "CLSI AUTO10 / Rodak's Hematology: Autoverification of CBC Results"
+  },
+  {
+    "id": "hema-081",
+    "competency": "A.2.3",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "Review the automated CBC results in the table. Which interference explains the discordant MCHC and MCH while MCV remains normal, and how should the technologist obtain the true hemoglobin?",
+    "options": [
+      "Cold agglutinin; warm the EDTA tube at $37^\\circ\\text{C}$ for $30\\text{ minutes}$ before reanalyzing",
+      "Extreme leukocytosis; centrifuge the lysed hemoglobin mixture and read the clear supernatant",
+      "Platelet clumping; vortex the tube and reanalyze in the optical fluorescence channel",
+      "Severe hyperglycemia; dilute the specimen $1:2$ with isotonic saline and wait $10\\text{ minutes}$"
+    ],
+    "answer": 1,
+    "explanation": "With a normal MCV ($90.0\\text{ fL}$) and concordant RBC/Hct ($32.4 \\times 10 / 3.60 = 90.0\\text{ fL}$), cold agglutinin is excluded. Marked leukocytosis ($145.0 \\times 10^9/\\text{L}$) causes turbidity in the hemoglobin cuvette, falsely elevating hemoglobin, MCH, and MCHC; centrifuging the lysed hemoglobin sample (or using a supernatant/manual spun Hct check) removes leukocyte nuclei and yields the true hemoglobin. Hyperglycemia swells RBCs (raising MCV and lowering MCHC), and platelet clumping does not elevate MCHC.",
+    "reference": "Rodak's Hematology: Spurious Automated CBC Results",
+    "figure": {
+      "type": "chart",
+      "kind": "table",
+      "title": "Automated CBC Panel",
+      "headers": ["Parameter", "Result", "Reference Range"],
+      "rows": [
+        ["WBC", "145.0 x 10^9/L", "4.5 - 11.0 x 10^9/L"],
+        ["RBC", "3.60 x 10^12/L", "4.50 - 5.90 x 10^12/L"],
+        ["Hemoglobin", "14.0 g/dL", "13.5 - 17.5 g/dL"],
+        ["Hematocrit", "32.4%", "41.0 - 53.0%"],
+        ["MCV", "90.0 fL", "80.0 - 100.0 fL"],
+        ["MCH", "38.9 pg", "26.0 - 34.0 pg"],
+        ["MCHC", "43.2 g/dL", "31.0 - 37.0 g/dL"]
+      ]
+    }
+  },
+  {
+    "id": "hema-082",
+    "competency": "A.2.3",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "The Levey-Jennings chart plots two levels of WBC control expressed as z-scores (SD index) over $7\\text{ days}$. Which Westgard rule is violated on Day $6$, and what type of error does it indicate?",
+    "options": [
+      "$1_{3s}$ rule, indicating a random error in Level 1 only",
+      "$2_{2s}$ across-materials rule, indicating a systematic error",
+      "$R_{4s}$ rule, indicating random imprecision between controls",
+      "$4_{1s}$ rule, indicating a four-day trend in Level 2 only"
+    ],
+    "answer": 1,
+    "explanation": "On Day 6, both Level 1 ($+2.3\\text{ SD}$) and Level 2 ($+2.2\\text{ SD}$) exceed $+2\\text{ SD}$ in the same direction simultaneously, violating the across-materials $2_{2s}$ rule and signaling systematic error (such as calibration shift or reagent deterioration). Neither control exceeds $\\pm 3\\text{ SD}$ ($1_{3s}$), they do not span $4\\text{ SD}$ in opposite directions ($R_{4s}$), and there is no four-point $+1\\text{ SD}$ run.",
+    "reference": "Rodak's Hematology: Westgard Multirule Quality Control",
+    "figure": {
+      "type": "plot",
+      "title": "Two-Level WBC Control (SD Index)",
+      "xLabel": "Day",
+      "yLabel": "z-score (SD)",
+      "series": [
+        {
+          "label": "Level 1",
+          "points": [[1, 0.2], [2, -0.3], [3, 0.4], [4, 0.1], [5, 0.8], [6, 2.3], [7, 0.2]]
+        },
+        {
+          "label": "Level 2",
+          "points": [[1, -0.1], [2, 0.4], [3, -0.2], [4, 0.3], [5, 0.9], [6, 2.2], [7, -0.1]]
+        },
+        {
+          "label": "+2 SD",
+          "points": [[1, 2.0], [7, 2.0]],
+          "dashed": true
+        },
+        {
+          "label": "-2 SD",
+          "points": [[1, -2.0], [7, -2.0]],
+          "dashed": true
+        }
+      ],
+      "marks": [
+        { "x": 6, "y": 2.3, "label": "Day 6" }
+      ]
+    }
+  },
+  {
+    "id": "hema-083",
+    "competency": "A.2.4",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "Which cytochemical stain specifically detects primary azurophilic granule peroxidase activity to distinguish acute myeloid blasts from lymphoblasts?",
+    "options": [
+      "Myeloperoxidase (MPO) stain",
+      "Periodic acid-Schiff (PAS) stain",
+      "Prussian blue (Perl's) iron stain",
+      "Tartrate-resistant acid phosphatase (TRAP)"
+    ],
+    "answer": 0,
+    "explanation": "Myeloperoxidase (MPO) stains primary azurophilic granules in myeloid blasts and Auer rods, reliably separating acute myeloid leukemia from acute lymphoblastic leukemia (which is MPO-negative). PAS stains glycogen (often coarse blocks in ALL), Prussian blue stains ferric iron, and TRAP is associated with hairy cell leukemia.",
+    "reference": "Rodak's Hematology: Cytochemical Stains"
+  },
+  {
+    "id": "hema-084",
+    "competency": "A.2.4",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "Which cytochemical reaction pattern confirms a monocytic lineage in acute monocytic leukemia (FAB M5)?",
+    "options": [
+      "Nonspecific esterase positivity that is inhibited by sodium fluoride (NaF)",
+      "Chloroacetate esterase positivity that resists sodium fluoride (NaF) inhibition",
+      "Strong myeloperoxidase positivity concentrated exclusively inside Auer rods",
+      "Coarse block-like periodic acid-Schiff positivity in agranular cytoplasm"
+    ],
+    "answer": 0,
+    "explanation": "Monocytes and monoblasts stain strongly positive with nonspecific esterase (alpha-naphthyl butyrate or acetate esterase), and this activity is inhibited by adding sodium fluoride (NaF). Chloroacetate esterase (specific esterase) marks granulocytic cells and is NaF-resistant, whereas block PAS positivity is classic for lymphoblasts.",
+    "reference": "Rodak's Hematology: Esterase Cytochemistry"
+  },
+  {
+    "id": "hema-085",
+    "competency": "A.2.4",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "How does the leukocyte alkaline phosphatase (LAP) score classically help distinguish chronic myeloid leukemia (CML) from a severe bacterial leukemoid reaction?",
+    "options": [
+      "LAP score is markedly decreased in CML and markedly elevated in a leukemoid reaction",
+      "LAP score is markedly elevated in CML and markedly decreased in a leukemoid reaction",
+      "LAP score is absent in both conditions unless blasts exceed twenty percent of marrow cells",
+      "LAP score is elevated in CML only during chronic phase and normalizes in blast crisis"
+    ],
+    "answer": 0,
+    "explanation": "Mature neutrophils in chronic-phase CML have characteristically low or zero LAP activity (low LAP score), whereas reactive neutrophils in a bacterial leukemoid reaction show intensely elevated LAP scores. Blast crisis can alter the score, but the classic diagnostic contrast is low in CML versus high in leukemoid reaction.",
+    "reference": "Turgeon's Clinical Hematology: Leukocyte Alkaline Phosphatase"
+  },
+  {
+    "id": "hema-086",
+    "competency": "A.2.4",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "Tartrate-resistant acid phosphatase (TRAP) cytochemical positivity is classically associated with which chronic lymphoproliferative disorder?",
+    "options": [
+      "Hairy cell leukemia",
+      "Chronic lymphocytic leukemia",
+      "Sezary syndrome",
+      "Multiple myeloma"
+    ],
+    "answer": 0,
+    "explanation": "Strong acid phosphatase activity that persists after adding L-tartrate (TRAP positivity) is a classic cytochemical hallmark of hairy cell leukemia (alongside CD11c, CD25, CD103, and BRAF V600E). CLL, Sezary syndrome, and multiple myeloma are TRAP-negative.",
+    "reference": "Rodak's Hematology: Hairy Cell Leukemia"
+  },
+  {
+    "id": "hema-087",
+    "competency": "A.2.4",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "What does the Prussian blue (Perl's) stain demonstrate when applied to a bone marrow aspirate smear?",
+    "options": [
+      "Ferric iron ($\\text{Fe}^{3+}$) stores in macrophages and ring sideroblasts",
+      "Glycogen deposits within megaloblastic erythroid precursors",
+      "Phospholipid membranes of Auer rods in acute promyelocytes",
+      "Denatured hemoglobin precipitates (Heinz bodies) in mature red cells"
+    ],
+    "answer": 0,
+    "explanation": "Prussian blue (potassium ferrocyanide in hydrochloric acid) reacts with ferric iron ($\\text{Fe}^{3+}$) in hemosiderin to form an insoluble blue pigment, allowing evaluation of macrophage iron stores and identification of ring sideroblasts. PAS stains glycogen, Sudan Black B stains phospholipids, and crystal violet/new methylene blue stains Heinz bodies.",
+    "reference": "Rodak's Hematology: Bone Marrow Iron Staining"
+  },
+  {
+    "id": "hema-088",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "On cellulose acetate hemoglobin electrophoresis at alkaline pH ($8.4$–$8.6$), which hemoglobins co-migrate in the same band as hemoglobin S?",
+    "options": [
+      "Hemoglobin D and hemoglobin G",
+      "Hemoglobin E and hemoglobin $\\text{A}_2$",
+      "Hemoglobin F and hemoglobin Bart's",
+      "Hemoglobin C and hemoglobin O-Arab"
+    ],
+    "answer": 0,
+    "explanation": "At alkaline pH (8.4–8.6), hemoglobins migrate from cathode to anode in the order C, S, F, A; Hb D and Hb G have the same net charge as Hb S and co-migrate in the S band. Hb E and Hb O-Arab co-migrate with Hb C and Hb $\\text{A}_2$, whereas Hb F and Hb Bart's migrate faster toward the anode.",
+    "reference": "Rodak's Hematology: Hemoglobin Electrophoresis"
+  },
+  {
+    "id": "hema-089",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "An adult patient shows a single prominent band in the 'S' position on alkaline cellulose acetate electrophoresis (pH $8.6$) but has a negative dithionite sickle solubility test. Which confirmatory procedure separates Hb S from Hb D and Hb G?",
+    "options": [
+      "Citrate agar electrophoresis at acid pH ($6.0$–$6.2$)",
+      "Kleihauer-Betke acid elution smear at pH $3.2$",
+      "Heat stability test at $50^\\circ\\text{C}$ for two hours",
+      "Osmotic fragility curve in hypotonic saline"
+    ],
+    "answer": 0,
+    "explanation": "Citrate agar electrophoresis at acid pH (6.0–6.2) separates hemoglobins based on differential interaction with agaropectin and charge, cleanly separating Hb S from Hb D and Hb G (which migrate with Hb A at acid pH). Kleihauer-Betke quantifies Hb F, heat stability screens for unstable hemoglobins, and osmotic fragility assesses membrane surface-to-volume ratio.",
+    "reference": "Rodak's Hematology: Confirmatory Hemoglobinopathy Testing"
+  },
+  {
+    "id": "hema-090",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "In the diagnostic flow cytometry workup for paroxysmal nocturnal hemoglobinuria (PNH), which finding on erythrocytes and granulocytes confirms the diagnosis?",
+    "options": [
+      "Deficiency of GPI-anchored complement regulatory proteins CD55 and CD59",
+      "Overexpression of surface CD20 and CD23 on clonal B lymphocytes",
+      "Absence of glycoprotein Ib/IX receptors on circulating megakaryocytes",
+      "Loss of HLA-DR and CD34 expression on bone marrow myeloblasts"
+    ],
+    "answer": 0,
+    "explanation": "PNH results from an acquired PIGA mutation that prevents synthesis of glycosylphosphatidylinositol (GPI) anchors, causing deficiency of CD55 (decay-accelerating factor) and CD59 (membrane inhibitor of reactive lysis) on blood cells (alongside negative FLAER binding on granulocytes). CD20/CD23 marks CLL, GPIb/IX is deficient in Bernard-Soulier syndrome, and HLA-DR-/CD34- blasts characterize APL.",
+    "reference": "Rodak's Hematology: Paroxysmal Nocturnal Hemoglobinuria"
+  },
+  {
+    "id": "hema-091",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "An elderly patient has absolute lymphocytosis ($48 \\times 10^9/\\text{L}$) with mature-appearing small lymphocytes and smudge cells. Flow cytometry shows CD19+, dim CD20+, CD5+, CD23+, and negative FMC7. Which diagnosis matches this immunophenotype?",
+    "options": [
+      "Chronic lymphocytic leukemia (CLL)",
+      "Mantle cell lymphoma (MCL)",
+      "Follicular lymphoma (FL)",
+      "B-cell acute lymphoblastic leukemia (B-ALL)"
+    ],
+    "answer": 0,
+    "explanation": "Co-expression of pan-B markers (CD19, dim CD20) with CD5 and CD23, plus negative FMC7, is the classic immunophenotype of chronic lymphocytic leukemia (CLL). Mantle cell lymphoma is CD5+ but CD23- and FMC7+. Follicular lymphoma is CD5- and CD10+, and B-ALL expresses immature markers (TdT+, CD34+).",
+    "reference": "WHO Classification / Rodak's Hematology: Chronic Lymphocytic Leukemia"
+  },
+  {
+    "id": "hema-092",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A patient with acute leukemia and severe disseminated intravascular coagulation (DIC) has hypergranular promyelocytes with bundles of Auer rods ('faggot cells'). Which cytogenetic translocation confirms this diagnosis under the WHO classification?",
+    "options": [
+      "$t(15;17)(q24;q21)$ generating PML::RARA",
+      "$t(9;22)(q34;q11.2)$ generating BCR::ABL1",
+      "$t(8;21)(q22;q22)$ generating RUNX1::RUNX1T1",
+      "$t(14;18)(q32;q21)$ generating IGH::BCL2"
+    ],
+    "answer": 0,
+    "explanation": "Acute promyelocytic leukemia (APL, FAB M3 / WHO APL with PML::RARA) is defined by $t(15;17)(q24;q21)$, which fuses PML and RARA, responds to all-trans retinoic acid (ATRA), and frequently presents with DIC. $t(9;22)$ defines CML/Ph+ ALL, $t(8;21)$ defines AML with maturation (FAB M2), and $t(14;18)$ is characteristic of follicular lymphoma.",
+    "reference": "WHO Classification / Rodak's Hematology: Acute Promyelocytic Leukemia"
+  },
+  {
+    "id": "hema-093",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A 2-year-old child with severe microcytic anemia and hepatosplenomegaly has the CBC and hemoglobin electrophoresis results shown in the table. Which condition best explains these findings?",
+    "options": [
+      "$\\beta$-thalassemia major (homozygous $\\beta^0$-thalassemia)",
+      "$\\beta$-thalassemia minor (heterozygous $\\beta$-thalassemia trait)",
+      "Sickle cell anemia (homozygous Hb SS disease)",
+      "Hereditary persistence of fetal hemoglobin (HPFH)"
+    ],
+    "answer": 0,
+    "explanation": "Complete absence of Hb A ($0\\%$) with $96.5\\%$ Hb F, severe microcytic anemia (Hb $6.8\\text{ g/dL}$, MCV $64.0\\text{ fL}$), and normal-to-mildly-elevated Hb $\\text{A}_2$ ($3.5\\%$) is diagnostic of $\\beta$-thalassemia major (homozygous $\\beta^0$-thalassemia). $\\beta$-thalassemia minor retains >90% Hb A with elevated Hb $\\text{A}_2$ (>3.5%), Hb SS shows >80% Hb S, and HPFH lacks severe anemia or microcytosis.",
+    "reference": "Rodak's Hematology: Thalassemia Syndromes",
+    "figure": {
+      "type": "chart",
+      "kind": "table",
+      "title": "CBC and Hemoglobin Electrophoresis",
+      "headers": ["Test", "Result", "Reference Range"],
+      "rows": [
+        ["Hemoglobin", "6.8 g/dL", "11.5 - 13.5 g/dL"],
+        ["MCV", "64.0 fL", "75.0 - 87.0 fL"],
+        ["Hb A", "0%", "95.0 - 98.0%"],
+        ["Hb A2", "3.5%", "1.5 - 3.5%"],
+        ["Hb F", "96.5%", "< 2.0%"]
+      ]
+    }
+  },
+  {
+    "id": "hema-094",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A patient with persistent erythrocytosis (hematocrit $61\\%$, hemoglobin $20.2\\text{ g/dL}$), low serum erythropoietin, and splenomegaly is tested by allele-specific PCR. Which mutation is detected in over $95\\%$ of patients with this disorder?",
+    "options": [
+      "JAK2 V617F",
+      "BCR::ABL1 p210",
+      "FLT3-ITD",
+      "BRAF V600E"
+    ],
+    "answer": 0,
+    "explanation": "The JAK2 V617F gain-of-function point mutation is present in >95% of polycythemia vera (PV) patients and drives erythropoietin-independent red cell proliferation. BCR::ABL1 defines CML, FLT3-ITD is an adverse-risk mutation in AML, and BRAF V600E is characteristic of hairy cell leukemia.",
+    "reference": "WHO Classification / Rodak's Hematology: Myeloproliferative Neoplasms"
+  },
+  {
+    "id": "hema-095",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A patient's blood produces a cloudy, turbid suspension in the sodium dithionite sickle solubility tube. Why must hemoglobin electrophoresis or HPLC still be performed?",
+    "options": [
+      "The solubility test cannot distinguish sickle cell trait (Hb AS) from sickle cell disease (Hb SS)",
+      "The solubility test cannot detect Hb S unless the patient has been recently transfused",
+      "Sodium dithionite precipitates normal Hb A whenever the white cell count exceeds $10 \\times 10^9/\\text{L}$",
+      "Only hemoglobin electrophoresis can measure the patient's serum erythropoietin level"
+    ],
+    "answer": 0,
+    "explanation": "In the dithionite solubility test, deoxygenated Hb S polymerizes and precipitates, causing turbidity whether the patient is heterozygous (Hb AS) or homozygous (Hb SS); electrophoresis or HPLC is required to quantify Hb A and Hb S and establish zygosity. Transfusion dilutes Hb S rather than being required, normal Hb A remains soluble, and electrophoresis does not measure erythropoietin.",
+    "reference": "Rodak's Hematology: Sickle Solubility Screening"
+  },
+  {
+    "id": "hema-096",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "In the Ham's acidified serum test for paroxysmal nocturnal hemoglobinuria (PNH), why are patient erythrocytes incubated in acidified fresh serum at pH $6.5$–$7.0$?",
+    "options": [
+      "Mild acidification activates the alternative complement pathway, lysing CD55/CD59-deficient cells",
+      "Acidification denatures intracellular Hb A into Heinz bodies that rupture the red cell membrane",
+      "Low pH precipitates cold agglutinins onto the erythrocyte surface to trigger IgM agglutination",
+      "Acidified serum chelates calcium ions to prevent fibrin clot formation during incubation"
+    ],
+    "answer": 0,
+    "explanation": "Acidifying fresh serum to pH 6.5–7.0 activates the alternative complement pathway; PNH erythrocytes lack GPI-anchored complement regulators (CD55, CD59) and undergo complement-mediated lysis, whereas normal erythrocytes are protected. It does not denature Hb A, trigger cold agglutinins, or chelate calcium.",
+    "reference": "Turgeon's Clinical Hematology: Ham's Acidified Serum Test"
+  },
+  {
+    "id": "hema-097",
+    "competency": "A.2.4",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "On a bone marrow aspirate stained with periodic acid-Schiff (PAS), which two acute leukemias classically show prominent PAS positivity—one with coarse 'block' positivity in blasts and the other with diffuse/granular positivity in abnormal erythroblasts?",
+    "options": [
+      "Acute lymphoblastic leukemia (ALL) and acute erythroid leukemia (FAB M6)",
+      "Acute promyelocytic leukemia (FAB M3) and chronic myeloid leukemia (CML)",
+      "Acute monocytic leukemia (FAB M5) and hairy cell leukemia",
+      "Acute megakaryoblastic leukemia (FAB M7) and chronic lymphocytic leukemia"
+    ],
+    "answer": 0,
+    "explanation": "Coarse cytoplasmic 'chunk' or 'block' PAS positivity against a clear background is classic for lymphoblasts in ALL, while strong diffuse/granular PAS positivity in pronormoblasts and basophilic normoblasts is characteristic of acute erythroid leukemia (FAB M6). Myeloid/monocytic leukemias are generally PAS-negative or faintly diffuse.",
+    "reference": "Rodak's Hematology: Periodic Acid-Schiff Cytochemistry"
+  },
+  {
+    "id": "hema-098",
+    "competency": "A.2.4",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A patient with $48\\%$ bone marrow blasts has the flow cytometry immunophenotype shown in the table. Which leukemia classification best matches this profile?",
+    "options": [
+      "Acute myeloid leukemia (AML) without maturation or with minimal maturation",
+      "Acute promyelocytic leukemia (APL, FAB M3) with PML::RARA",
+      "B-cell acute lymphoblastic leukemia (B-ALL)",
+      "T-cell acute lymphoblastic leukemia (T-ALL)"
+    ],
+    "answer": 0,
+    "explanation": "Expression of myeloid markers (CD13+, CD33+, CD117+, MPO+) together with precursor markers (CD34+, HLA-DR+) and negative lymphoid markers (CD19-, CD3-, TdT-) is diagnostic of non-APL acute myeloid leukemia (AML). Classic hypergranular APL (FAB M3) is characteristically HLA-DR negative and CD34 negative, whereas B-ALL expresses CD19/TdT and T-ALL expresses cytoplasmic CD3/TdT.",
+    "reference": "WHO Classification / Rodak's Hematology: Flow Cytometry of Acute Leukemias",
+    "figure": {
+      "type": "chart",
+      "kind": "table",
+      "title": "Blast Gate Flow Cytometry Panel",
+      "headers": ["Marker", "Expression", "Lineage Association"],
+      "rows": [
+        ["CD34 / HLA-DR", "Positive / Positive", "Hematopoietic precursor"],
+        ["CD13 / CD33 / CD117", "Positive / Positive / Positive", "Myeloid"],
+        ["MPO (cytoplasmic)", "Positive", "Myeloid"],
+        ["CD19 / TdT", "Negative / Negative", "B-lymphoid / Precursor"],
+        ["CD3 (cytoplasmic)", "Negative", "T-lymphoid"]
+      ]
+    }
+  },
+  {
+    "id": "hema-099",
+    "competency": "A.2.4",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "An adult patient has a positive dithionite sickle solubility test, yet alkaline cellulose acetate electrophoresis (pH $8.6$) shows bands at the Hb A and Hb C positions with no band at the Hb S position. Which hemoglobin variant explains both findings?",
+    "options": [
+      "Hemoglobin C-Harlem (Hb C-Georgetown), a double-mutant $\\beta$-chain variant",
+      "Hemoglobin E trait, a $\\beta^{26}\\text{ Glu}\\rightarrow\\text{Lys}$ substitution",
+      "Hemoglobin D-Punjab trait, a $\\beta^{121}\\text{ Glu}\\rightarrow\\text{Gln}$ substitution",
+      "Hemoglobin O-Arab trait, a $\\beta^{121}\\text{ Glu}\\rightarrow\\text{Lys}$ substitution"
+    ],
+    "answer": 0,
+    "explanation": "Hb C-Harlem (Hb C-Georgetown) carries both the $\\beta^6\\text{ Glu}\\rightarrow\\text{Val}$ sickle mutation (causing a positive dithionite solubility test and sickling) and a second $\\beta^{73}\\text{ Asp}\\rightarrow\\text{Asn}$ substitution that shifts its electrophoretic mobility to the Hb C position at alkaline pH. Hb E, Hb D-Punjab, and Hb O-Arab all give a negative sickle solubility test.",
+    "reference": "Rodak's Hematology: Hemoglobin Variants"
+  },
+  {
+    "id": "hema-100",
+    "competency": "A.2.4",
+    "bloom": "evaluating",
+    "difficulty": "hard",
+    "topic": "Analytic techniques and hematology instrumentation",
+    "category": "theory",
+    "question": "A patient with a WBC count of $92 \\times 10^9/\\text{L}$ shows $1\\%$ blasts, full myeloid left shift (myelocytes to segmented neutrophils), $6\\%$ basophils, a low LAP score of $8$ (reference: $20$–$100$), and $t(9;22)(q34;q11.2)$ BCR::ABL1. Which diagnosis is established?",
+    "options": [
+      "Chronic myeloid leukemia (CML) in chronic phase",
+      "Philadelphia-positive acute lymphoblastic leukemia (Ph+ ALL)",
+      "Severe bacterial leukemoid reaction",
+      "Primary myelofibrosis in fibrotic stage"
+    ],
+    "answer": 0,
+    "explanation": "Marked leukocytosis with full-spectrum myeloid maturation, <10% blasts, basophilia, a low LAP score, and $t(9;22)$ BCR::ABL1 establishes chronic myeloid leukemia (CML) in chronic phase under WHO criteria. Ph+ ALL requires $\\ge 20\\%$ lymphoblasts, a leukemoid reaction has a high LAP score and lacks BCR::ABL1, and primary myelofibrosis lacks BCR::ABL1.",
+    "reference": "WHO Classification: Chronic Myeloid Leukemia"
   }
 ]

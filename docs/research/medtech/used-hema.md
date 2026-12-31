@@ -80,3 +80,23 @@
 - hema-078: Automated slide stainer buffer pH 6.4-6.8 maintenance
 - hema-079: AMR linearity/calibration verification after laser replacement
 - hema-080: Auto-verification holding high MCHC and dimorphic RBC flag for manual review
+- hema-081: Chart figure — extreme leukocytosis (145 x 10^9/L) causing spurious Hb/MCHC
+- hema-082: Plot figure — two-level Levey-Jennings 2_2s across-materials systematic error
+- hema-083: Myeloperoxidase (MPO) cytochemical stain distinguishing AML from ALL
+- hema-084: Nonspecific esterase inhibited by NaF identifying monocytic lineage (M5)
+- hema-085: LAP score low in CML vs elevated in bacterial leukemoid reaction
+- hema-086: TRAP cytochemical positivity in hairy cell leukemia
+- hema-087: Prussian blue (Perl's) stain for ferric iron and ring sideroblasts
+- hema-088: Alkaline cellulose acetate electrophoresis co-migration of Hb S, D, and G
+- hema-089: Citrate agar acid electrophoresis (pH 6.0-6.2) separating Hb S from D/G
+- hema-090: Flow cytometry CD55/CD59 deficiency in PNH
+- hema-091: Flow cytometry CD19+/CD20dim/CD5+/CD23+/FMC7- immunophenotype of CLL
+- hema-092: t(15;17)(q24;q21) PML::RARA in APL (FAB M3 / WHO APL)
+- hema-093: Chart figure — beta-thalassemia major (Hb A 0%, Hb F 96.5%, microcytic anemia)
+- hema-094: JAK2 V617F mutation in >95% of polycythemia vera
+- hema-095: Dithionite sickle solubility test cannot distinguish Hb AS from Hb SS
+- hema-096: Ham's acidified serum test activating alternative complement pathway in PNH
+- hema-097: PAS block positivity in ALL vs diffuse/granular positivity in M6 erythroblasts
+- hema-098: Chart figure — flow cytometry AML profile (CD34+/HLA-DR+/CD13+/CD33+/CD117+/MPO+)
+- hema-099: Hb C-Harlem positive sickle solubility with band in Hb C position
+- hema-100: Chronic-phase CML diagnosis (low LAP, basophilia, t(9;22) BCR::ABL1, 1% blasts)
