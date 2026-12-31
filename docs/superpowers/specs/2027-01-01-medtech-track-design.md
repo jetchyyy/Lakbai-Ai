@@ -128,4 +128,6 @@ Quota is limited: run **at most 1–2 agents at a time**, and **commit every 20 
 
 | Part | Written | Checked |
 |---|---|---|
-| `laws.md`, `HIST` practice, 120 + study files | 2027-01-01 | being checked; many wrong options too easy, checker told to fix |
+| `laws.md`, `HIST` practice, 120 + study files | 2027-01-01 | blind check: 120 of 120 agreed, 36 items changed; the lead matched every law quote to its source, and read the waste manual (4th ed.) and AO 2021-0037 |
+| Drawings (`bloodBankGrid`, `microscopy`) | 2027-01-01 | by eye, all 28 specimens |
+| Waitlist page, app side, migration `20270103000000` | 2027-01-01 | tested on a local Postgres; not run on the live database |
