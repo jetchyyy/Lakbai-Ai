@@ -1,0 +1,102 @@
+# Used ideas: HEMA Mock Board 1 (`b01-hema`)
+
+- hema-b01-001: Postanalytical amended/corrected report protocol for clerical transcription error (preserve audit trail, notify clinician)
+- hema-b01-002: Chart figure — Mantle cell lymphoma (CD19+/CD20bright+/CD5+/CD23-/FMC7+/t(11;14) CCND1::IGH)
+- hema-b01-003: Deferring hereditary antithrombin testing during acute thrombosis and heparin therapy
+- hema-b01-004: Intrinsic tenase complex (FIXa + FVIIIa + PL + Ca2+) activating Factor X
+- hema-b01-005: Acute bacterial infection neutrophil kinetics (rapid release of marrow post-mitotic storage pool causing left shift)
+- hema-b01-006: Chart figure — Factor XI deficiency (isolated prolonged aPTT correcting on 1:1 mix, normal FVIII/FIX)
+- hema-b01-007: Free Protein S antigen preferred over total Protein S (C4b-binding protein acute-phase interference)
+- hema-b01-008: Metamyelocyte stage as first nuclear indentation (kidney-bean shape) in granulopoiesis
+- hema-b01-009: VCS high-frequency electromagnetic conductivity measuring internal N:C density and nuclear lobularity
+- hema-b01-010: Plasma cell morphology (eccentric clock-face nucleus, deep blue cytoplasm, perinuclear Golgi halo)
+- hema-b01-011: Why mature RBCs have ~120-day lifespan (no nucleus/ribosomes to replace enzymes/membrane proteins)
+- hema-b01-012: Uremic platelet dysfunction (normal plt/PT/aPTT, prolonged PFA-100, dialyzable toxin interference)
+- hema-b01-013: Warfarin-induced skin necrosis in Protein C deficiency (short Protein C half-life vs FII/FX)
+- hema-b01-014: Chart figure — Combined iron and B12/folate deficiency (dimorphic smear, normal MCV, high RDW)
+- hema-b01-015: Prolonged tourniquet (>1 min) causing hemoconcentration (falsely high RBC, Hb, Hct)
+- hema-b01-016: PFA-100 replacing manual Ivy bleeding time as primary hemostasis screen
+- hema-b01-017: Calculation — Hematocrit from MCV and RBC
+- hema-b01-018: Aperture impedance coincidence error (simultaneous cells counted as one larger pulse)
+- hema-b01-019: Multiple myeloma (lytic bone lesions, IgG/IgA M-protein, Mott cells) vs Waldenstrom macroglobulinemia
+- hema-b01-020: Romanowsky stain cationic thiazine dyes (methylene blue/azure B) binding acidic DNA/RNA
+- hema-b01-021: Calculation — Manual CSF WBC count in Neubauer hemacytometer (undiluted, 18 mm2)
+- hema-b01-022: Lot-to-lot reagent crossover verification using parallel patient specimens
+- hema-b01-023: Sudan Black B (SBB) cytochemical stain stability on aged unfixed myeloid smears
+- hema-b01-024: Betke alkali denaturation test principle (Hb F resists strong alkali)
+- hema-b01-025: EDTA-induced platelet satellitism resolved by sodium citrate redraw (x 1.1)
+- hema-b01-026: CLSI GP41 syringe-to-evacuated-tube transfer order via transfer device
+- hema-b01-027: Alpha-granule secretion releasing PF4 and exposing surface P-selectin (CD62P)
+- hema-b01-028: Thrombin time (TT) principle measuring fibrinogen-to-fibrin conversion
+- hema-b01-029: Congenital afibrinogenemia (infinite PT/aPTT/TT, undetectable Clauss fibrinogen, cryoprecipitate)
+- hema-b01-030: Reticulocyte stage retaining residual rRNA/mitochondria after nuclear extrusion
+- hema-b01-031: Sodium lauryl sulfate (SLS)-hemoglobin method eliminating toxic cyanide waste
+- hema-b01-032: Ionized calcium (Factor IV) bridging Gla domains to platelet phosphatidylserine
+- hema-b01-033: Open canalicular system (OCS) as conduit for platelet granule secretion
+- hema-b01-034: Eosinophil kinetics (brief blood transit, prolonged mucosal tissue survival via IL-5)
+- hema-b01-035: Microscopy figure — Elliptocyte in hereditary elliptocytosis (spectrin/protein 4.1R defect)
+- hema-b01-036: Hypersplenism platelet sequestration despite normal/increased marrow megakaryocytes
+- hema-b01-037: FLAER flow cytometry on granulocytes/monocytes preferred in recently transfused PNH
+- hema-b01-038: Endothelial prostacyclin (PGI2) elevating platelet cAMP to inhibit aggregation
+- hema-b01-039: Calculation — Chang's percent correction for 1:1 aPTT mixing study
+- hema-b01-040: Calculation — Positive likelihood ratio (LR+) from sensitivity and specificity
+- hema-b01-041: Preanalytical rejection of clotted K2EDTA specimen (never remove clot and run)
+- hema-b01-042: Toxic granulation and Dohle bodies from accelerated marrow granulopoiesis in sepsis
+- hema-b01-043: Calculation — Estimated serum transferrin from serum iron and UIBC
+- hema-b01-044: Lyse-resistant RBCs and nRBCs causing spurious leukocytosis on impedance analyzer
+- hema-b01-045: Type 2B von Willebrand disease (mild thrombocytopenia, enhanced low-dose ristocetin aggregation)
+- hema-b01-046: Erythroid cytoplasmic color transition (royal blue -> muddy gray-blue -> salmon-pink)
+- hema-b01-047: Decreased osmotic fragility in beta-thalassemia minor target cells
+- hema-b01-048: D-dimer neoepitope specificity for Factor XIIIa-cross-linked fibrin vs primary fibrinogenolysis
+- hema-b01-049: One-stage Factor VIII:C clotting assay using Factor VIII-deficient substrate plasma
+- hema-b01-050: Microscopy figure — Basophilic stippling in pyrimidine 5'-nucleotidase deficiency
+- hema-b01-051: Three-part impedance WBC differential using controlled cytoplasmic lytic shrinkage
+- hema-b01-052: Kohler illumination setup (partly close field diaphragm, focus condenser edges)
+- hema-b01-053: Wedge smear adjustment for polycythemia (lower spreader angle ~20-25 deg, smaller drop)
+- hema-b01-054: Supravital staining (new methylene blue) precipitating rRNA in living unfixed reticulocytes
+- hema-b01-055: Terminal deoxynucleotidyl transferase (TdT) nuclear marker in ALL lymphoblasts
+- hema-b01-056: BCR::ABL1 p190 (minor) isoform predominance in Ph-positive B-ALL vs p210 in CML
+- hema-b01-057: Megakaryocyte maturation sequence (megakaryoblast -> promegakaryocyte -> granular -> mature)
+- hema-b01-058: Relative lymphocytosis from absolute neutropenia vs true absolute lymphocytosis
+- hema-b01-059: Westgard R_4s random error rule (+2.3 SD and -2.1 SD within-run spread >4 SD)
+- hema-b01-060: Calculation — Osmotic fragility percent hemolysis at 0.50% NaCl
+- hema-b01-061: Serum ferritin as most specific noninvasive indicator of depleted iron stores
+- hema-b01-062: Time- and temperature-dependent FVIII inhibitor requiring 1-2h 37C incubation on 1:1 mix
+- hema-b01-063: Band 3 (AE1) mediating erythrocyte chloride shift (HCO3-/Cl- exchange)
+- hema-b01-064: Calculation — Solving for PT from INR, MNPT, and ISI
+- hema-b01-065: Microscopy figure — Acanthocyte in alcoholic cirrhosis spur cell anemia (cholesterol loading)
+- hema-b01-066: HFE C282Y hereditary hemochromatosis causing inappropriately low hepcidin
+- hema-b01-067: Chart figure — Evans syndrome (warm AIHA + ITP, 3+ IgG DAT, no schistocytes)
+- hema-b01-068: G-banded karyotyping requiring viable dividing cells arrested in metaphase
+- hema-b01-069: Howell-Jolly body DNA falsely elevating automated fluorescent reticulocyte count
+- hema-b01-070: Tilted Westergren ESR tube falsely elevating ESR via Boycott convection effect
+- hema-b01-071: Within-run precision (repeatability) verification with 20 consecutive QC replicates
+- hema-b01-072: Thrombin-thrombomodulin complex switching thrombin to activate Protein C
+- hema-b01-073: Chart figure — Elevated MCHC persisting after 37C warming in spherocytosis (DAT next)
+- hema-b01-074: Flow cytometry forward-angle light scatter (FSC) reflecting cell size/volume
+- hema-b01-075: Underfilled citrate tube (<90%) leaving excess citrate to chelate added CaCl2
+- hema-b01-076: CLSI GP41 drawing below an IV line after stopping infusion for 2+ minutes
+- hema-b01-077: Alpha-2-antiplasmin directly neutralizing free circulating plasmin
+- hema-b01-078: Splenic macrophage pitting of Heinz bodies forming bite cells in G6PD deficiency
+- hema-b01-079: Cephalic vein lateral (thumb-side) antecubital anatomy as second choice
+- hema-b01-080: Leak-proof biohazard bag with separate outer requisition pouch for specimen transport
+- hema-b01-081: Calculation — Fetal-maternal hemorrhage whole blood volume from Kleihauer-Betke %
+- hema-b01-082: Analyzer background check failure (>0.1 x 10^9/L WBC) requiring aperture clean/diluent flush
+- hema-b01-083: Chart figure — Hemoglobin H disease (--/-alpha, 12% Hb H, golf-ball inclusions)
+- hema-b01-084: Sodium metabisulfite reducing agent deoxygenating Hb S to induce sickling
+- hema-b01-085: Tissue macrophages presenting exogenous antigens via MHC Class II to CD4+ T cells
+- hema-b01-086: HSC self-renewal and asymmetric division maintaining lifelong stem cell pool
+- hema-b01-087: Uniformly low WBC/RBC/Hb/PLT from short-sample aspiration or partial probe clog
+- hema-b01-088: Spun microhematocrit 2-3% higher than automated Hct in sickle cell disease due to trapped plasma
+- hema-b01-089: Manual eosinophil count diluent (propylene glycol/Na2CO3 lysis, phloxine B stain)
+- hema-b01-090: Reading spun microhematocrit at top of packed RBC layer excluding buffy coat
+- hema-b01-091: Tissue factor (Factor III) as extravascular membrane glycoprotein not soluble in plasma
+- hema-b01-092: Bone marrow stromal niche anchoring HSCs and secreting paracrine cytokines
+- hema-b01-093: Critical value escalation to covering physician or charge nurse when ordering MD unreachable
+- hema-b01-094: 200-cell manual differential in marked leukocytosis (140 x 10^9/L) to reduce sampling variance
+- hema-b01-095: Sezary syndrome (erythroderma, cerebriform nuclei, CD4+ CD7- CD26- T cells)
+- hema-b01-096: May-Hegglin anomaly (MYH9 giant platelets + Dohle-like inclusions) misdiagnosed as refractory ITP
+- hema-b01-097: Parvovirus B19 transient aplastic crisis in hereditary spherocytosis (reticulocytopenia, giant pronormoblasts)
+- hema-b01-098: Alpha-2-antiplasmin deficiency (delayed bleeding, normal PT/aPTT/FXIII, shortened euglobulin lysis)
+- hema-b01-099: Calculation — Negative likelihood ratio (LR-) from sensitivity and specificity
+- hema-b01-100: Three-level daily hematology QC verifying precision/bias across clinical decision thresholds
