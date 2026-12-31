@@ -60,3 +60,23 @@
 - micp-b01-058: PIDSR prompt notification and RITM referral for Vibrio cholerae O1 cluster
 - micp-b01-059: Diphyllobothrium latum spatulate scolex with two bothria and broader-than-long rosette proglottids
 - micp-b01-060: Quantitative BAL culture >=10^4 CFU/mL threshold (25 colonies on 0.001 mL loop)
+- micp-b01-061: White unscented paraffin candle in candle jar (3% CO2) avoids toxic volatiles of scented/colored candles
+- micp-b01-062: ALA porphyrin test (brick-red UV fluorescence) separates H. parainfluenzae (+) from H. influenzae (-)
+- micp-b01-063: 16S rRNA gene sequencing uses conserved primer regions flanking hypervariable species-specific regions
+- micp-b01-064: Columbia CNA agar colistin + nalidixic acid suppress Gram-negative bacilli for Gram-positive cocci
+- micp-b01-065: Unpreserved watery stool (5-10 mL) at 2-8C for enterovirus/norovirus RT-PCR (avoid formalin/PVA)
+- micp-b01-066: Methyl Red test detects mixed-acid fermentation maintaining pH <=4.4 (E. coli)
+- micp-b01-067: Superficial wound swab misses deep tissue obligate anaerobes due to surface colonizers and oxygen exposure
+- micp-b01-068: 2% chlorhexidine gluconate in 70% isopropyl alcohol with complete air-drying lowers blood culture contamination
+- micp-b01-069: Calcium alginate swabs on aluminum shafts inactivate enveloped HSV and inhibit PCR polymerase
+- micp-b01-070: Bunsen burners prohibited inside Class II BSC because heat disrupts laminar airflow and risks HEPA damage
+- micp-b01-071: Early-morning deep-cough sputum after plain water rinse maximizes AFB yield
+- micp-b01-072: Chart table of viral culture profile identifying Adenovirus (HEp-2/A549 grape-like clusters, hemadsorption-)
+- micp-b01-073: Phenylalanine deaminase (PAD) green slant with 10% FeCl3 for Proteus-Providencia-Morganella
+- micp-b01-074: Pediatric gastric aspirate for TB neutralized immediately with sodium carbonate/bicarbonate buffer
+- micp-b01-075: Sodium thiosulfate in potable water sampling bottles neutralizes residual chlorine
+- micp-b01-076: CLSI M100 Enterococcus intrinsic resistance to cephalosporins and TMP-SMX (suppress/report resistant)
+- micp-b01-077: Schaeffer-Fulton endospore stain yields green endospores and pink-red vegetative cells
+- micp-b01-078: Thin Mueller-Hinton agar (<3 mm vs 4 mm standard) produces falsely large zones (false susceptibility)
+- micp-b01-079: Microscopy figure comparing Enterobius (4-6 h embryonation on skin) vs fertilized Ascaris (soil maturation)
+- micp-b01-080: Campy-BAP/Skirrow agar at 42C microaerophilic for 48 h in routine stool culture for C. jejuni
