@@ -20,3 +20,23 @@
 - cdin-b02-018: oversight: investigator absent at trial
 - cdin-b02-019: tipping off a client about an STR
 - cdin-b02-020: commission agent: estafa by juridical possession
+- cdin-b02-021: discoverer of fire to locate origin
+- cdin-b02-022: environmental seized items: 5 days
+- cdin-b02-023: fare overcharging goes to LTFRB
+- cdin-b02-024: injury crash: mandatory chemical tests
+- cdin-b02-025: farm tractor excluded from carnapping
+- cdin-b02-026: sale within 100 m of school
+- cdin-b02-027: know background before questioning suspect
+- cdin-b02-028: WDCD return within 48 hours
+- cdin-b02-029: blotter entry: officer-on-case and status
+- cdin-b02-030: perversely motivated source
+- cdin-b02-031: rights in a language understood
+- cdin-b02-032: cane mill: PD 1613 Sec 3
+- cdin-b02-033: admission by silence outside custody
+- cdin-b02-034: aimed shot: attempt, not illegal discharge
+- cdin-b02-035: environmental criminal case: 10 months
+- cdin-b02-036: hanging groove inconsistent with knot
+- cdin-b02-037: student driver accompanied
+- cdin-b02-038: syndicate arson: maximum period
+- cdin-b02-039: inventory witnesses sign and get copies
+- cdin-b02-040: subscriber information
