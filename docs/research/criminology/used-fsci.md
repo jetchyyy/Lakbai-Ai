@@ -1,0 +1,202 @@
+# FSCI practice items: one idea each
+
+- fsci-001: anthropometry as the pre-fingerprint identification system
+- fsci-002: primary value of a whorl in the right ring finger
+- fsci-003: which division shows index patterns as capitals
+- fsci-004: finger used for the final
+- fsci-005: meaning of a 1 over 1 primary
+- fsci-006: placement of a radial loop from the right middle finger
+- fsci-007: difference between key and final
+- fsci-008: whorl tracing start point and outer tracing
+- fsci-009: telling identical twins apart
+- fsci-010: dental comparison for a burned body
+- fsci-011: source and position of the major division
+- fsci-012: order of primaries in the file
+- fsci-013: naming ending, bifurcation, short ridge from drawing
+- fsci-014: naming enclosure and bridge from drawing
+- fsci-015: right index loop type and secondary letter
+- fsci-016: double loop as a whorl in primary value
+- fsci-017: plain arch letter for index finger
+- fsci-018: which mark is the delta and its use
+- fsci-019: central pocket loop versus plain whorl
+- fsci-020: loop lacking a ridge count is a tented arch
+- fsci-021: accidental whorl from loop plus tented arch
+- fsci-022: choosing bifurcation over dot as delta
+- fsci-023: core placement with an even number of rods
+- fsci-024: why ridge pattern persists despite cell shedding
+- fsci-025: ninhydrin for latent prints on paper
+- fsci-026: small particle reagent on wet metal
+- fsci-027: first chemical process for plastic bag
+- fsci-028: photograph bloody print before processing
+- fsci-029: classifying a print in putty as plastic
+- fsci-030: purpose of plain impressions
+- fsci-031: printing perspiring fingers
+- fsci-032: recording an amputated finger on the card
+- fsci-033: recording an extra digit
+- fsci-034: powder and lift background for a black surface
+- fsci-035: order of document examination and latent processing
+- fsci-036: reagent sequence DFO then ninhydrin
+- fsci-037: ACE-V analysis step
+- fsci-038: ACE-V verification
+- fsci-039: insufficient latent detail gives inconclusive
+- fsci-040: exclusion on first level detail
+- fsci-041: unit of color temperature
+- fsci-042: refraction defined
+- fsci-043: naming the inverse square law
+- fsci-044: visible wavelength range
+- fsci-045: doubling flash distance
+- fsci-046: red filter lightens red on black and white
+- fsci-047: meaning of a higher guide number
+- fsci-048: depth of field definition
+- fsci-049: cause of color fringing
+- fsci-050: why oblique light reveals impressions
+- fsci-051: glare from direct flash on flat surface
+- fsci-052: purpose of polarizing filter
+- fsci-053: equivalent aperture after faster shutter
+- fsci-054: equivalent shutter after smaller aperture
+- fsci-055: shutter after raising ISO
+- fsci-056: single change that increases depth of field
+- fsci-057: slowest handheld shutter for 200 mm
+- fsci-058: order of evidence photographs
+- fsci-059: scale photographed second
+- fsci-060: lighting for footwear impression
+- fsci-061: camera back parallel to latent print
+- fsci-062: photograph fragile evidence first
+- fsci-063: focal length rule for facial surveillance
+- fsci-064: record of camera positions
+- fsci-065: diagnosing hot spot from close flash
+- fsci-066: diagnosing whole-frame blur from camera shake
+- fsci-067: fixing shallow depth of field
+- fsci-068: comparing two equivalent exposures
+- fsci-069: reflex mirror blacks out viewfinder
+- fsci-070: lens for cramped room overview
+- fsci-071: normal lens for true perspective
+- fsci-072: macro lens for filling frame with print
+- fsci-073: image sensor function
+- fsci-074: control that changes light and depth of field together
+- fsci-075: shutter to freeze motion
+- fsci-076: leaving aperture open for surveillance
+- fsci-077: wide-angle distorting distance
+- fsci-078: telephoto compression
+- fsci-079: comparing 28 and 200 at same f-number
+- fsci-080: film speed for enlargement of tire tread
+- fsci-081: DNA paternity probability presumption
+- fsci-082: DNA testing order does not admit results
+- fsci-083: unaccredited DNA laboratory
+- fsci-084: what a positive paraffin test shows
+- fsci-085: plant peroxidase false positive in blood screening
+- fsci-086: what a Takayama test shows
+- fsci-087: test for human origin after positive presumptive
+- fsci-088: semen identification without sperm
+- fsci-089: packing wet bloody clothing
+- fsci-090: storing liquid whole blood
+- fsci-091: purpose of reference samples
+- fsci-092: gunshot residue collection timing
+- fsci-093: naloxone for opioid overdose
+- fsci-094: atropine for organophosphate
+- fsci-095: hydroxocobalamin for smoke cyanide
+- fsci-096: fomepizole for methanol
+- fsci-097: outline of a sound laboratory report
+- fsci-098: wording a presumptive-only result
+- fsci-099: disposal of used needle
+- fsci-100: universal precautions
+- fsci-101: holographic will definition
+- fsci-102: known writings term
+- fsci-103: device for indented writing
+- fsci-104: where watermarks are seen
+- fsci-105: ultraviolet reveals differences in paper or erasure
+- fsci-106: meaning of questioned document
+- fsci-107: collected standards advantage
+- fsci-108: non-destructive ink finding
+- fsci-109: why original over photocopy
+- fsci-110: handling charred paper
+- fsci-111: tremor and blunt strokes indicating simulation
+- fsci-112: traced forgery identical overlap
+- fsci-113: natural variation is not forgery
+- fsci-114: request writing procedure
+- fsci-115: number of signature repetitions
+- fsci-116: like with like comparison
+- fsci-117: disguise indicators in request writing
+- fsci-118: indented writing no pencil shading
+- fsci-119: examining altered date with infrared
+- fsci-120: typewriter linked by defects
+- fsci-121: photocopy linked by trash marks
+- fsci-122: whether expert is indispensable
+- fsci-123: opposite hand specimens
+- fsci-124: reconstructing torn document
+- fsci-125: handling to keep both exams
+- fsci-126: marking a document inconspicuously
+- fsci-127: distinguishing tracing from simulation
+- fsci-128: poor line quality with genuine causes
+- fsci-129: polymer note windows versus paper features
+- fsci-130: watermark and security fiber test on paper note
+- fsci-131: optically variable features on tilt
+- fsci-132: what to do with counterfeit
+- fsci-133: pneumograph records breathing
+- fsci-134: Keeler added electrodermal channel
+- fsci-135: Lombroso hydrosphygmograph
+- fsci-136: Larson continuous recordings
+- fsci-137: no response unique to lying
+- fsci-138: purpose of irrelevant questions
+- fsci-139: sedative drugs dampen responses
+- fsci-140: false positive term
+- fsci-141: identify electrodermal tracing on chart
+- fsci-142: interpreting a reaction without claiming a lie
+- fsci-143: pretest review of every question
+- fsci-144: stimulation card test
+- fsci-145: examinee withdraws consent
+- fsci-146: orienting response versus relevant reaction
+- fsci-147: postpone when unfit
+- fsci-148: mark artifact on chart
+- fsci-149: post-test opportunity to explain
+- fsci-150: several charts for consistency
+- fsci-151: cuff time limits question set
+- fsci-152: apnea versus blocking
+- fsci-153: baseline arousal of breathing trace
+- fsci-154: electrodes and movement sensor for countermeasure detection
+- fsci-155: best report wording of polygraph opinion
+- fsci-156: judging request to admit polygraph in defense
+- fsci-157: greater response to comparison than relevant
+- fsci-158: classify a comparison question
+- fsci-159: peak of tension on hidden detail
+- fsci-160: sacrifice relevant question
+- fsci-161: comparison microscope instrument
+- fsci-162: Goddard father of firearms identification
+- fsci-163: bullet recovery tank purpose
+- fsci-164: optical bridge of comparison microscope
+- fsci-165: trigger pull meaning
+- fsci-166: AFTE inconclusive meaning
+- fsci-167: distance determination by residue patterns
+- fsci-168: sodium rhodizonate tests lead
+- fsci-169: modified Griess tests nitrites
+- fsci-170: dithiooxamide copper wipe
+- fsci-171: same ammunition for test firing
+- fsci-172: helixometer for barrel interior
+- fsci-173: exterior ballistics gravity and drag
+- fsci-174: interior ballistics pressure and burning
+- fsci-175: terminal ballistics in gelatin
+- fsci-176: part struck by firing pin
+- fsci-177: obturation by case expansion
+- fsci-178: rimmed case type from drawing
+- fsci-179: what remains in ejected fired case
+- fsci-180: identify land in bore drawing
+- fsci-181: bore diameter dimension in drawing
+- fsci-182: fired bullet approximates groove diameter
+- fsci-183: count lands and grooves from bore drawing
+- fsci-184: barrel groove makes raised impression
+- fsci-185: twist direction from bullet drawing
+- fsci-186: identify land impression on bullet
+- fsci-187: where to measure bullet diameter
+- fsci-188: twist mismatch excludes firearm
+- fsci-189: individual characteristics on cartridge case
+- fsci-190: loose firearm status
+- fsci-191: judging a sound inconclusive conclusion
+- fsci-192: judging an identification statement
+- fsci-193: diagram revolver cylinder before unloading
+- fsci-194: where to mark a pistol
+- fsci-195: recovering bullet lodged in wood
+- fsci-196: why fired bullets are not marked
+- fsci-197: no cases at scene suggests revolver
+- fsci-198: packing clothing with powder residue
+- fsci-199: moisture in barrel of recovered firearm
+- fsci-200: value of seized loose cartridges
