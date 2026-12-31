@@ -150,17 +150,17 @@
 - hema-148: Scramblase phosphatidylserine exposure supporting tenase and prothrombinase assembly
 - hema-149: P2Y12 ADP receptor amplifying sustained GPIIb/IIIa aggregation
 - hema-150: Microscopy figure — spherocyte in hereditary spherocytosis (high MCHC)
-- hema-151: Microscopy figure — target cell (codocyte) in Hb C disease and liver disease
+- hema-151: Microscopy figure — target cell (codocyte) associated with Hb C disease / liver disease
 - hema-152: Microscopy figure — burr cell (echinocyte) in uremia
-- hema-153: Microscopy figure — acanthocyte (spur cell) in abetalipoproteinemia
+- hema-153: Microscopy figure — acanthocyte (spur cell) caused by abetalipoproteinemia
 - hema-154: Microscopy figure — basophilic stippling in lead poisoning
-- hema-155: Microscopy figure — Pappenheimer bodies (iron granules) in sideroblastic anemia
+- hema-155: Microscopy figure — Pappenheimer bodies confirmed by Prussian blue iron stain
 - hema-156: Peripheral smear platelet estimate calculation (14/OIF x 20 x 10^9/L)
 - hema-157: Microscopy figure — stomatocyte in Rh-null disease
 - hema-158: Chart figure — megaloblastic anemia pancytopenia, high MCV, hypersegmented neutrophils
 - hema-159: Saline wet prep dispersing rouleaux stacks while true agglutinates persist
 - hema-160: Congenital Pelger-Huet anomaly vs acquired pseudo-Pelger-Huet in MDS
-- hema-161: Microscopy figure — sickle cell (drepanocyte) in vaso-occlusive crisis
+- hema-161: Microscopy figure — sickle cell (drepanocyte) confirmed by Hb electrophoresis/HPLC
 - hema-162: Absolute neutrophil count (ANC) calculation including segs + bands
 - hema-163: Absolute lymphocyte count (ALC) calculation
 - hema-164: Mentzer index (MCV/RBC) calculation favoring thalassemia trait (<13)
