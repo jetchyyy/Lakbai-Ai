@@ -40,3 +40,23 @@
 - cora-b01-038: violation of conditional pardon over six years
 - cora-b01-039: Goffman total institution
 - cora-b01-040: safekeeping function: cut off criminal networks
+- cora-b01-041: evasion during calamity: one fifth capped at six months
+- cora-b01-042: free health care equal to community
+- cora-b01-043: trades and literacy are vocational-survival
+- cora-b01-044: destierro: release after thirty days
+- cora-b01-045: probation only once
+- cora-b01-046: Elmira reformatory
+- cora-b01-047: custodial ratio computation
+- cora-b01-048: infraction report after new conviction
+- cora-b01-049: revocation: serve the original penalty
+- cora-b01-050: interrupting prescription of penalty
+- cora-b01-051: civil kept apart from criminal prisoners
+- cora-b01-052: reception center quarantine split
+- cora-b01-053: service of sentence totally extinguishes
+- cora-b01-054: study allowance hour threshold
+- cora-b01-055: surprise searches weekly
+- cora-b01-056: haircut tool described
+- cora-b01-057: disciplinary hearing within 48 hours
+- cora-b01-058: same-name detainees: verify identity
+- cora-b01-059: assistant warden chairs classification board
+- cora-b01-060: re-parole after one fourth of unexpired term
