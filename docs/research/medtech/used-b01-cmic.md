@@ -20,3 +20,23 @@
 - cmic-b01-018: Alkaptonuria (homogentisic acid darkening urine on standing, positive Clinitest, negative glucose oxidase)
 - cmic-b01-019: Total sperm count per ejaculate calculation (1:20 dilution, 0.02 uL, 3.2 mL volume)
 - cmic-b01-020: Chyluria (milky urine clearing with ether, Sudan III+, lymphatic-urinary fistula)
+- cmic-b01-021: Bright-field Kohler illumination (centering condenser, field diaphragm for even light, low glare)
+- cmic-b01-022: Clinitest 2-drop method for pass-through phenomenon (>2 g/dL glucose)
+- cmic-b01-023: Synovial CPPD crystals (rhomboid, weakly positively birefringent, blue when parallel, pseudogout)
+- cmic-b01-024: 24-hour urine porphyrins preservation (amber bottle, sodium carbonate alkaline, light-protected)
+- cmic-b01-025: Traumatic lumbar puncture (clearing Tube 1->4, clot in Tube 1, clear colorless supernatant)
+- cmic-b01-026: Drug-induced allergic interstitial nephritis (sterile pyuria, WBC casts, >1% Hansel eosinophils)
+- cmic-b01-027: False-negative nitrite from <4-hour bladder incubation time despite Gram-negative bacteriuria
+- cmic-b01-028: Urinometer temperature correction (+0.001 per 3C above 20C calibration)
+- cmic-b01-029: Peritoneal fluid amylase (>3x serum amylase) in acute pancreatitis / ruptured pseudocyst
+- cmic-b01-030: Routine urine refrigeration at 2-8C up to 24 hours without chemical interference
+- cmic-b01-031: Nitrite reagent strip pad Greiss reaction (aromatic amine + tetrahydrobenzoquinoline -> pink)
+- cmic-b01-032: Decreased pleural fluid glucose (<60 mg/dL) in rheumatoid pleuritis, empyema, malignancy
+- cmic-b01-033: Chart — Semen WHO 6th ed. 0% motility with 68% viability (primary ciliary dyskinesia / Kartagener)
+- cmic-b01-034: Chart — CSF viral (aseptic) meningitis (clear, 120 WBC, 85% lymphs, normal glucose & lactate)
+- cmic-b01-035: Bilirubin reagent strip pad diazo coupling with conjugated bilirubin in acid -> azobilirubin
+- cmic-b01-036: Free water clearance (C_H2O = V - C_osm) calculation in water-loading study
+- cmic-b01-037: Oliguria definition (<400 mL/24 h in adults)
+- cmic-b01-038: Fanconi syndrome (normoglycemic glucosuria, aminoaciduria, phosphaturia, proximal RTA)
+- cmic-b01-039: Room-temp urine >2h deterioration (increased pH, decreased glucose, lysed RBCs/casts)
+- cmic-b01-040: Hansel stain (methylene blue + eosin Y) for urinary eosinophils in AIN
