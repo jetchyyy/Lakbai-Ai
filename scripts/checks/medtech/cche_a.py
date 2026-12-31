@@ -102,3 +102,13 @@ def cche_097():
 def cche_103():
     u_na, p_na, p_cr, u_cr = 12.0, 138.0, 1.8, 144.0
     return (u_na * p_cr) / (p_na * u_cr) * 100.0
+
+
+def cche_133():
+    tc, hdl, tg = 230.0, 45.0, 175.0
+    return tc - hdl - (tg / 5.0)
+
+
+def cche_134():
+    tc, hdl = 242.0, 52.0
+    return tc - hdl

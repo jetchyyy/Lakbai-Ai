@@ -120,3 +120,23 @@
 - cche-118: Growth hormone (somatotropin) insulin antagonism and lipolysis
 - cche-119: Hexokinase-G6PD resistance to reducing interferents vs glucose oxidase Trinder
 - cche-120: Sodium fluoride inhibition of enolase in gray-top tubes
+- cche-121: Fructosamine (glycated albumin) for 2-3 week glycemia in hemolytic anemia
+- cche-122: ADA same-sample confirmation (FPG >=126 and HbA1c >=6.5%)
+- cche-123: 75-g OGTT plot showing IFG (112 mg/dL) and IGT (178 mg/dL) under ADA criteria
+- cche-124: Hyperosmolar hyperglycemic state (HHS) vs DKA (pH 7.36, negative ketones)
+- cche-125: Exogenous insulin hypoglycemia (high insulin, suppressed C-peptide)
+- cche-126: Von Gierke disease (Type I GSD, glucose-6-phosphatase deficiency)
+- cche-127: Gestational diabetes mellitus (GDM) one-step 75-g OGTT (1-h >=180 mg/dL)
+- cche-128: Galactosemia (GALT deficiency, negative glucose oxidase, positive Clinitest)
+- cche-129: Apolipoprotein B-48 as structural protein of intestinal chylomicrons
+- cche-130: LCAT esterification of free cholesterol on HDL activated by Apo A-I
+- cche-131: Cholesteryl ester hydrolase role in enzymatic total cholesterol assay
+- cche-132: Endogenous free glycerol interference in non-blanked triglyceride assay
+- cche-133: Friedewald LDL-C calculation in mg/dL
+- cche-134: Non-HDL cholesterol calculation when triglycerides > 400 mg/dL
+- cche-135: Friedewald equation invalidation at triglycerides >= 400 mg/dL
+- cche-136: Standing plasma test at 4 C (creamy top layer = chylomicrons)
+- cche-137: Homogeneous direct HDL-C assay selective blocking of apoB lipoproteins
+- cche-138: Abell-Kendall CDC reference method for total cholesterol
+- cche-139: Postural hemoconcentration (~10%) requiring seated rest before lipid draw
+- cche-140: Familial hypercholesterolemia (LDLR mutation, Type IIa, tendon xanthomas)
