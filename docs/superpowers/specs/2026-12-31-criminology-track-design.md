@@ -1,6 +1,6 @@
 # Criminology (`crim`) track: design and plan
 
-Date: 2026-12-31. Status: **draft, waiting for the owner's approval.** Nothing is built. Exam facts, sources and blueprint: `docs/research/criminology/overview.md`.
+Date: 2026-12-31. Status: approved 2026-12-31, being built. Exam facts, sources and blueprint: `docs/research/criminology/overview.md`.
 
 ## 1. Why
 
@@ -105,8 +105,9 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | A safety filter stops an agent on crime cases, as in Pharmacy | Keep cases clinical; a person finishes that part, no repeated retries |
 | Forensic drawings look wrong to a trained eye | Simple labeled diagrams, checked by the license holder |
 
-## 8. For the owner to decide
+## 8. Owner's decisions (2026-12-31)
 
-1. Build it at this size?
-2. Who is the registered criminologist or lawyer who can review it?
-3. May the waitlist page be deployed as soon as it is ready?
+- Build it, at the size in section 5.
+- Deploy the waitlist page as soon as it is ready.
+- No license holder's review for now; handle it like the other licenses. **One writer and one fact-checker**, with Opus orchestrating. This replaces the agent split in section 6.
+- The flag stays off until the owner opens it. Pushing and the migration still need the owner's word.

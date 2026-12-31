@@ -53,6 +53,7 @@ const MechanicalLanding = lazy(() => import('./pages/landing/MechanicalLanding')
 const PharmacyLanding = lazy(() => import('./pages/landing/PharmacyLanding'));
 const PsychometricianLanding = lazy(() => import('./pages/landing/PsychometricianLanding'));
 const CivilServiceLanding = lazy(() => import('./pages/landing/CivilServiceLanding'));
+const CriminologyLanding = lazy(() => import('./pages/landing/CriminologyLanding'));
 const DriversLicenseLanding = lazy(() => import('./pages/landing/DriversLicenseLanding'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
@@ -138,6 +139,7 @@ export const App: React.FC = () => (
         <Route path="/pharmacy" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <PharmacyLanding />} />
         <Route path="/psychometrician" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <PsychometricianLanding />} />
         <Route path="/civil-service" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <CivilServiceLanding />} />
+        <Route path="/criminology" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <CriminologyLanding />} />
         <Route path="/drivers-license" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <DriversLicenseLanding />} />
         <Route path="/drivers-license/fil" element={IS_STORE_APP ? <Navigate to="/login" replace /> : <DriversLicenseLanding />} />
         <Route path="/login" element={<Login />} />

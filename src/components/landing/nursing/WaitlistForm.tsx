@@ -75,6 +75,11 @@ const LICENSE_COPY: Record<
     short: 'LTO Exam',
     schoolPlaceholder: 'e.g. your driving school',
   },
+  crim: {
+    name: 'Criminology',
+    short: 'CLE',
+    schoolPlaceholder: 'e.g. PCCR, University of Baguio',
+  },
   cse: {
     name: 'Civil Service Exam',
     short: 'CSE',

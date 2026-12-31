@@ -16,6 +16,7 @@ export const LICENSE_GROUPS = [
   { id: 'accounting', label: 'Accounting' },
   { id: 'teaching', label: 'Teaching' },
   { id: 'government', label: 'Government' },
+  { id: 'public-safety', label: 'Public Safety' },
   { id: 'driving', label: 'Driving' },
 ] as const;
 export type LicenseGroupId = (typeof LICENSE_GROUPS)[number]['id'];
@@ -219,6 +220,19 @@ export const LICENSES: License[] = [
     flag: 'civilService',
     openBlurb: 'Practice, hand-method numerical solutions, data interpretation and timed mock exams for Professional and Subprofessional levels.',
     openFacts: ['Professional & Subprofessional levels', 'Verbal (English & Filipino), Numerical, Analytical, Clerical & GenInfo', 'No-calculator hand methods & 80% readiness target'],
+  },
+  {
+    id: 'criminology',
+    group: 'public-safety',
+    path: '/criminology',
+    brand: 'Criminology',
+    exam: 'Criminologist Licensure Exam',
+    short: 'CLE',
+    audience: 'Criminology graduates and BS Criminology students',
+    status: 'waitlist',
+    blurb: 'A Criminologist Licensure Exam reviewer is on the way. Join the waitlist and be first in when it opens.',
+    facts: ['All six CLE subjects', 'Try the free "Will I pass?" calculator', 'Coming soon'],
+    waitlist: 'crim',
   },
   {
     id: 'drivers-license',

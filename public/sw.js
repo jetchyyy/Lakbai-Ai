@@ -2,7 +2,7 @@ const CACHE_NAME = 'ceepa-v15';
 // Public pages that the build writes as their own HTML (title, description, summary text). Their
 // responses must not become the offline copy of /index.html, which belongs to the plain app shell.
 // Keep in step with src/data/public/seoPages.ts (src/data/public/seoPages.test.ts checks it).
-const PRERENDERED = /^\/(welcome|cpa|nursing|let|civil|electrical|mechanical|pharmacy|psychometrician|civil-service|drivers-license(\/fil)?)$/;
+const PRERENDERED = /^\/(welcome|cpa|nursing|let|civil|electrical|mechanical|pharmacy|psychometrician|criminology|civil-service|drivers-license(\/fil)?)$/;
 // Only files that exist in the production build. Hashed JS/CSS in /assets is
 // cached on first use by the fetch handler below.
 const ASSETS = [

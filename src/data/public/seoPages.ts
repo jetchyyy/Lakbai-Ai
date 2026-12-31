@@ -54,6 +54,17 @@ export const SEO_PAGES: SeoPage[] = [
   license('/psychometrician', 'Psychometricians Licensure Exam', 'PmLE', 'Psychology graduates and BS Psychology students', 'All four PmLE subjects, built on the Board of Psychology table of specifications.'),
   license('/civil-service', 'Civil Service Exam', 'CSE', 'Professional and Subprofessional eligibility takers', 'Verbal in English and Filipino, numerical, analytical, clerical and general information, for both levels.'),
   {
+    path: '/criminology',
+    title: `Criminologist Licensure Exam (CLE): passing score calculator and waitlist | ${BRAND}`,
+    description: 'Check six CLE scores against the 75% average and 60% floor, see the subjects, weights and 2027 dates, and join the waitlist for our Criminology reviewer.',
+    heading: 'Criminologist Licensure Exam (CLE) calculator and waitlist',
+    paragraphs: [
+      'The Criminologist Licensure Exam has six subjects over three days, 100 items each. To pass, you need a 75% weighted average with no subject below 60%.',
+      'Weights: Criminal Law and Jurisprudence 20%, Law Enforcement Administration 15%, Crime Detection and Investigation 20%, Forensic Science 15%, Criminology 20% and Correctional Administration 10%.',
+      `The second 2027 exam is set for 2-4 August. ${BRAND} is building a reviewer for it: join the waitlist and we will email you when it opens. We are not affiliated with PRC, the Board of Criminology or the PNP.`,
+    ],
+  },
+  {
     path: '/drivers-license',
     title: DL_TITLE,
     description: DL_DESCRIPTION,
