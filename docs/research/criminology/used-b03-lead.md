@@ -80,3 +80,23 @@
 - lead-b03-078: remove entrapment recesses along an alley
 - lead-b03-079: police drug case transferred to PDEA
 - lead-b03-080: operator of security agency at least 25
+- lead-b03-081: flag not displayed in places of frivolity
+- lead-b03-082: purpose of planning: direction, less uncertainty
+- lead-b03-083: expected value choice between two plans
+- lead-b03-084: NBI identifies disaster dead
+- lead-b03-085: Fayol fair remuneration
+- lead-b03-086: clustered similar barangay rates: positive spatial autocorrelation
+- lead-b03-087: pending complaint does not bar PNP promotion
+- lead-b03-088: flag not used on product labels
+- lead-b03-089: national emergency: PNP, BFP and BJMP assist armed forces
+- lead-b03-090: chief admits own error instead of blaming subordinate
+- lead-b03-091: government bodies observe flag day with ceremonies
+- lead-b03-092: UNTOC organized criminal group definition
+- lead-b03-093: private property with consent needs no rally permit
+- lead-b03-094: assess guards' needs before refresher training
+- lead-b03-095: consistent enforcement: equity principle
+- lead-b03-096: CCTV placement at clusters with clear sight lines
+- lead-b03-097: consensus versus majority voting
+- lead-b03-098: values schools must inculcate
+- lead-b03-099: dismissal by Chief PNP appealed to National Appellate Board
+- lead-b03-100: governor picks provincial director from three eligibles
