@@ -76,3 +76,23 @@
 - cdin-074 torture: prolonged interrogation and sleep denial
 - cdin-075 analyzing: dying declaration elements vs other statement
 - cdin-076 analyzing: admission by silence in custody
+- cdin-077 fencing concept
+- cdin-078 money laundering separate from predicate
+- cdin-079 covered vs suspicious transaction
+- cdin-080 carnapping with violence / definition
+- cdin-081 fencing presumption
+- cdin-082 clearance for used goods
+- cdin-083 trafficking means for adult
+- cdin-084 estafa bouncing check investigation / postdated
+- cdin-085 AML freeze order issuer
+- cdin-086 carnapping with death -> single penalty
+- cdin-087 analyzing: robbery vs theft by force / entry distinction in investigating
+- cdin-088 analyzing: child trafficking no means vs adult
+- cdin-089 three Es: engineering
+- cdin-090 LTFRB function
+- cdin-091 LTO vs LTFRB license
+- cdin-092 MMDA scope
+- cdin-093 education element
+- cdin-094 evaluating: best response to chronic violations near school
+- cdin-095 evaluating: enforcement discretion / evaluating program success measure
+- cdin-096 evaluating: who to call for franchise-less for-hire van / colorum judgment
