@@ -78,7 +78,7 @@ Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
 5. **Father of victimology:** Mendelsohn (UNAFEI). Some reviewers give von Hentig.
 6. **Father or originator of CPTED:** Jeffery coined the term, Newman wrote of defensible space. No item asks who "founded" it.
 7. **Erikson's age bands** differ between books. Items avoid ages.
-8. **PNP crisis stages.** The 2021 manual uses pre-disaster, disaster response and post-disaster "stages in disaster management" and 5 Ps; older reviewers quote proactive, reactive and post-action phases from the earlier CIMOP. Alert levels and escalation follow the 2021 manual, whose copy is marked "Restricted" although posted on a PNP district site. Confirm whether PNP MC 2020-081 (revised CIMOP, not opened) changed them.
+8. **PNP Operational Procedures 2021 is not used** (its pages are marked Restricted). crim-141 to 150 now rest on the 2010 edition (public copy), RA 9262 and UN principles, and crim-151 to 160 on EO 82, RA 10121 and FEMA ICS. The 2013 edition could not be fetched (expired certificate; pnp.gov.ph refused). An examiner should confirm the 2010 points are unchanged, and note that reviewers may still quote alert levels and stages from the PNP manuals. The replaced items were not re-solved blind.
 9. **PD 603** defines a child as below 21 (Art. 2). Items use RA 7610 and RA 9344 (below 18) and avoid PD 603 ages and the abandonment period.
 10. **RA 7658** is named by the blueprint but was superseded on child labor by RA 9231 (2003). Items state the current rule.
 11. **RA 11131, Sec. 22(e)** says six years of non-renewal; the IRR adds "or two consecutive renewal periods". No item tests it.
@@ -93,8 +93,7 @@ Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
 
 - crim-050 (limit-setting advice for personality disorder is standard practice, not read in a named manual).
 - crim-059 (categories from an abstract), crim-081 and 082 (old oath form).
-- crim-149 (the manual says one Incident Commander and negotiators under them; "orders pass through" is our wording).
-- crim-154 (escalation table), crim-160 (ICS function descriptions are standard ICS, the manual only names them).
+- crim-141, 149, 150 (2010 manual, superseded); crim-153 (EO 82 officer list may predate later reorganizations).
 - crim-196 (recusal is good practice; no rule opened).
 
 ## LEAD

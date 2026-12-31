@@ -146,19 +146,19 @@
 - crim-144: treat bomb threat as serious
 - crim-145: never handle suspect device
 - crim-146: secondary device after blast
-- crim-147: presence in domestic calls
+- crim-147: RA 9262: enter the dwelling on a cry for help
 - crim-148: arrest and protect at domestic disturbance
-- crim-149: unity of command
+- crim-149: one ground commander, unity of command
 - crim-150: negotiate after stabilizing
-- crim-151: two types of critical incidents
+- crim-151: EO 82 Core Manual covers human-induced crises
 - crim-152: 5 Ps of crisis management
-- crim-153: diplomat abduction classification
-- crim-154: escalation to province
-- crim-155: transfer of command briefing
-- crim-156: pre-disaster stage
-- crim-157: post-disaster stage
-- crim-158: alert level high
-- crim-159: CMC head designates IC
+- crim-153: EO 82: DILG Secretary for riots and violent strikes
+- crim-154: RA 10121: two municipalities, provincial DRRM council leads
+- crim-155: ICS transfer of command briefing
+- crim-156: RA 10121: preparedness
+- crim-157: RA 10121: rehabilitation
+- crim-158: EO 82: activate ICS at approaching crisis level
+- crim-159: RA 10121: local chief executive chairs DRRM council
 - crim-160: ICS operations function
 - crim-161: descriptive design
 - crim-162: correlational design
