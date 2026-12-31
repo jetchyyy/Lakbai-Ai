@@ -80,3 +80,23 @@
 - micp-b01-078: Thin Mueller-Hinton agar (<3 mm vs 4 mm standard) produces falsely large zones (false susceptibility)
 - micp-b01-079: Microscopy figure comparing Enterobius (4-6 h embryonation on skin) vs fertilized Ascaris (soil maturation)
 - micp-b01-080: Campy-BAP/Skirrow agar at 42C microaerophilic for 48 h in routine stool culture for C. jejuni
+- micp-b01-081: WHO malaria thick-smear standard requires >=100 oil-immersion fields before negative report
+- micp-b01-082: Daily positive Cryptosporidium control slide QC for modified acid-fast fecal staining
+- micp-b01-083: Ascaris lumbricoides larval migration through alveoli causing Loffler's eosinophilic pneumonitis
+- micp-b01-084: Entamoeba histolytica/dispar trophozoite nucleus with fine even peripheral chromatin and central karyosome
+- micp-b01-085: Quellung (Neufeld) capsular swelling reaction for Streptococcus pneumoniae confirmation
+- micp-b01-086: Delay stool O&P 1-2 weeks after metronidazole/bismuth subsalicylate to avoid false-negative suppression
+- micp-b01-087: Plasmodium knowlesi in Palawan mimicking P. malariae bands + P. falciparum rings with high parasitemia
+- micp-b01-088: Needle-aspirated pus or deep tissue biopsy from unopened nodule for Sporothrix schenckii culture
+- micp-b01-089: Influenza A eight-segment -ssRNA genome enabling genetic reassortment (antigenic shift)
+- micp-b01-090: Bartonella henselae requires fresh chocolate/blood agar in 5-10% CO2 for 14-21 days
+- micp-b01-091: Trichostrongylus eggs (85 um, pointed pole, 16-32 cell morula) vs hookworm eggs
+- micp-b01-092: Echinostoma ilocanum from Pila luzonica snails with 49-51 circumoral collar spines
+- micp-b01-093: Burkholderia cepacia complex in CF (BCSA+, weak oxidase+, LDC+, ONPG+, colistin-R, 42C-)
+- micp-b01-094: Leishmania donovani promastigotes injected by sandfly transforming into macrophage amastigotes
+- micp-b01-095: Viral plaque assay under agarose overlay measures infectious PFU/mL rather than total RNA
+- micp-b01-096: Staphylococcus aureus small-colony variants (SCVs) pinpoint, non-hemolytic, tube-coagulase/nuc+
+- micp-b01-097: Wheatley trichrome 70% alcohol-iodine step removes mercuric chloride fixative crystals
+- micp-b01-098: Derepressed chromosomal AmpC in Enterobacter cloacae (cefoxitin-R, cefepime-S, clavulanate-)
+- micp-b01-099: Dracunculus medinensis acquired by drinking unfiltered water with Cyclops copepods
+- micp-b01-100: Delayed entry (14 h at 35C) in automated blood culture reaches stationary phase causing false-negative CO2 curve
