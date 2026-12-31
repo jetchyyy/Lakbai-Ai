@@ -601,7 +601,7 @@
     "difficulty": "easy",
     "topic": "Blood group systems",
     "category": "theory",
-    "question": "A patient with the D+C-E-c+e+ phenotype has the antibody panel pattern shown in the grid (all other antigens ruled out). Which single antibody explains reactivity with both C+D- and C-D+ cells?",
+    "question": "A D-C-E-c+e+ (rr) patient has the antibody panel pattern shown in the grid (all non-Rh antibodies ruled out). Which single antibody explains reactivity with both C+D- and C-D+ cells?",
     "options": [
       "Anti-e",
       "Anti-Cw",
@@ -609,11 +609,11 @@
       "Anti-f"
     ],
     "answer": 2,
-    "explanation": "The G antigen is present on nearly all red cells that express either C or D (and absent on r/r cells). Therefore, anti-G reacts with both C+D- and C-D+ panel cells, mimicking the combined reactivity of anti-C plus anti-D; adsorption/elution studies are needed to distinguish anti-G from true anti-D plus anti-C in pregnant patients who may still require RhIG.",
+    "explanation": "Because the patient is D-C-E-c+e+ (rr), they lack both D and C (and thus lack the G antigen, which is present on nearly all D+ or C+ red cells). Cell 4 (rr) rules out anti-c and anti-e (homozygous), and Cell 5 (r''r) rules out anti-E, leaving anti-G as the single specificity that reacts with both C+D- (Cell 2) and C-D+ (Cell 3) cells; combined anti-D plus anti-C is not offered as a single-antibody choice and requires adsorption/elution to distinguish from anti-G in pregnancy.",
     "reference": "Harmening's Modern Blood Banking & Transfusion Practices: Rh Blood Group System",
     "figure": {
       "type": "bloodBankGrid",
-      "title": "Rh Antibody Specificity Work-up",
+      "title": "D-C- Patient Rh Antibody Panel",
       "rowHeader": "Cell",
       "groups": [
         {
@@ -685,6 +685,20 @@
             "0",
             "0",
             "0",
+            "+",
+            "+",
+            "0",
+            "0",
+            "0",
+            "2+"
+          ]
+        },
+        {
+          "label": "5 (r''r)",
+          "cells": [
+            "0",
+            "0",
+            "+",
             "+",
             "+",
             "0",
@@ -793,7 +807,7 @@
       "Repeat Anti-D after ficin treatment to confirm true D-negative status",
       "Perform a Kleihauer-Betke test before deciding her RhD type",
       "Treat as RhD negative unless genotyping rules out partial D",
-      "Treat as RhD positive and withhold RhIG in all cases"
+      "Treat as RhD positive and withhold RhIG without further testing"
     ],
     "answer": 2,
     "explanation": "Under AABB Standards and CAP/ACOG guidance, weak D testing is not required for recipients/pregnant patients; if weak D is detected serologically without RHD genotyping, the patient should be managed as RhD negative (receiving RhD-negative blood and RhIG) because partial D variants can form anti-D. Genotyping (e.g., weak D types 1, 2, or 3) can safely classify eligible patients as RhD positive.",
@@ -1200,9 +1214,9 @@
     "category": "theory",
     "question": "Under Republic Act No. 11166 (Philippine HIV and AIDS Policy Act), what action must a blood center take when a donated unit tests reactive for HIV?",
     "options": [
-      "Publish the donor's name in the hospital registry to prevent re-donation",
-      "Retest the unit three times and release if two results are negative",
-      "Autoclave the unit after 7 days and retain the plasma for fractionation",
+      "Defer the donor for 12 months and retest before the next donation",
+      "Retest the unit in duplicate and release if both repeat tests are nonreactive",
+      "Dispose of the unit immediately and defer the donor without notification",
       "Defer the donor, notify and counsel them, and refer for care"
     ],
     "answer": 3,
@@ -2374,7 +2388,7 @@
     "difficulty": "medium",
     "topic": "Blood bank procedures and compatibility testing",
     "category": "theory",
-    "question": "A technologist performs a major AHG crossmatch on three donor units for a patient with a history of anti-E, recording the results in the grid. Which unit is compatible and acceptable for transfusion?",
+    "question": "A technologist phenotypes three ABO-compatible donor units for the E antigen and performs a major AHG crossmatch for a patient with a history of anti-E, recording the results in the grid. Which unit is acceptable for transfusion?",
     "options": [
       "Donor 3 only",
       "Donors 1 and 3",
@@ -2382,13 +2396,14 @@
       "Donor 2 only"
     ],
     "answer": 2,
-    "explanation": "Donor 1 shows 0 reactivity at IS, 37°C, and AHG, with a valid 2+ check-cell (CC) control, confirming compatibility. Donor 2 reacted 3+ at IS (incompatible, likely ABO mismatch or cold antibody), and Donor 3 reacted 2+ at AHG (incompatible, likely E-positive).",
+    "explanation": "A patient with a history of anti-E must receive E-negative units that are also AHG-crossmatch compatible. Donor 1 is confirmed E-negative (0) and shows 0 reactivity at IS, 37°C, and AHG with valid 2+ check cells. Donor 2 is E-negative but reacted 3+ at IS (incompatible), and Donor 3 is E-positive and reacted 2+ at AHG.",
     "reference": "AABB Technical Manual: Pretransfusion Testing",
     "figure": {
       "type": "bloodBankGrid",
       "title": "Major Crossmatch Panel",
       "rowHeader": "Unit",
       "headers": [
+        "E Ag",
         "IS",
         "37°C",
         "AHG",
@@ -2401,12 +2416,14 @@
             "0",
             "0",
             "0",
+            "0",
             "2+"
           ]
         },
         {
           "label": "Donor 2",
           "cells": [
+            "0",
             "3+",
             "NT",
             "NT",
@@ -2416,6 +2433,7 @@
         {
           "label": "Donor 3",
           "cells": [
+            "+",
             "0",
             "0",
             "2+",
@@ -3432,13 +3450,13 @@
     "category": "theory",
     "question": "A patient with severe bacterial sepsis has a negative qualitative slide CRP agglutination test on undiluted serum, but when the technologist dilutes the serum 1:10 and 1:20, strong 3+ agglutination appears. What explains this finding?",
     "options": [
-      "Prozone (hook) effect caused by marked antigen excess",
-      "Rheumatoid factor binding to the IgM indicator",
-      "Cold agglutinin interference resolved by dilution",
-      "Postzone effect caused by insufficient latex reagent"
+      "Postzone (high-dose hook) effect from antigen excess",
+      "Prozone effect caused by marked antibody excess",
+      "Rheumatoid factor binding to the IgM indicator reagent",
+      "Cold agglutinin interference resolved by serum dilution"
     ],
     "answer": 0,
-    "explanation": "In a slide CRP test (anti-CRP-coated latex particles mixed with patient serum), extremely high serum CRP concentrations saturate all antibody binding sites on the latex beads, preventing lattice formation (prozone/hook effect). Serial dilution restores the zone of equivalence and yields true positive agglutination.",
+    "explanation": "In a slide CRP test (anti-CRP-coated latex particles mixed with patient serum), extremely high serum CRP concentrations (antigen excess) saturate all antibody binding sites on the latex beads, preventing lattice formation—a postzone (high-dose hook) effect. Prozone refers to false-negative agglutination from antibody excess, whereas serial dilution of serum restores the zone of equivalence in antigen excess.",
     "reference": "Turgeon's Immunology & Serology in Laboratory Medicine: Acute Phase Reactants"
   },
   {

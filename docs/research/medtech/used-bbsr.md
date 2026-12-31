@@ -121,7 +121,7 @@
 - bbsr-119: Haptoglobin depletion during intravascular hemolysis via macrophage clearance
 - bbsr-120: NK cell killing via missing-self (reduced MHC Class I) recognition
 - bbsr-121: NADPH oxidase initiates neutrophil oxygen-dependent respiratory burst
-- bbsr-122: CRP slide test prozone (hook) effect resolved by serial dilution
+- bbsr-122: CRP slide test postzone (high-dose hook) effect from antigen excess resolved by dilution
 - bbsr-123: High-sensitivity CRP (hs-CRP) for cardiovascular risk stratification
 - bbsr-124: Procalcitonin elevation distinguishes bacterial sepsis from viral illness
 - bbsr-125: Alpha-1-antitrypsin deficiency (flat alpha-1 band, emphysema)
