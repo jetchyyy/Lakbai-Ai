@@ -80,3 +80,23 @@
 - cmic-078: Friable synovial mucin clot (Ropes test) indicating hyaluronate depolymerization in inflammatory/septic arthritis
 - cmic-079: Serum-synovial glucose difference >40 mg/dL supporting septic arthritis
 - cmic-080: Polarized synovial microscopy (needle-shaped negatively birefringent MSU crystals in gout)
+- cmic-081: Ragocytes (RA cells) — neutrophils with phagocytized immune complexes in rheumatoid arthritis
+- cmic-082: Chylous pleural effusion (milky after centrifugation, TG >110 mg/dL, chylomicrons, Sudan III+)
+- cmic-083: Hemothorax vs traumatic thoracentesis (pleural Hct >50% of peripheral blood Hct)
+- cmic-084: Light's criteria transudate (meets none of the three exudate criteria)
+- cmic-085: Serum-ascites albumin gradient (SAAG >=1.1 g/dL) indicating portal hypertension
+- cmic-086: Chart — Pleural fluid Light's criteria exudate + low pH 7.10 + low glucose 35 (empyema)
+- cmic-087: Adenocarcinoma morulae (high N:C, nuclear molding) vs reactive mesothelial cells
+- cmic-088: Pleural fluid eosinophilia (>=10%) from air or blood in pleural space (pneumo/hemothorax)
+- cmic-089: Midstream clean-catch urine collection instructions (front-to-back, discard initial stream)
+- cmic-090: 24-hour urine collection timing (discard start void, save all through end void)
+- cmic-091: First-morning urine specimen optimal for orthostatic proteinuria, hCG, and casts
+- cmic-092: 2:00-4:00 PM afternoon urine specimen optimal for urobilinogen peak
+- cmic-093: Boric acid (gray-top) preservative for urine culture transport at room temperature
+- cmic-094: 6N HCl acidification (<pH 3.0) + refrigeration for 24-hour catecholamines/VMA
+- cmic-095: Three-tube CSF distribution (Tube 3 to hematology for cell count/differential)
+- cmic-096: Avoiding powdered EDTA/lithium heparin for synovial crystal exam (crystal artifact)
+- cmic-097: Immediate CSF cell count (lysis) and avoiding refrigeration for cold-sensitive Neisseria/Haemophilus
+- cmic-098: Refrigeration at 2-8C precipitating amorphous urates/phosphates
+- cmic-099: Equilibrating refrigerated urine to 20-25C before dipstick (slow enzyme kinetics if cold)
+- cmic-100: Semen off-site transport at 20-37C delivered within 1 hour
