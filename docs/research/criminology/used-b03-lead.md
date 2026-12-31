@@ -31,7 +31,7 @@
 - lead-b03-029: redraw patrol beats by call workload
 - lead-b03-030: NAPOLCOM regular commissioners: at least one woman
 - lead-b03-031: servant leadership puts followers' needs first
-- lead-b03-032: flag may not be printed on handkerchiefs for sale
+- lead-b03-032: no words or marks may be added to the flag
 - lead-b03-033: critical path in project scheduling
 - lead-b03-034: referent versus expert power pair
 - lead-b03-035: order-maintenance policing against minor disorder

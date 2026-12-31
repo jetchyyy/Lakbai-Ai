@@ -66,7 +66,7 @@
 - claj-b03-064: Dangerous Drugs Board as policy-making body
 - claj-b03-065: RTC takes criminal cases not assigned to another court
 - claj-b03-066: definition of prima facie evidence
-- claj-b03-067: later declaration of nullity of first marriage does not erase bigamy
+- claj-b03-067: void first marriage is a defense in bigamy without prior declaration (Pulido, 2021)
 - claj-b03-068: act on 15th birthday: exempt, intervention
 - claj-b03-069: suspension of arraignment for unsound mind
 - claj-b03-070: mercy killing at victim's request: Art. 253 heavier form
@@ -80,7 +80,7 @@
 - claj-b03-078: school authorities who allow hazing liable as accomplices
 - claj-b03-079: fugitives from justice held in city or district jails
 - claj-b03-080: BP 22: no reservation of separate civil action
-- claj-b03-081: reprieve postpones execution, no extinction
+- claj-b03-081: nighttime aggravates only when sought or when it facilitated the crime
 - claj-b03-082: extraterritorial application: Philippine airship
 - claj-b03-083: unnecessary severity in executing a valid search warrant
 - claj-b03-084: notification duty after ATC-authorized custody
