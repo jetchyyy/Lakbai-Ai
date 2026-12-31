@@ -1,0 +1,28 @@
+# CORA practice items: one idea each
+
+- cora-001: retribution defined by desert and proportion
+- cora-002: John Howard and The State of the Prisons
+- cora-003: Auburn congregate silent system
+- cora-004: Bentham's Panopticon
+- cora-005: constitutional ban: physical or degrading punishment of prisoners
+- cora-006: general deterrence: example to the town
+- cora-007: specific deterrence: same offender
+- cora-008: rehabilitation through treatment and trade
+- cora-009: restorative justice meeting
+- cora-010: Pennsylvania versus Auburn contrast
+- cora-011: Sykes pains of imprisonment
+- cora-012: prisonization
+- cora-013: Mandela Rule 4 purposes
+- cora-014: Bangkok Rules: no segregation of pregnant women
+- cora-015: five-year sentence goes to BuCor
+- cora-016: provincial jail control
+- cora-017: district jail for clustered municipalities
+- cora-018: jail custody of certified violent mentally ill pending transfer
+- cora-019: BJMP head and rank
+- cora-020: therapeutic community within BuCor behavior modification
+- cora-021: BuCor reception and diagnostics classifies
+- cora-022: BJMP close confinement limit
+- cora-023: disciplinary board chair
+- cora-024: warden review of board decision
+- cora-025: dark cell prohibited
+- cora-026: BJMP entry age and degree
