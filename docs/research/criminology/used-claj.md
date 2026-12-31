@@ -208,3 +208,13 @@
 - claj-206 civil action deemed instituted unless waived, reserved
 - claj-207 control of prosecution
 - claj-208 amendment before plea without leave
+- claj-209 in flagrante vs hot pursuit
+- claj-210 warrantless arrest: days-later report not allowed
+- claj-211 plain view: closed container
+- claj-212 stop and frisk vs incidental search
+- claj-213 body camera: arrest vs search warrant effect
+- claj-214 consent: intimidation is not consent
+- claj-215 checkpoint: routine inspection limits
+- claj-216 anonymous tip alone
+- claj-217 search before arrest reversed
+- claj-218 warrant: 10-day validity
