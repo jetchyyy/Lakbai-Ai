@@ -6,3 +6,11 @@
 - `crim-b01-042`: Chose "Stop her unless she is cleared, and use her only if extremely necessary and briefed"; need to verify exact 2010 PNP POP rule on relatives/friends in hostage negotiation.
 - `crim-b01-043`: Chose "The barangay where the workplace is located" (RA 7160 Sec. 409(d)) over respondent's residence (Sec. 409(b)).
 - `crim-b01-050`: Chose "Call the attention of the leaders and ask them to prevent disturbance"; need to verify exact 2010 PNP POP wording.
+
+## CRIM Batch 2 (051-100)
+- `crim-b01-056`: Unsure between "All of its officers and directors" and "A majority of its officers and directors" under RA 11131.
+- `crim-b01-060`: Chose "Not more than one year, and it may be renewed" under RA 11131; need to verify exact temporary permit duration.
+- `crim-b01-062`: Chose "Tell the principal of the need to evacuate, but issue no police order"; need to verify 2010 PNP POP bomb threat evacuation rule.
+- `crim-b01-064`: Chose "Reprimand, suspension of up to two years, or both"; need to verify 2024 Code of Ethics penalty provision.
+- `crim-b01-086`: Chose "Processing, debriefing and sworn statements at a neutral, secured place"; need to verify 2010 PNP POP post-incident hostage procedure.
+- `crim-b01-094`: Chose "Before arraignment"; need to verify exact RA 9344 / AM 02-1-18-SC timing for court diversion.
