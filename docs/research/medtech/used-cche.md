@@ -200,3 +200,23 @@
 - cche-198: Third-generation TSH as sensitive initial screen for primary thyroid disease
 - cche-199: High-dose biotin interference (falsely low TSH, falsely high FT4)
 - cche-200: Pregnancy estrogen increasing TBG and total T4 with normal FT4 and TSH
+- cche-201: Free/total T3 testing when TSH suppressed and free T4 normal (T3 thyrotoxicosis)
+- cche-202: Simultaneous anti-thyroglobulin antibody (TgAb) testing with thyroglobulin
+- cche-203: Thyroid panel table chart (suppressed TSH, high FT4/T3, high TRAb = Graves)
+- cche-204: Central (secondary) hypothyroidism (low FT4 with inappropriately normal TSH)
+- cche-205: Nonthyroidal illness syndrome (low T3, high rT3, normal TSH/FT4 in ICU sepsis)
+- cche-206: Mid-cycle LH surge triggering ovulation and corpus luteum formation
+- cche-207: Leydig cells synthesizing testosterone under LH stimulation
+- cche-208: Syncytiotrophoblast hCG rescuing corpus luteum progesterone in early pregnancy
+- cche-209: Primary ovarian insufficiency (high FSH/LH, low estradiol)
+- cche-210: Polycystic ovary syndrome (PCOS: high free T, low SHBG, LH:FSH > 2)
+- cche-211: Zona fasciculata as site of cortisol synthesis in adrenal cortex
+- cche-212: Cortisol circadian rhythm (06:00-08:00 peak, midnight nadir)
+- cche-213: Overnight 1-mg dexamethasone suppression test rationale (no immunoassay cross-reaction)
+- cche-214: Plasma free / urine fractionated metanephrines for pheochromocytoma
+- cche-215: Primary adrenal insufficiency (Addison: low cortisol, high ACTH, low Na, high K)
+- cche-216: 21-hydroxylase CAH (high 17-OHP, salt wasting, virilization)
+- cche-217: PTH raising serum calcium and lowering serum phosphate
+- cche-218: Humoral hypercalcemia of malignancy via PTHrP (suppressed intact PTH)
+- cche-219: Benzoylecgonine as urinary cocaine metabolite
+- cche-220: Lipophilic adipose storage prolonging urinary THC-COOH detection
