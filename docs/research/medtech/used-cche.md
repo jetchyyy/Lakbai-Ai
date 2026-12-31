@@ -60,3 +60,23 @@
 - cche-058: Re-testing bracketed patient samples after mid-day QC failure
 - cche-059: Lean value-stream mapping to eliminate non-value-added workflow steps
 - cche-060: Ishikawa (fishbone) cause-and-effect diagram for root-cause analysis
+- cche-061: PDSA Study phase analyzing turnaround-time data against baseline
+- cche-062: Middleware delta check flagging acute K+ jump (mislabeling/hemolysis)
+- cche-063: Critical-value (K+ >= 6.5 mmol/L) immediate phone notification and read-back
+- cche-064: DOH HCWM 4th ed. (2020) brown container for chemical/pharmaceutical waste
+- cche-065: DOH HCWM 4th ed. (2020) orange liner in lead-lined container for radioactive waste
+- cche-066: 16-section Safety Data Sheet (SDS) for chemical hazard & spill info
+- cche-067: DOH HCWM 4th ed. (2020) no re-sorting of poorly segregated waste
+- cche-068: DOH HCWM 4th ed. (2020) no pouring liquid chemical waste down drain
+- cche-069: NFPA 704 red quadrant rating 4 extreme flammability
+- cche-070: Compressed gas cylinder upright securing with safety cap
+- cche-071: Class C fire extinguisher for energized electrical analyzer fire
+- cche-072: Chemical fume hood exhausted outside for volatile xylene extraction
+- cche-073: Adding concentrated acid slowly to cold water (AA rule)
+- cche-074: Immediate 15-minute eyewash flush for NaOH splash
+- cche-075: Aldosterone promoting distal Na+ reabsorption and K+/H+ excretion
+- cche-076: Increased plasma osmolality stimulating hypothalamic ADH release
+- cche-077: Pseudohyponatremia in severe hypertriglyceridemia on indirect ISE
+- cche-078: Calculated serum osmolality from Na+, glucose, and BUN
+- cche-079: Anion gap without potassium calculation
+- cche-080: Katz hyperglycemia-corrected serum sodium calculation

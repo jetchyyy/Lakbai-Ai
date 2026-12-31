@@ -66,3 +66,18 @@ def cche_044():
 def cche_045():
     tea, bias, cv = 10.0, 2.0, 1.6
     return (tea - abs(bias)) / cv
+
+
+def cche_078():
+    na, glu, bun = 140.0, 180.0, 28.0
+    return 2.0 * na + glu / 18.0 + bun / 2.8
+
+
+def cche_079():
+    na, cl, hco3 = 138.0, 100.0, 18.0
+    return na - (cl + hco3)
+
+
+def cche_080():
+    na, glu = 128.0, 600.0
+    return na + 1.6 * ((glu - 100.0) / 100.0)
