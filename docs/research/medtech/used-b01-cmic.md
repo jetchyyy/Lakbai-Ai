@@ -1,0 +1,22 @@
+# Used ideas: b01-cmic (Mock Board 1 - Clinical Microscopy)
+
+- cmic-b01-001: Pseudochylous (chyliform) pleural effusion (turbid after spin, TG <50, cholesterol >250, notched crystals)
+- cmic-b01-002: Synovial fluid lactate (>25 mg/dL, markedly elevated in non-gonococcal septic arthritis)
+- cmic-b01-003: Reagent strip specific gravity pH correction (+0.005 when pH >= 6.5)
+- cmic-b01-004: Leukocyte esterase reagent strip pad principle (indoxyl ester hydrolysis + diazonium salt -> purple)
+- cmic-b01-005: Chart — Posthepatic biliary obstruction (3+ urine bilirubin, normal 0.2 mg/dL urobilinogen)
+- cmic-b01-006: Reagent strip QC failure on new vial (hold patient results, check expiration/moisture, test fresh vial)
+- cmic-b01-007: Residual bleach oxidizing glucose and blood pads simultaneously (false-positive both)
+- cmic-b01-008: Microscopy — Uric acid crystal (acidic urine, soluble in NaOH)
+- cmic-b01-009: NEQAS/proficiency testing urine processed via routine patient workflow and staff
+- cmic-b01-010: Sudan III fat stain (orange-red triglycerides in oval fat bodies and fatty casts)
+- cmic-b01-011: Three-glass urine collection localizing chronic bacterial prostatitis (10x higher in 3rd tube)
+- cmic-b01-012: Standardized commercial urine sediment slide system (uniform chamber depth and volume)
+- cmic-b01-013: Chart — Rhabdomyolysis/myoglobinuria (3+ blood, 0-1 RBCs, clear serum, CK 18,500 U/L)
+- cmic-b01-014: Broad casts (dilated collecting ducts, extreme stasis, end-stage chronic renal failure)
+- cmic-b01-015: Amniotic fluid handling for L/S ratio (on ice, low-speed spin, refrigerate)
+- cmic-b01-016: CTAB turbidity / Berry spot test for mucopolysaccharidoses
+- cmic-b01-017: Tyrosine crystals (fine silky needles in sheaves/rosettes, acidic urine, severe liver disease)
+- cmic-b01-018: Alkaptonuria (homogentisic acid darkening urine on standing, positive Clinitest, negative glucose oxidase)
+- cmic-b01-019: Total sperm count per ejaculate calculation (1:20 dilution, 0.02 uL, 3.2 mL volume)
+- cmic-b01-020: Chyluria (milky urine clearing with ether, Sudan III+, lymphatic-urinary fistula)

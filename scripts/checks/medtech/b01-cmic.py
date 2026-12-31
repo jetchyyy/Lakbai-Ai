@@ -1,0 +1,7 @@
+"""Answer checks for mock board 1 CMIC (Clinical Microscopy)."""
+
+
+def cmic_b01_019():
+    count, dil, vol_ul, ejac_ml = 48, 20, 0.02, 3.2
+    conc_per_ml = (count * dil / vol_ul) * 1000
+    return conc_per_ml * ejac_ml
