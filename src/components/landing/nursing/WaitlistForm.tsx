@@ -80,6 +80,11 @@ const LICENSE_COPY: Record<
     short: 'CLE',
     schoolPlaceholder: 'e.g. PCCR, University of Baguio',
   },
+  mtle: {
+    name: 'Medical Technology',
+    short: 'MTLE',
+    schoolPlaceholder: 'e.g. UST, FEU-NRMF',
+  },
   cse: {
     name: 'Civil Service Exam',
     short: 'CSE',

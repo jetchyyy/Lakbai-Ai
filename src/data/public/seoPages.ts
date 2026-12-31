@@ -65,6 +65,17 @@ export const SEO_PAGES: SeoPage[] = [
     ],
   },
   {
+    path: '/medtech',
+    title: `Medical Technologist Licensure Exam (MTLE): passing score calculator and waitlist | ${BRAND}`,
+    description: 'Check six MTLE scores against the 75% average and 50% floor, see the subjects, weights and 2027 dates, and join the waitlist for our Medical Technology reviewer.',
+    heading: 'Medical Technologist Licensure Exam (MTLE) calculator and waitlist',
+    paragraphs: [
+      'The Medical Technologist Licensure Exam has six subjects over two days, 100 items each. To pass under RA 5527, you need a 75% weighted general average with no subject below 50%, and must not fail in 60% or more of the subjects by relative weight.',
+      'Weights: Clinical Chemistry 20%, Microbiology and Parasitology 20%, Clinical Microscopy 10%, Hematology 20%, Blood Banking and Serology 20%, and Histopathologic Techniques, Medical Technology Laws and Ethics 10%.',
+      `The second 2027 exam is set for 7-8 August. ${BRAND} is building a reviewer for it: join the waitlist and we will email you when it opens. We are not affiliated with PRC or the Board of Medical Technology.`,
+    ],
+  },
+  {
     path: '/drivers-license',
     title: DL_TITLE,
     description: DL_DESCRIPTION,
