@@ -3,3 +3,6 @@
 ## CLAJ Batch 1 (001-050)
 - `claj-b02-006`: Murder vs. Homicide — Art. 248(4) RPC explicitly includes "earthquake" as a qualifying circumstance of murder, though Art. 14(7) also lists calamity as a generic aggravating circumstance. Picked Murder, qualified by the calamity, but need to verify Art. 248(4) vs Art. 14(7) exact wording.
 - `claj-b02-041`: RA 11926 (2022) amending RPC Art. 254 (Discharge of firearms). Unsure whether the 2022 amendment imposes a higher penalty on PNP/AFP members regardless of duty status (and "for his being off duty" is a weird distractor) or same penalty as private person when off duty. Need to check RA 11926 primary text.
+
+## CLAJ Batch 2 (051-100)
+- `claj-b02-092`: Clear best option among the four, though need to verify exact wording of RA 11313 Sec. 15 ("in uniform" vs any uniformed member).
