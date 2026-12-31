@@ -38,8 +38,8 @@
 - crim-b03-036: panel study of same students
 - crim-b03-037: bond to keep the peace under RA 9262
 - crim-b03-038: must report domestic call even after reconciliation
-- crim-b03-039: collective efficacy explains neighborhood difference
-- crim-b03-040: EO 82: Energy Secretary for energy supply threats
+- crim-b03-039: inner containment insulates despite weak supervision
+- crim-b03-040: media handled by the Public Information Officer
 - crim-b03-041: object permanence
 - crim-b03-042: Beccaria: clear and published laws
 - crim-b03-043: RA 6713 simple living
@@ -78,7 +78,7 @@
 - crim-b03-076: plan a before-after comparison for a patrol scheme
 - crim-b03-077: Type I error in a training study
 - crim-b03-078: vishing advice: caller ID can be spoofed
-- crim-b03-079: span of control: split fourteen into teams
+- crim-b03-079: every incident has an action plan, not always written
 - crim-b03-080: mode for nominal data
 - crim-b03-081: gross negligence with property damage: suspend or revoke
 - crim-b03-082: Durkheim: crime reaction unites and marks boundaries
@@ -97,6 +97,6 @@
 - crim-b03-095: existing groups comparison is not an experiment
 - crim-b03-096: pangkat extension of up to fifteen days
 - crim-b03-097: situational prevention: reduce provocations by separating rivals
-- crim-b03-098: refuse to suppress a finding for extra fee
+- crim-b03-098: needless examinations to raise fee is deceit
 - crim-b03-099: child courier arrested: separate detention, free legal aid
 - crim-b03-100: default legal representative: spouse first

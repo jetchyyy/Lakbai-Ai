@@ -21,7 +21,7 @@
 - cora-b03-019: GCTA computation across year 5 to 6: 576 days
 - cora-b03-020: absolute pardon petition needs affidavits of two community members
 - cora-b03-021: Bridewell as early house of correction
-- cora-b03-022: light violation (littering): three months no GCTA
+- cora-b03-022: Superintendent may mitigate a disciplinary penalty
 - cora-b03-023: parolee's death without certificate: affidavit of barangay chairman or relative
 - cora-b03-024: prisoner may refuse a religious visit (Mandela 65)
 - cora-b03-025: parole cancelled for concealed material information
@@ -37,8 +37,8 @@
 - cora-b03-035: penal transportation described
 - cora-b03-036: no body cavity search of visiting children
 - cora-b03-037: objection to parole does not by itself disqualify
-- cora-b03-038: regional director appoints jail officer I, CSC attests
-- cora-b03-039: malingering: less serious violation, six months
+- cora-b03-038: promotion needs passed psychological, drug and physical tests
+- cora-b03-039: teaching allowance supported by Certificate of Teaching
 - cora-b03-040: staff in direct contact should not be routinely armed
 - cora-b03-041: one-escape PDL may be medium security after five years
 - cora-b03-042: penalty for officer violating RA 10592
@@ -83,10 +83,10 @@
 - cora-b03-081: Elizabeth Fry and women prisoners
 - cora-b03-082: warden certifies actual release date to parole officer
 - cora-b03-083: no imprisonment for debt
-- cora-b03-084: GCTA total over first five years: 1,308 days
+- cora-b03-084: loyalty deduction base is the whole sentence
 - cora-b03-085: recognizance for probation applicant before serving sentence
 - cora-b03-086: social inquiry report: opinions must be identified
-- cora-b03-087: no penalty not prescribed before commission (Art. 21)
+- cora-b03-087: John Augustus father of probation
 - cora-b03-088: gallantry: promotion to next rank after DILG and CSC validation
 - cora-b03-089: early absolute pardon: government examination
 - cora-b03-090: injured PDL worker: pay for absent days up to six months
