@@ -1,0 +1,202 @@
+# CRIM practice items: one idea each
+
+- crim-001: classical school: certainty and promptness rest on rational calculation
+- crim-002: neo-classical adjustment for age and mental state
+- crim-003: positivism studies the offender
+- crim-004: Garofalo natural crime
+- crim-005: mala prohibita example: expired registration
+- crim-006: consensus view identification
+- crim-007: conflict view: ordinance serving store owners
+- crim-008: deviance versus crime
+- crim-009: Conklin professional robber
+- crim-010: Conklin opportunist robber
+- crim-011: Conklin addict robber
+- crim-012: white-collar crime: bank officer
+- crim-013: habitual versus occasional offender
+- crim-014: victimless crime basis
+- crim-015: scope of practice: questioned document specialist
+- crim-016: privilege: civil service eligibility
+- crim-017: lateral entry preference
+- crim-018: career: private detective agency
+- crim-019: teaching as practice
+- crim-020: research practice clause
+- crim-021: Goring refutes Lombroso
+- crim-022: somatotype mesomorph and criticism
+- crim-023: Jukes versus Kallikaks
+- crim-024: MAOA gene-environment interaction
+- crim-025: serotonin and impulsive aggression
+- crim-026: twin study confound
+- crim-027: rational choice: motorcycle
+- crim-028: CPTED natural surveillance
+- crim-029: crime pattern vs routine activity
+- crim-030: broken windows sequence
+- crim-031: routine activity guardian element
+- crim-032: broken windows criticism
+- crim-033: risk factor domains
+- crim-034: school and peer risk
+- crim-035: protective factor: watchful adults
+- crim-036: risk is probability not destiny
+- crim-037: differential association: pickpocketing
+- crim-038: Shaw and McKay zone in transition
+- crim-039: labeling secondary deviance vs primary
+- crim-040: Merton ritualism
+- crim-041: Erikson adolescence
+- crim-042: Piaget conservation
+- crim-043: Bandura vicarious reinforcement vs operant
+- crim-044: Skinner extinction plus positive reinforcement
+- crim-045: PTSD features
+- crim-046: delusion vs hallucination
+- crim-047: talking with a person with delusion
+- crim-048: depression and suicide risk response
+- crim-049: alcohol withdrawal in custody
+- crim-050: consistent limits with personality disorder
+- crim-051: father of victimology
+- crim-052: secondary victimization
+- crim-053: lifestyle exposure theory
+- crim-054: victim precipitation case
+- crim-055: cyberstalking victim advice
+- crim-056: proper use of profiling
+- crim-057: facilitation versus precipitation
+- crim-058: phishing vs server intrusion
+- crim-059: Mendelsohn completely innocent victim
+- crim-060: critique of victim precipitation
+- crim-061: economic abuse
+- crim-062: WPP administered by DOJ
+- crim-063: BPO by kagawad
+- crim-064: BPO duration
+- crim-065: warrantless arrest during violence
+- crim-066: law officer witness exclusion
+- crim-067: no forced compromise in VAWC
+- crim-068: safety duties to victim
+- crim-069: witness confidentiality
+- crim-070: intoxication is no defense
+- crim-071: client definition
+- crim-072: private dealings covered
+- crim-073: conflict of interest
+- crim-074: misrepresentation of experience
+- crim-075: protect profession from unqualified
+- crim-076: law enforcement codes complement
+- crim-077: colleague disrespect
+- crim-078: life-long learning
+- crim-079: forensic truth over pressure
+- crim-080: plagiarism by author
+- crim-081: oath: Constitution first
+- crim-082: oath: voluntary without reservation
+- crim-083: academe impartiality
+- crim-084: humane treatment of PDL
+- crim-085: client confidentiality
+- crim-086: reasonable fees
+- crim-087: no delegation to non-criminologist
+- crim-088: expired PIC
+- crim-089: abetting illegal practice
+- crim-090: misleading advertising
+- crim-091: use of another's card
+- crim-092: Chapter IV violations grave
+- crim-093: confidentiality vs fairness
+- crim-094: comparing Chapter IV and other violations
+- crim-095: UNCC force limit
+- crim-096: presumption of innocence in UDHR
+- crim-097: superior orders no defense to torture
+- crim-098: medical attention in custody
+- crim-099: confidentiality of police information
+- crim-100: refusing bribe and reporting
+- crim-101: family supervision influence
+- crim-102: peer influence mechanism
+- crim-103: school bonding protective
+- crim-104: Moffitt adolescence-limited
+- crim-105: gender figures critique
+- crim-106: drug-delinquency direction
+- crim-107: subculture vs strain
+- crim-108: adolescence and persistence
+- crim-109: RA 7610 child definition
+- crim-110: PD 603 responsibility versus right
+- crim-111: parent exploiting child for begging
+- crim-112: child working in family business
+- crim-113: child performer permit
+- crim-114: hours for 15 to 17
+- crim-115: CICL definition
+- crim-116: 8-hour turnover
+- crim-117: search and no detention cell
+- crim-118: persons present at child's statement
+- crim-119: social worker sets program for 15 and below
+- crim-120: police-level diversion
+- crim-121: diversion above 6 years
+- crim-122: admission in diversion not used
+- crim-123: ordinance violation
+- crim-124: tertiary intervention level
+- crim-125: automatic suspended sentence
+- crim-126: objective of rehabilitation
+- crim-127: court order for facility
+- crim-128: female children in institution
+- crim-129: after-care six months
+- crim-130: options at 18 during suspension
+- crim-131: mediation definition
+- crim-132: arbitration definition
+- crim-133: early neutral evaluation non-binding
+- crim-134: ADR excluded matters
+- crim-135: barangay conciliation precondition
+- crim-136: venue for real property
+- crim-137: pangkat after mediation fails
+- crim-138: appearance without counsel
+- crim-139: repudiation for intimidation
+- crim-140: direct to court when detained
+- crim-141: hostage first responder duty
+- crim-142: clearance to talk to hostage-taker
+- crim-143: when tactical assault is justified
+- crim-144: treat bomb threat as serious
+- crim-145: never handle suspect device
+- crim-146: secondary device after blast
+- crim-147: presence in domestic calls
+- crim-148: arrest and protect at domestic disturbance
+- crim-149: unity of command
+- crim-150: negotiate after stabilizing
+- crim-151: two types of critical incidents
+- crim-152: 5 Ps of crisis management
+- crim-153: diplomat abduction classification
+- crim-154: escalation to province
+- crim-155: transfer of command briefing
+- crim-156: pre-disaster stage
+- crim-157: post-disaster stage
+- crim-158: alert level high
+- crim-159: CMC head designates IC
+- crim-160: ICS operations function
+- crim-161: descriptive design
+- crim-162: correlational design
+- crim-163: phenomenology definition
+- crim-164: case study definition
+- crim-165: negative correlation meaning
+- crim-166: correlation not causation
+- crim-167: design choice: lived experience
+- crim-168: descriptive survey proportion
+- crim-169: case vs phenomenology
+- crim-170: third-variable confound
+- crim-171: probability sampling
+- crim-172: test-retest reliability
+- crim-173: reliable but not valid
+- crim-174: stratified sampling
+- crim-175: mean and median with outlier
+- crim-176: median resists outliers
+- crim-177: null hypothesis
+- crim-178: independent variable
+- crim-179: researchable question
+- crim-180: IPO conceptual framework
+- crim-181: synthesis and gap
+- crim-182: directional hypothesis
+- crim-183: dependent variable
+- crim-184: testable hypothesis
+- crim-185: design with comparison group
+- crim-186: aligned research plan
+- crim-187: informed consent
+- crim-188: anonymity vs confidentiality
+- crim-189: fabrication vs falsification
+- crim-190: PDL research safeguards
+- crim-191: consent and assent
+- crim-192: right to withdraw
+- crim-193: confidentiality through identifiers
+- crim-194: data privacy in research
+- crim-195: funder pressure
+- crim-196: conflict of interest in ethics review
+- crim-197: p-value decision
+- crim-198: percentage computation
+- crim-199: nonsignificant correlation
+- crim-200: over-generalization
