@@ -30,3 +30,8 @@ def hema_b01_043():
 def hema_b01_060():
     a_test, a_blank, a_water = 0.420, 0.020, 0.820
     return (a_test - a_blank) / (a_water - a_blank) * 100
+
+
+def hema_b01_064():
+    inr, mnpt, isi = 3.375, 12.0, 1.50
+    return mnpt * (inr ** (1 / isi))

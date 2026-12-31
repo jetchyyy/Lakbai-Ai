@@ -60,3 +60,23 @@
 - hema-b01-058: Relative lymphocytosis from absolute neutropenia vs true absolute lymphocytosis
 - hema-b01-059: Westgard R_4s random error rule (+2.3 SD and -2.1 SD within-run spread >4 SD)
 - hema-b01-060: Calculation — Osmotic fragility percent hemolysis at 0.50% NaCl
+- hema-b01-061: Serum ferritin as most specific noninvasive indicator of depleted iron stores
+- hema-b01-062: Time- and temperature-dependent FVIII inhibitor requiring 1-2h 37C incubation on 1:1 mix
+- hema-b01-063: Band 3 (AE1) mediating erythrocyte chloride shift (HCO3-/Cl- exchange)
+- hema-b01-064: Calculation — Solving for PT from INR, MNPT, and ISI
+- hema-b01-065: Microscopy figure — Acanthocyte in alcoholic cirrhosis spur cell anemia (cholesterol loading)
+- hema-b01-066: HFE C282Y hereditary hemochromatosis causing inappropriately low hepcidin
+- hema-b01-067: Chart figure — Evans syndrome (warm AIHA + ITP, 3+ IgG DAT, no schistocytes)
+- hema-b01-068: G-banded karyotyping requiring viable dividing cells arrested in metaphase
+- hema-b01-069: Howell-Jolly body DNA falsely elevating automated fluorescent reticulocyte count
+- hema-b01-070: Tilted Westergren ESR tube falsely elevating ESR via Boycott convection effect
+- hema-b01-071: Within-run precision (repeatability) verification with 20 consecutive QC replicates
+- hema-b01-072: Thrombin-thrombomodulin complex switching thrombin to activate Protein C
+- hema-b01-073: Chart figure — Elevated MCHC persisting after 37C warming in spherocytosis (DAT next)
+- hema-b01-074: Flow cytometry forward-angle light scatter (FSC) reflecting cell size/volume
+- hema-b01-075: Underfilled citrate tube (<90%) leaving excess citrate to chelate added CaCl2
+- hema-b01-076: CLSI GP41 drawing below an IV line after stopping infusion for 2+ minutes
+- hema-b01-077: Alpha-2-antiplasmin directly neutralizing free circulating plasmin
+- hema-b01-078: Splenic macrophage pitting of Heinz bodies forming bite cells in G6PD deficiency
+- hema-b01-079: Cephalic vein lateral (thumb-side) antecubital anatomy as second choice
+- hema-b01-080: Leak-proof biohazard bag with separate outer requisition pouch for specimen transport
