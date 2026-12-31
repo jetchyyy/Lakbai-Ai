@@ -80,3 +80,23 @@
 - hist-078: CAPA for H&E floaters (clean water bath, filter stains, wipe forceps)
 - hist-079: RA 5527 Sec. 17 (PD 498) 10% weight for Histopathologic Techniques & Laws
 - hist-080: RA 5527 Sec. 19 12-month refresher course after 3 MTLE failures
+- hist-081: RA 5527 Sec. 16 (PD 498) 4-year BSMT or BSPH degree requirement
+- hist-082: RA 5527 Sec. 19 <50% in one major subject fails despite >=75% average
+- hist-083: RA 5527 Sec. 21 (PD 498) minimum age 21 for COR issuance
+- hist-084: RA 5527 Sec. 14 exemption for duly registered physicians
+- hist-085: RA 5527 Sec. 20 mandatory professional oath before practice
+- hist-086: RA 5527 Sec. 21 (PD 498) >=70% general rating MLT registration without exam
+- hist-087: RA 5527 Sec. 23 refusal of COR for moral turpitude conviction with written reason
+- hist-088: RA 5527 Sec. 29(b) practicing without pathologist or DOH-authorized physician supervision
+- hist-089: RA 5527 Sec. 24 unanimous 3-member Board vote required for COR revocation
+- hist-090: RA 5527 Sec. 29(j) (PD 498) employing unregistered person to practice MT
+- hist-091: RA 11166 Sec. 29 independent consent for HIV testing at age 15 to below 18
+- hist-092: RA 9288 Sec. 6 newborn screening window >24 hours to 3 days
+- hist-093: RA 9165 Secs. 36/38 two-step drug testing (screening + confirmatory)
+- hist-094: RA 9288 Sec. 7 written acknowledgment of risk for religious refusal of NBS
+- hist-095: RA 9165 Sec. 37 penalties for issuing false/fraudulent drug test results
+- hist-096: RA 7719 Sec. 2(b) blood provision is a medical service, not a commodity sale
+- hist-097: RA 7170 Sec. 4(a) priority order for organ donation (spouse first)
+- hist-098: RA 10173 Secs. 3(l)/32(b) health records as sensitive personal information
+- hist-099: RA 7719 Sec. 12 48-hour disposal rule for TTD-contaminated blood
+- hist-100: RA 10912 Sec. 10 CPD mandatory for PRC PIC renewal
