@@ -40,3 +40,23 @@
 - cche-038: Logarithmic decrease of %T with increasing concentration
 - cche-039: Analytical precision vs accuracy (trueness)
 - cche-040: Diagnostic specificity definition (true negatives among disease-free)
+- cche-041: Recovery study detecting proportional systematic error
+- cche-042: External quality assessment (PT) peer-group accuracy comparison
+- cche-043: Routine patient workflow handling for proficiency testing samples
+- cche-044: Coefficient of variation (%CV) calculation from sodium QC mean and SD
+- cche-045: Six Sigma metric calculation from TEa, bias, and CV
+- cche-046: Westgard 1_2s warning rule application
+- cche-047: Westgard 1_3s rejection rule for random error
+- cche-048: Westgard 2_2s across-materials systematic error violation
+- cche-049: Westgard R_4s within-run random error violation
+- cche-050: Westgard 4_1s consecutive systematic error violation
+- cche-051: Westgard 10_x consecutive same-side systematic shift
+- cche-052: Levey-Jennings plot reading identifying 2_2s violation at Run 8
+- cche-053: CLSI EP28-A3c 20-subject reference interval verification (<=2 outside)
+- cche-054: Two-level Levey-Jennings plot showing parallel systematic shift at Run 6
+- cche-055: Gradual QC trend caused by reagent deterioration or aging lamp
+- cche-056: Corrective investigation for unacceptable PT score (+3.5 SDI)
+- cche-057: Non-commutability (matrix effect) of lyophilized QC on new reagent lot
+- cche-058: Re-testing bracketed patient samples after mid-day QC failure
+- cche-059: Lean value-stream mapping to eliminate non-value-added workflow steps
+- cche-060: Ishikawa (fishbone) cause-and-effect diagram for root-cause analysis

@@ -56,3 +56,13 @@ def cche_036():
 def cche_037():
     c1, c2, v2 = 70.0, 10.0, 350.0
     return (c2 * v2) / c1
+
+
+def cche_044():
+    mean, sd = 140.0, 2.10
+    return (sd / mean) * 100.0
+
+
+def cche_045():
+    tea, bias, cv = 10.0, 2.0, 1.6
+    return (tea - abs(bias)) / cv

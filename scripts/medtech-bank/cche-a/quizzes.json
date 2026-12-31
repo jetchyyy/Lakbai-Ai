@@ -278,21 +278,59 @@
     {
      "label": "Measured",
      "points": [
-      [0, 0.0],
-      [1.5, 0.2],
-      [3.0, 0.4],
-      [4.5, 0.6],
-      [6.0, 0.7],
-      [7.5, 0.76]
+      [
+       0,
+       0.0
+      ],
+      [
+       1.5,
+       0.2
+      ],
+      [
+       3.0,
+       0.4
+      ],
+      [
+       4.5,
+       0.6
+      ],
+      [
+       6.0,
+       0.7
+      ],
+      [
+       7.5,
+       0.76
+      ]
      ]
     }
    ],
    "marks": [
-    { "x": 1.5, "y": 0.2, "label": "1.5" },
-    { "x": 3.0, "y": 0.4, "label": "3.0" },
-    { "x": 4.5, "y": 0.6, "label": "4.5" },
-    { "x": 6.0, "y": 0.7, "label": "6.0" },
-    { "x": 7.5, "y": 0.76, "label": "7.5" }
+    {
+     "x": 1.5,
+     "y": 0.2,
+     "label": "1.5"
+    },
+    {
+     "x": 3.0,
+     "y": 0.4,
+     "label": "3.0"
+    },
+    {
+     "x": 4.5,
+     "y": 0.6,
+     "label": "4.5"
+    },
+    {
+     "x": 6.0,
+     "y": 0.7,
+     "label": "6.0"
+    },
+    {
+     "x": 7.5,
+     "y": 0.76,
+     "label": "7.5"
+    }
    ]
   }
  },
@@ -757,5 +795,554 @@
   "answer": 1,
   "explanation": "Diagnostic specificity is $\\text{TN} / (\\text{TN} + \\text{FP})$, the ability of a test to correctly classify individuals without the disease as negative. True positives among diseased patients is diagnostic sensitivity, probability of disease given a positive result is positive predictive value, and distinguishing analyte from blank is analytical sensitivity (limit of detection).",
   "reference": "Tietz Fundamentals of Clinical Chemistry: Evidence-Based Laboratory Medicine"
+ },
+ {
+  "id": "cche-041",
+  "competency": "B.1.1",
+  "bloom": "understanding",
+  "difficulty": "easy",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "In clinical chemistry method validation, which experiment specifically detects proportional systematic error across the analytical measurement range?",
+  "options": [
+   "Replicate testing of a single pool over 20 days",
+   "Spiking patient serum with known analyte amounts in a recovery study",
+   "Adding bilirubin or hemoglobin to serum in an interference study",
+   "Measuring twenty blank replicates to establish the limit of blank"
+  ],
+  "answer": 1,
+  "explanation": "A recovery study adds known concentrations of pure analyte to patient samples to measure the percentage recovered, which directly reveals proportional systematic error (slope bias). Twenty-day replicate testing assesses total imprecision (random error), interference studies detect constant systematic error from matrix interferents, and blank replicates determine detection limits.",
+  "reference": "CLSI EP15 / Bishop's Clinical Chemistry: Method Evaluation"
+ },
+ {
+  "id": "cche-042",
+  "competency": "B.1.2",
+  "bloom": "understanding",
+  "difficulty": "easy",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "What is the primary purpose of participating in an External Quality Assessment (proficiency testing) program?",
+  "options": [
+   "To replace daily internal quality control runs on automated chemistry analyzers",
+   "To compare the laboratory's analytical accuracy against peer groups using the same method",
+   "To establish new patient reference intervals for local hospital populations",
+   "To calibrate reagent lot factors before manufacturer expiration dates"
+  ],
+  "answer": 1,
+  "explanation": "External Quality Assessment (EQA/proficiency testing) evaluates accuracy by comparing a laboratory's blinded results on shared specimens against peer-group consensus or reference method targets. It supplements rather than replaces daily internal QC, does not establish local patient reference intervals, and cannot be used to calibrate assays.",
+  "reference": "CLSI QMS24 / Bishop's Clinical Chemistry: Quality Management"
+ },
+ {
+  "id": "cche-043",
+  "competency": "B.1.2",
+  "bloom": "understanding",
+  "difficulty": "easy",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "How must proficiency testing (PT) samples be handled when they arrive in the clinical chemistry laboratory?",
+  "options": [
+   "Analyzed in triplicate by the section supervisor on a dedicated backup instrument",
+   "Tested alongside routine patient specimens using the same workflow and personnel",
+   "Sent to a reference laboratory first to confirm the target value before reporting",
+   "Assayed only after calibrating the analyzer with a fresh calibrator bottle"
+  ],
+  "answer": 1,
+  "explanation": "Proficiency testing specimens must be integrated into the routine patient workload and analyzed by regular testing personnel using the standard clinical method so results reflect true day-to-day performance. Special triplicate testing, inter-laboratory referral/collusion, or non-routine recalibration violates PT integrity rules.",
+  "reference": "CLSI QMS24: Proficiency Testing Best Practices"
+ },
+ {
+  "id": "cche-044",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "problem",
+  "math": true,
+  "question": "Twenty replicate measurements of a normal serum sodium quality control material yield a mean of $140.0\\text{ mmol/L}$ and a standard deviation of $2.10\\text{ mmol/L}$. What is the coefficient of variation ($\\%\\text{CV}$)?",
+  "options": [
+   "$0.67\\%$",
+   "$1.50\\%$",
+   "$2.10\\%$",
+   "$3.00\\%$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\bar{x} = 140.0\\text{ mmol/L}$; $s = 2.10\\text{ mmol/L}$\nFormula: $\\%\\text{CV} = \\dfrac{s}{\\bar{x}} \\times 100\\%$\nSubstitution: $\\%\\text{CV} = \\dfrac{2.10}{140.0} \\times 100\\% = 1.50\\%$\nAnswer: $1.50\\%$\n$0.67\\%$ inverts the ratio ($140.0 / 2.10$ divided by 100). $2.10\\%$ reports the absolute standard deviation as a percentage, and $3.00\\%$ doubles the CV (e.g., using $2s$).",
+  "reference": "Bishop's Clinical Chemistry: Quality Control Statistics"
+ },
+ {
+  "id": "cche-045",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "problem",
+  "math": true,
+  "question": "A serum cholesterol assay has a total allowable error ($\\text{TE}_a$) of $10.0\\%$, an observed bias of $2.0\\%$, and an imprecision ($\\text{CV}$) of $1.6\\%$. Using the Six Sigma formula $\\sigma = \\dfrac{\\text{TE}_a - |\\text{Bias}|}{\\text{CV}}$, what is the Sigma metric of this assay?",
+  "options": [
+   "$4.00$",
+   "$5.00$",
+   "$6.25$",
+   "$7.50$"
+  ],
+  "answer": 1,
+  "explanation": "Given: $\\text{TE}_a = 10.0\\%$; $|\\text{Bias}| = 2.0\\%$; $\\text{CV} = 1.6\\%$\nFormula: $\\sigma = \\dfrac{\\text{TE}_a - |\\text{Bias}|}{\\text{CV}}$\nSubstitution: $\\sigma = \\dfrac{10.0 - 2.0}{1.6} = \\dfrac{8.0}{1.6} = 5.00$\nAnswer: $5.00$\n$6.25$ omits the bias ($10.0 / 1.6$). $7.50$ adds the bias instead of subtracting ($12.0 / 1.6$), and $4.00$ divides $8.0$ by $2.0$.",
+  "reference": "Westgard / Tietz Fundamentals of Clinical Chemistry: Six Sigma QC"
+ },
+ {
+  "id": "cche-046",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "During a morning QC run with two control levels, Level 1 is at $+2.3\\text{ SD}$ and Level 2 is at $-0.4\\text{ SD}$, with all prior runs within $\\pm 1\\text{ SD}$. Under Westgard multirules, how is the $1_{2s}$ rule applied here?",
+  "options": [
+   "Reject the analytical run because any single point beyond 2 SD invalidates patient testing",
+   "Treat $1_{2s}$ as a warning rule and inspect the other control rules before deciding",
+   "Apply $R_{4s}$ because the two control levels lie on opposite sides of the mean",
+   "Recalibrate the analyzer because a systematic shift has occurred across both levels"
+  ],
+  "answer": 1,
+  "explanation": "In Westgard multirule QC, $1_{2s}$ (one control observation exceeding $\\pm 2\\text{ SD}$) is a warning rule, not a rejection rule; it triggers inspection of $1_{3s}$, $2_{2s}$, $R_{4s}$, $4_{1s}$, and $10_{\\bar{x}}$. None of those rejection rules are violated here (the range between $+2.3$ and $-0.4$ is $2.7\\text{ SD} < 4\\text{ SD}$), so the run is accepted.",
+  "reference": "Westgard QC Rules / Bishop's Clinical Chemistry: Quality Control",
+  "math": true
+ },
+ {
+  "id": "cche-047",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "In a Westgard multirule system, a single Level 1 control value falls at $-3.2\\text{ SD}$ while Level 2 is at $+0.3\\text{ SD}$. Which rule is violated and what type of error does it primarily detect?",
+  "options": [
+   "$1_{3s}$ rule, detecting random error",
+   "$2_{2s}$ rule, detecting systematic error",
+   "$R_{4s}$ rule, detecting systematic error",
+   "$4_{1s}$ rule, detecting random error"
+  ],
+  "answer": 0,
+  "explanation": "The $1_{3s}$ rule is violated when a single control measurement exceeds the mean by more than $\\pm 3\\text{ SD}$, indicating run rejection due to random error (or a large acute shift). $2_{2s}$ requires two consecutive points beyond the same $\\pm 2\\text{ SD}$ limit, $R_{4s}$ requires a $>4\\text{ SD}$ difference between two controls in a run (also random error), and $4_{1s}$ detects systematic error.",
+  "reference": "Westgard QC Rules / Tietz Fundamentals of Clinical Chemistry",
+  "math": true
+ },
+ {
+  "id": "cche-048",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "On a routine chemistry run, Level 1 QC measures $+2.2\\text{ SD}$ and Level 2 QC in the same run measures $+2.4\\text{ SD}$. Which Westgard rejection rule is violated?",
+  "options": [
+   "$1_{3s}$ across both control levels",
+   "$R_{4s}$ within a single analytical run",
+   "$2_{2s}$ across control materials within the run",
+   "$10_{\\bar{x}}$ across consecutive shifts"
+  ],
+  "answer": 2,
+  "explanation": "When both Level 1 and Level 2 controls in the same run exceed $+2\\text{ SD}$ (same side of the mean), the $2_{2s}$ rule is violated across materials, indicating systematic error. Neither point exceeds $\\pm 3\\text{ SD}$ ($1_{3s}$), their difference is only $0.2\\text{ SD}$ (not $R_{4s}$), and $10_{\\bar{x}}$ requires 10 consecutive points on the same side of the mean.",
+  "reference": "Westgard QC Rules: Systematic Error Detection",
+  "math": true
+ },
+ {
+  "id": "cche-049",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "In a single analytical run, Level 1 QC is at $+2.3\\text{ SD}$ and Level 2 QC is at $-2.1\\text{ SD}$. Which Westgard rule is violated?",
+  "options": [
+   "$2_{2s}$ because both controls exceed 2 SD",
+   "$R_{4s}$ because the within-run range between controls exceeds 4 SD",
+   "$1_{3s}$ because the combined absolute deviation exceeds 3 SD",
+   "$4_{1s}$ because both controls exceed 1 SD"
+  ],
+  "answer": 1,
+  "explanation": "The $R_{4s}$ rule is violated when one control in a run exceeds $+2\\text{ SD}$ and another exceeds $-2\\text{ SD}$, giving a within-run range greater than $4\\text{ SD}$ ($+2.3 - (-2.1) = 4.4\\text{ SD}$), which signals random error. $2_{2s}$ requires both values on the same side of the mean, $1_{3s}$ applies to a single control exceeding $\\pm 3\\text{ SD}$, and $4_{1s}$ requires four consecutive values beyond the same $\\pm 1\\text{ SD}$ limit.",
+  "reference": "Westgard QC Rules: Random Error Detection",
+  "math": true
+ },
+ {
+  "id": "cche-050",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "Four consecutive Level 1 QC measurements fall at $-1.2\\text{ SD}$, $-1.5\\text{ SD}$, $-1.3\\text{ SD}$, and $-1.1\\text{ SD}$. Which Westgard rule is violated and what error type does it indicate?",
+  "options": [
+   "$4_{1s}$ rule, indicating systematic error",
+   "$R_{4s}$ rule, indicating random error",
+   "$2_{2s}$ rule, indicating random error",
+   "$10_{\\bar{x}}$ rule, indicating systematic error"
+  ],
+  "answer": 0,
+  "explanation": "Four consecutive control measurements exceeding the same $\\pm 1\\text{ SD}$ limit ($-1\\text{ SD}$ here) violate the $4_{1s}$ rule, which detects systematic bias. $R_{4s}$ requires a $>4\\text{ SD}$ spread between two controls, $2_{2s}$ requires exceeding $\\pm 2\\text{ SD}$, and $10_{\\bar{x}}$ requires 10 consecutive points on one side of the mean.",
+  "reference": "Westgard QC Rules / Bishop's Clinical Chemistry",
+  "math": true
+ },
+ {
+  "id": "cche-051",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "A technologist observes 10 consecutive Level 1 QC results all lying between $+0.2\\text{ SD}$ and $+0.9\\text{ SD}$ without ever crossing $+1\\text{ SD}$. Which Westgard rule is violated?",
+  "options": [
+   "$4_{1s}$",
+   "$10_{\\bar{x}}$",
+   "$2_{2s}$",
+   "$1_{2s}$"
+  ],
+  "answer": 1,
+  "explanation": "Ten consecutive control observations falling on the same side of the mean violate the $10_{\\bar{x}}$ rule, which detects a persistent systematic shift even when individual points stay within $\\pm 1\\text{ SD}$. Because none exceed $\\pm 1\\text{ SD}$ or $\\pm 2\\text{ SD}$, $4_{1s}$, $2_{2s}$, and $1_{2s}$ are not triggered.",
+  "reference": "Westgard QC Rules: 10x Rule",
+  "math": true
+ },
+ {
+  "id": "cche-052",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "The Levey-Jennings chart below plots daily Level 1 QC results in standard deviation (SD) units from the target mean ($0\\text{ SD}$). Which Westgard rejection rule is first violated at Run 8?",
+  "options": [
+   "$1_{3s}$",
+   "$2_{2s}$",
+   "$R_{4s}$",
+   "$10_{\\bar{x}}$"
+  ],
+  "answer": 1,
+  "explanation": "Reading the Levey-Jennings plot, Run 7 is at $+2.2\\text{ SD}$ (a $1_{2s}$ warning) and Run 8 is at $+2.4\\text{ SD}$ on the same side of the mean. Two consecutive control measurements exceeding $+2\\text{ SD}$ violate the $2_{2s}$ rule. Neither point exceeds $\\pm 3\\text{ SD}$ ($1_{3s}$), there is only one control level plotted ($R_{4s}$ requires $>4\\text{ SD}$ spread), and only 8 runs are shown ($10_{\\bar{x}}$ requires 10).",
+  "reference": "Westgard QC Rules / Levey-Jennings Interpretation",
+  "figure": {
+   "type": "plot",
+   "caption": "Level 1 QC Levey-Jennings Chart (SD units)",
+   "xLabel": "Run Number",
+   "yLabel": "Deviation (SD)",
+   "series": [
+    {
+     "label": "Level 1 QC",
+     "points": [
+      [
+       1,
+       0.2
+      ],
+      [
+       2,
+       -0.5
+      ],
+      [
+       3,
+       0.4
+      ],
+      [
+       4,
+       -0.3
+      ],
+      [
+       5,
+       0.8
+      ],
+      [
+       6,
+       1.1
+      ],
+      [
+       7,
+       2.2
+      ],
+      [
+       8,
+       2.4
+      ]
+     ]
+    },
+    {
+     "label": "+2 SD",
+     "points": [
+      [
+       1,
+       2
+      ],
+      [
+       8,
+       2
+      ]
+     ],
+     "dashed": true
+    },
+    {
+     "label": "-2 SD",
+     "points": [
+      [
+       1,
+       -2
+      ],
+      [
+       8,
+       -2
+      ]
+     ],
+     "dashed": true
+    }
+   ],
+   "marks": [
+    {
+     "x": 7,
+     "y": 2.2,
+     "label": "Run 7 (+2.2)"
+    },
+    {
+     "x": 8,
+     "y": 2.4,
+     "label": "Run 8 (+2.4)"
+    }
+   ]
+  },
+  "math": true
+ },
+ {
+  "id": "cche-053",
+  "competency": "B.1.3",
+  "bloom": "applying",
+  "difficulty": "medium",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "Under CLSI EP28-A3c, a laboratory verifies a manufacturer-transferred serum reference interval by testing 20 healthy local reference individuals. Up to how many values may fall outside the proposed interval for the verification to pass immediately?",
+  "options": [
+   "0 values; any outlier invalidates the entire interval",
+   "Up to 2 values (10% of the 20 tested individuals)",
+   "Up to 4 values (20% of the 20 tested individuals)",
+   "Up to 5 values (25% of the 20 tested individuals)"
+  ],
+  "answer": 1,
+  "explanation": "Under CLSI EP28-A3c, when verifying a transferred 95% reference interval with 20 healthy subjects, if 2 or fewer results (<=10%) fall outside the published limits, the interval is verified. If 3 or 4 fall outside, another 20 subjects are tested; if 5 or more fall outside, a full local reference interval study (120+ subjects) is required.",
+  "reference": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals"
+ },
+ {
+  "id": "cche-054",
+  "competency": "B.1.4",
+  "bloom": "evaluating",
+  "difficulty": "hard",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "Examine the two-level Levey-Jennings chart for serum calcium shown below. Starting at Run 6, both Level 1 and Level 2 QC values abruptly shift downward and remain clustered near $-2\\text{ SD}$ through Run 9. What is the most likely cause?",
+  "options": [
+   "Bubble formation in a single Level 1 sample cup at Run 6",
+   "Systematic calibration shift or new reagent lot bias affecting both levels",
+   "Random pipetting imprecision causing wide scatter around the target mean",
+   "Improper thawing of only the Level 2 control vial on Run 6"
+  ],
+  "answer": 1,
+  "explanation": "An abrupt, sustained parallel shift in both Level 1 and Level 2 controls in the same direction (here around $-2.0$ to $-2.3\\text{ SD}$ from Run 6 onward) is classic for a systematic error such as a calibration change, new reagent lot bias, or wrong calibrator assignment. A single sample bubble affects one run, random error produces wide scatter in both directions rather than a tight shift, and an issue with only Level 2 would not shift Level 1 identically.",
+  "reference": "Bishop's Clinical Chemistry: Troubleshooting Levey-Jennings Patterns",
+  "figure": {
+   "type": "plot",
+   "caption": "Serum Calcium Two-Level QC Chart (SD units)",
+   "xLabel": "Run Number",
+   "yLabel": "Deviation (SD)",
+   "series": [
+    {
+     "label": "Level 1",
+     "points": [
+      [
+       1,
+       0.1
+      ],
+      [
+       2,
+       -0.3
+      ],
+      [
+       3,
+       0.4
+      ],
+      [
+       4,
+       -0.1
+      ],
+      [
+       5,
+       0.2
+      ],
+      [
+       6,
+       -2.1
+      ],
+      [
+       7,
+       -2.2
+      ],
+      [
+       8,
+       -2.0
+      ],
+      [
+       9,
+       -2.3
+      ]
+     ]
+    },
+    {
+     "label": "Level 2",
+     "points": [
+      [
+       1,
+       -0.2
+      ],
+      [
+       2,
+       0.3
+      ],
+      [
+       3,
+       -0.1
+      ],
+      [
+       4,
+       0.2
+      ],
+      [
+       5,
+       0.0
+      ],
+      [
+       6,
+       -2.0
+      ],
+      [
+       7,
+       -2.3
+      ],
+      [
+       8,
+       -2.1
+      ],
+      [
+       9,
+       -2.2
+      ]
+     ],
+     "dashed": true
+    }
+   ]
+  },
+  "math": true
+ },
+ {
+  "id": "cche-055",
+  "competency": "B.1.4",
+  "bloom": "evaluating",
+  "difficulty": "hard",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "Over 12 consecutive days, a serum alkaline phosphatase QC chart shows values progressively drifting downward from $+0.5\\text{ SD}$ to $-2.4\\text{ SD}$ without an abrupt step change. Which root cause best explains this trend?",
+  "options": [
+   "Gradual deterioration of the working reagent or aging spectrophotometer lamp",
+   "Wrong calibrator target value entered during yesterday's calibration",
+   "Single-day power surge affecting the analyzer's peristaltic pump",
+   "Mixing up Level 1 and Level 2 QC vials on day 12 only"
+  ],
+  "answer": 0,
+  "explanation": "A gradual, continuous drift (trend) over many days is characteristic of progressive reagent instability/evaporation, aging light source, or gradual temperature drift. Wrong calibrator assignment causes an abrupt shift, a single-day power surge causes an isolated spike, and swapping vials on day 12 causes a single-day inversion.",
+  "reference": "Tietz Fundamentals of Clinical Chemistry: QC Trends and Shifts",
+  "math": true
+ },
+ {
+  "id": "cche-056",
+  "competency": "B.1.4",
+  "bloom": "evaluating",
+  "difficulty": "hard",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "A laboratory receives an unacceptable proficiency testing (PT) score on serum creatinine (+3.5 SDI from the peer group mean). What is the most appropriate corrective investigation?",
+  "options": [
+   "Audit transcription, calibration history, reagent lot, and instrument logs, then document CAPA",
+   "Contact a neighboring hospital laboratory to compare PT results before the next survey",
+   "Repeat the leftover PT sample in triplicate and submit an amended report after the deadline",
+   "Switch the creatinine assay to a different peer group code on the next PT submission form"
+  ],
+  "answer": 0,
+  "explanation": "An unacceptable PT result requires a documented root-cause investigation (clerical/unit check, calibration, reagent lot, IQC review, and instrument maintenance) and corrective/preventive action (CAPA) to ensure patient safety. Inter-lab PT comparison before submission is prohibited collusion, post-deadline repeats cannot replace the scored result, and misreporting peer group codes falsifies the survey.",
+  "reference": "CLSI QMS24: Managing Unacceptable Proficiency Testing Results"
+ },
+ {
+  "id": "cche-057",
+  "competency": "B.1.4",
+  "bloom": "evaluating",
+  "difficulty": "hard",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "After changing to a new reagent lot, Level 1 and Level 2 lyophilized QC materials suddenly shift by $+12\\%$, whereas split-sample patient comparisons between the old and new reagent lots show $<1\\%$ difference. What explains this discrepancy?",
+  "options": [
+   "Non-commutability (matrix effect) of the processed lyophilized QC material with the new reagent",
+   "Proportional calibration error affecting patient specimens more than QC materials",
+   "Incorrect patient reference range programmed into the laboratory information system",
+   "Severe hemolysis occurring uniformly in all fresh patient serum specimens"
+  ],
+  "answer": 0,
+  "explanation": "Processed/lyophilized QC materials can exhibit matrix effects (non-commutability) with a new reagent formulation, causing an apparent QC shift even though fresh native patient specimens show unchanged results. Proportional calibration error would shift patient samples too, LIS reference ranges do not alter measured values, and uniform hemolysis across all patient samples is implausible.",
+  "reference": "CLSI EP14 / Bishop's Clinical Chemistry: Commutability and Matrix Effects",
+  "math": true
+ },
+ {
+  "id": "cche-058",
+  "competency": "B.1.4",
+  "bloom": "evaluating",
+  "difficulty": "hard",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "During a morning batch, Level 1 and Level 2 QC pass at 08:00, 45 patient samples are tested, and at 12:00 both QC levels fail a $2_{2s}$ rule due to a loose sample probe fitting. After tightening the fitting and passing repeat QC, what must be done with the 45 patient results?",
+  "options": [
+   "Release the 45 patient results because the 08:00 QC run was within limits",
+   "Re-analyze the patient specimens run since the last acceptable QC until no clinically significant error is seen",
+   "Apply a mathematical correction factor to the 45 results based on the 12:00 QC bias",
+   "Request fresh venipunctures from the 45 patients and discard the morning serum tubes"
+  ],
+  "answer": 1,
+  "explanation": "When an analytical failure is detected by mid-day QC, patient specimens analyzed since the last in-control QC (08:00) must be re-tested (or bracketed backward) after corrective action to identify and correct any affected patient reports. Releasing unverified results risks patient harm, applying a crude math factor is invalid for mechanical probe errors, and redrawing all 45 patients is unnecessary when stored specimens remain viable.",
+  "reference": "CLSI C24: Statistical Quality Control for Quantitative Measurement Procedures",
+  "math": true
+ },
+ {
+  "id": "cche-059",
+  "competency": "B.1.5",
+  "bloom": "understanding",
+  "difficulty": "easy",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "In Lean laboratory process improvement, what is the primary focus of value-stream mapping in the clinical chemistry preanalytical workflow?",
+  "options": [
+   "Identifying and eliminating non-value-added steps such as unnecessary specimen transport and waiting",
+   "Increasing the number of daily calibration points on every photometric chemistry assay",
+   "Adding duplicate manual pipetting checks for all routine outpatient electrolyte panels",
+   "Expanding the laboratory's test menu to include esoteric reference assays"
+  ],
+  "answer": 0,
+  "explanation": "Lean methodology targets waste (non-value-added time, motion, waiting, defects, and overprocessing) to improve turnaround time and efficiency. Adding redundant calibrations, duplicate manual checks, or new esoteric tests increases workload rather than streamlining the value stream.",
+  "reference": "CLSI QMS01 / Henry's Clinical Diagnosis: Lean and Six Sigma in the Lab"
+ },
+ {
+  "id": "cche-060",
+  "competency": "B.1.5",
+  "bloom": "understanding",
+  "difficulty": "easy",
+  "topic": "Quality assurance and laboratory safety",
+  "category": "theory",
+  "question": "Which quality management tool uses a structured 'cause-and-effect' (fishbone/Ishikawa) diagram during a turnaround-time improvement project?",
+  "options": [
+   "Grouping potential root causes of delays across people, methods, equipment, materials, and environment",
+   "Calculating the standard deviation index of proficiency testing peer groups",
+   "Determining the 95% confidence interval of a patient's anion gap",
+   "Plotting daily control means on a sequential Levey-Jennings chart"
+  ],
+  "answer": 0,
+  "explanation": "An Ishikawa (fishbone) diagram organizes brainstorming of potential root causes of a problem (such as prolonged STAT turnaround time) into categories like personnel, methods, equipment, reagents, and environment. SDI, confidence intervals, and Levey-Jennings charts are statistical QC tools rather than root-cause categorization diagrams.",
+  "reference": "CLSI QMS01: Quality Improvement Tools"
  }
 ]
