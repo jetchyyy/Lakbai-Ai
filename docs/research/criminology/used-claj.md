@@ -138,3 +138,15 @@
 - claj-136 bigamy elements: second marriage while first subsisting
 - claj-137 bigamy: presumptive death requires judicial declaration
 - claj-138 complaint for seduction: who may file
+- claj-139 trafficking of a child: means need not be proved
+- claj-140 trafficking purpose: exploitation forms
+- claj-141 qualified trafficking circumstance
+- claj-142 terrorism: protest is not terrorism
+- claj-143 ATA detention period under ATC authority
+- claj-144 ATA surveillance authority: Court of Appeals
+- claj-145 hazing: consent is no defense
+- claj-146 hazing: presence as prima facie evidence
+- claj-147 hazing: scope includes AFP/PNP/PNPA; training not hazing
+- claj-148 SSA: forms of street harassment
+- claj-149 SSA: unit that receives online complaints
+- claj-150 SSA: qualified by PUV driver against passenger
