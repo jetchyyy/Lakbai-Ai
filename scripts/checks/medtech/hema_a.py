@@ -33,12 +33,12 @@ def hema_035():
 
 def hema_036():
     cells, dil, area, depth = 420, 200, 0.2, 0.1
-    return (cells * dil) / (area * depth) / 1e6
+    return (cells * dil) / (area * depth)
 
 
 def hema_037():
     cells, dil, area, depth = 245, 100, 1, 0.1
-    return (cells * dil) / (area * depth) / 1e3
+    return (cells * dil) / (area * depth)
 
 
 def hema_040():
@@ -47,7 +47,7 @@ def hema_040():
 
 
 def hema_041():
-    wbc, nrbc = 18.0, 20
+    wbc, nrbc = 18.0e9, 20
     return wbc * 100 / (100 + nrbc)
 
 
@@ -63,8 +63,8 @@ def hema_043():
 
 
 def hema_044():
-    rbc_10_12, retic_pct = 3.50, 3.2
-    return rbc_10_12 * 1000 * (retic_pct / 100)
+    rbc_10_12, retic_pct = 3.50e12, 3.2
+    return rbc_10_12 * (retic_pct / 100)
 
 
 def hema_061():
@@ -88,17 +88,17 @@ def hema_121():
 
 
 def hema_156():
-    plt_oif, factor = 14, 20
+    plt_oif, factor = 14, 20e9
     return plt_oif * factor
 
 
 def hema_162():
-    wbc, segs, bands = 6.5, 52, 8
+    wbc, segs, bands = 6.5e9, 52, 8
     return wbc * (segs + bands) / 100
 
 
 def hema_163():
-    wbc, lymphs = 12.0, 65
+    wbc, lymphs = 12.0e9, 65
     return wbc * lymphs / 100
 
 
