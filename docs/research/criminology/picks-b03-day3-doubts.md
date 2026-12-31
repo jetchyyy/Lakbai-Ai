@@ -12,3 +12,11 @@
 - `crim-b03-065`: Verify EO 82 definition of "contingency plan" vs "crisis action plan".
 - `crim-b03-088`: Verify RA 9344 Sec 26 exact wording on suspension of prescription ("not more than two years").
 - `crim-b03-092`: Verify RA 6981 on witness immunity and refusal to testify.
+
+## CORA batch 1 (001-050)
+- `cora-b03-005`: Verify PD 968 Sec 13 exact rule on transfer of control when probationer changes residence.
+- `cora-b03-006`: Verify BuCor Manual 2024 exact frequency and duration for PDL phone calls (1/month 5 min vs 1/day 3 min).
+- `cora-b03-011`: Verify RA 9263 Sec 5 exact lateral entry rank for chaplain (Jail Inspector vs Jail Senior Inspector).
+- `cora-b03-032`, `cora-b03-039`, `cora-b03-041`: Verify exact BuCor Manual 2024 terms and years (8 vs 5 years for escapees).
+- `cora-b03-042`: Verify RA 10592 penalty for officers who fail/refuse to implement GCTA.
+- `cora-b03-050`: Verify RA 9263 rule on appointment of BJMP Chief within 6 months of compulsory retirement.
