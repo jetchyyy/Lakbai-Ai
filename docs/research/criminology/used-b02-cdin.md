@@ -32,7 +32,7 @@
 - cdin-b02-030: perversely motivated source
 - cdin-b02-031: rights in a language understood
 - cdin-b02-032: cane mill: PD 1613 Sec 3
-- cdin-b02-033: admission by silence outside custody
+- cdin-b02-033: note why the recorder was stopped
 - cdin-b02-034: aimed shot: attempt, not illegal discharge
 - cdin-b02-035: environmental criminal case: 10 months
 - cdin-b02-036: hanging groove inconsistent with knot
@@ -86,7 +86,7 @@
 - cdin-b02-084: paid family driver needs professional license
 - cdin-b02-085: administrative order
 - cdin-b02-086: cross-claim
-- cdin-b02-087: distant locked car not incident to arrest
+- cdin-b02-087: search the body area after the rest of the scene
 - cdin-b02-088: persistent invitation after refusals: vexation
 - cdin-b02-089: wind in arson final report
 - cdin-b02-090: heat flows hotter to cooler
