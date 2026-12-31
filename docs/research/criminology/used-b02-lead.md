@@ -40,3 +40,23 @@
 - lead-b02-038: AFP member campaigning: partisan politics except voting
 - lead-b02-039: PDEA coordination: PNP and Customs keep close coordination
 - lead-b02-040: transactional leadership: contingent reward
+- lead-b02-041: flag not worn as costume
+- lead-b02-042: NBI jurisdiction: cybercrime under RA 10175
+- lead-b02-043: mere participation in assembly without permit not punishable / peaceful dispersal
+- lead-b02-044: Interpol black notice: unidentified bodies
+- lead-b02-045: management process is continuous cycle
+- lead-b02-046: amor propio: officer retaliates for criticism
+- lead-b02-047: multicultural policing: consult community leaders to plan respectful enforcement
+- lead-b02-048: status quo bias
+- lead-b02-049: PCG attached to DND in war
+- lead-b02-050: feedback control
+- lead-b02-051: extradition request procedure: diplomatic channel to DFA then DOJ
+- lead-b02-052: official languages vs regional auxiliary
+- lead-b02-053: geographic profiling buffer zone
+- lead-b02-054: delegation: what stays with the chief
+- lead-b02-055: standing plans save effort in repeated situations
+- lead-b02-056: McClelland need for affiliation
+- lead-b02-057: procedure definition
+- lead-b02-058: half-mast for governor three days
+- lead-b02-059: BP 880: no action within two working days means granted
+- lead-b02-060: problem-oriented model case
