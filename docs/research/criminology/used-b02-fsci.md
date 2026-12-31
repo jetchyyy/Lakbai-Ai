@@ -1,0 +1,22 @@
+# Mock Board 2 FSCI ideas used (one line per item)
+
+- fsci-b02-001: drawing: secondary from right double loop over left ulnar loop
+- fsci-b02-002: hospital cuts garment away from bullet holes
+- fsci-b02-003: drawing: bullet receives rifling marks
+- fsci-b02-004: drawing: rimless case recognized
+- fsci-b02-005: private document: a letter
+- fsci-b02-006: tell examinee of observation and recording
+- fsci-b02-007: handle document with tweezers or cloth gloves
+- fsci-b02-008: f/16 smaller than f/2.8
+- fsci-b02-009: send seized ammunition for test firing
+- fsci-b02-010: tire tread in overlapping segments
+- fsci-b02-011: one amputated finger takes opposite finger's class
+- fsci-b02-012: superglue then powder on immovable door
+- fsci-b02-013: drawing: tented arch adds nothing to primary
+- fsci-b02-014: substitute words in dictated writings
+- fsci-b02-015: impounded firearm not yet marked
+- fsci-b02-016: oxygen for carbon monoxide
+- fsci-b02-017: serial digits of one size on a paper note
+- fsci-b02-018: cigarette butts for DNA
+- fsci-b02-019: function testing for accidental discharge claim
+- fsci-b02-020: known writings of the purported signer
