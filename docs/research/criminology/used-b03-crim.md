@@ -1,0 +1,22 @@
+# Mock Board 3 CRIM ideas used (one line per item)
+
+- crim-b03-001: deductive reasoning from theory to test
+- crim-b03-002: proposition versus hypothesis
+- crim-b03-003: exploratory purpose of research
+- crim-b03-004: unregistered graduate using the title RCrim
+- crim-b03-005: signature versus modus operandi
+- crim-b03-006: private bank investigation work is practice of criminology
+- crim-b03-007: arbitrator related within sixth degree is disqualified
+- crim-b03-008: XYY does not prove born aggression
+- crim-b03-009: bomb evacuation: windows and doors open, lights on
+- crim-b03-010: Guttman cumulative scale
+- crim-b03-011: emergency restraint order reviewed every 15 days
+- crim-b03-012: turning points and desistance
+- crim-b03-013: SIM swap takes over one-time passwords
+- crim-b03-014: Eysenck: poor conditionability
+- crim-b03-015: child gets to present side before discipline
+- crim-b03-016: cluster sampling of barangays
+- crim-b03-017: juvenile intervention program covers at least three years
+- crim-b03-018: ethics review before data collection
+- crim-b03-019: police help victim remove belongings
+- crim-b03-020: protection order: use of car regardless of ownership
