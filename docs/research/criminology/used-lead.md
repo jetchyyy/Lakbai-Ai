@@ -61,3 +61,19 @@
 - lead-059: BI notice and hearing deportation
 - lead-060: rally permit requirement and police distance
 - lead-061: dispersal warning when violence
+- lead-062: rights of invited suspect: custodial
+- lead-063: checkpoint visual search limits
+- lead-064: search warrant occupant absent witnesses
+- lead-065: consent not implied by silence
+- lead-066: delivery of detained person; BI alien rights visit
+- lead-067: distinguish stop-and-frisk vs incidental
+- lead-068: warrantless arrest personal knowledge vs stale
+- lead-069: RA 4200 recording by officer without all consent
+- lead-070: habeas corpus vs amparo
+- lead-071: IAS automatic investigation: firearm discharge
+- lead-072: evaluate CICL during operation / maximum tolerance
+- lead-073: choropleth vs rate map
+- lead-074: point map limitation overlapping
+- lead-075: kernel density surface
+- lead-076: repeat place vs repeat victim
+- lead-077: correlation from spatial regression
