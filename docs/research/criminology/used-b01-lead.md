@@ -60,3 +60,23 @@
 - lead-b01-058: Michigan employee-centered
 - lead-b01-059: deployment vs employment
 - lead-b01-060: SARA analysis step
+- lead-b01-061: traditional reactive model
+- lead-b01-062: anchoring
+- lead-b01-063: hot spot meaning
+- lead-b01-064: POSDCORB budgeting
+- lead-b01-065: alley gate access control
+- lead-b01-066: custodial report read by counsel
+- lead-b01-067: PNP issues firearm license
+- lead-b01-068: vehicles stop at anthem
+- lead-b01-069: grid 9,9 vs 5,5
+- lead-b01-070: esprit de corps
+- lead-b01-071: casket flag folded to heirs
+- lead-b01-072: effective but not efficient
+- lead-b01-073: pre-licensing training before LESP
+- lead-b01-074: 2013 checkpoint needs commissioned officer
+- lead-b01-075: youth patriotism Art II Sec 13
+- lead-b01-076: freedom park vs street assembly
+- lead-b01-077: secret detention under RA 9745
+- lead-b01-078: utang na loob vs public duty
+- lead-b01-079: BOC decides deportation
+- lead-b01-080: no dipping of flag
