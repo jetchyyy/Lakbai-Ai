@@ -1,0 +1,22 @@
+# Mock Board 1 LEAD ideas used (one line per item)
+
+- lead-b01-001: organizing after plan and budget
+- lead-b01-002: PCG investigates maritime accident
+- lead-b01-003: satisficing radio supplier
+- lead-b01-004: information resource weak
+- lead-b01-005: anthem title, language, arrangement
+- lead-b01-006: custody visits by family and priest
+- lead-b01-007: vertical wall flag: blue on observer left
+- lead-b01-008: goal-setting theory case
+- lead-b01-009: permanently hoisted: Rizal Monument (distractors schools)
+- lead-b01-010: meaning of national motto
+- lead-b01-011: yellow notice for missing elderly
+- lead-b01-012: BFP fire safety evaluation clearance before building permit
+- lead-b01-013: controlling: weekly standard check
+- lead-b01-014: new country name needs referendum
+- lead-b01-015: efficiency distinct from effectiveness
+- lead-b01-016: BFP files arson complaint
+- lead-b01-017: LTO vs LESP
+- lead-b01-018: 2,000 professionals cap
+- lead-b01-019: POSDCORB coordinating
+- lead-b01-020: Top Secret class
