@@ -14,3 +14,25 @@
 - lead-012: PNP support role in insurgency
 - lead-013: SARA scanning step
 - lead-014: SARA assessment step
+- lead-015: Peel: efficiency = absence of crime
+- lead-016: definition of transnational offense
+- lead-017: Interpol red notice vs blue
+- lead-018: Interpol has no arresting agents
+- lead-019: extradition requires treaty
+- lead-020: community policing case
+- lead-021: intelligence-led policing case
+- lead-022: goal of policing evaluated
+- lead-023: multicultural policing response
+- lead-024: LTO definition
+- lead-025: LESP validity five years
+- lead-026: issuing authority Chief PNP
+- lead-027: change from RA 5487: repeal
+- lead-028: training: ladderized path
+- lead-029: customer relations at gate
+- lead-030: safety protocol: evacuation
+- lead-031: corporate intelligence lawful
+- lead-032: survey vs inspection
+- lead-033: standby lighting
+- lead-034: badge exchange system
+- lead-035: defense in depth analysis
+- lead-036: territoriality vs surveillance analysis
