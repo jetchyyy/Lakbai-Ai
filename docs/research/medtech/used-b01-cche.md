@@ -60,3 +60,23 @@
 - cche-b01-058: Pilocarpine iontophoresis sweat chloride (>= 60 mmol/L) for cystic fibrosis
 - cche-b01-059: Ascorbic acid negative interference in uricase-peroxidase Trinder uric acid assay
 - cche-b01-060: Lineweaver-Burk plot distinguishing competitive (higher Km) vs noncompetitive inhibition
+- cche-b01-061: Hypertriglyceridemia causing falsely normal amylase with elevated lipase in acute pancreatitis
+- cche-b01-062: Icodextrin (maltose) falsely elevating GDH-PQQ point-of-care glucose meter readings
+- cche-b01-063: Stage 5 CKD / uremia panel table (high BUN/Cr, hyperkalemia, hyperphosphatemia, hypocalcemia)
+- cche-b01-064: Renal proximal tubular glutaminase ammonia synthesis for acid-base H+ excretion as NH4+
+- cche-b01-065: Abetalipoproteinemia (MTP deficiency, absent Apo B/LDL, acanthocytosis)
+- cche-b01-066: First-pass hepatic metabolism reducing oral drug bioavailability relative to IV dosing
+- cche-b01-067: Apo B-100 reflecting total atherogenic particle number when LDL-C and TG are discordant
+- cche-b01-068: CLRW deionization resin exhaustion raising conductivity and causing erratic ALP/Ca blanks
+- cche-b01-069: Serum osmolal gap calculation from measured osmolality, Na+, glucose, and BUN
+- cche-b01-070: HPLC pump air bubbles or worn check-valves causing pressure fluctuations and RT shifts
+- cche-b01-071: Converting BUN (mg/dL) to blood urea (mg/dL) using MW 60.06 and 2N = 28.02
+- cche-b01-072: NFPA 704 white quadrant W-with-slash warning against water contact
+- cche-b01-073: Method comparison regression slope 1.18 indicating proportional systematic bias
+- cche-b01-074: Familial combined hyperlipidemia (VLDL/Apo B-100 overproduction, variable phenotypes)
+- cche-b01-075: Adrenal zona glomerulosa aldosterone synthesis regulated by angiotensin II and K+
+- cche-b01-076: Glycerol-blanked triglyceride assay eliminating endogenous free glycerol interference
+- cche-b01-077: Incretin effect (GLP-1 and GIP) augmenting glucose-dependent insulin release after oral load
+- cche-b01-078: Primary biliary cholangitis (elevated ALP/GGT, elevated IgM, positive AMA)
+- cche-b01-079: Late-night salivary cortisol screening for loss of nocturnal nadir in Cushing syndrome
+- cche-b01-080: Nephrotic syndrome SPEP pattern (low albumin, low gamma, prominent elevated alpha-2 band)

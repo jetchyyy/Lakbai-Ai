@@ -24,3 +24,14 @@ def cche_b01_049():
 def cche_b01_050():
     tc, hdl, tg = 6.20, 1.10, 2.64
     return tc - hdl - (tg / 2.2)
+
+
+def cche_b01_069():
+    meas_osm, na, glu, bun = 328.0, 138.0, 108.0, 14.0
+    calc_osm = 2.0 * na + glu / 18.0 + bun / 2.8
+    return meas_osm - calc_osm
+
+
+def cche_b01_071():
+    bun, mw_urea, mw_2n = 28.0, 60.06, 2.0 * 14.01
+    return bun * (mw_urea / mw_2n)
