@@ -7,7 +7,7 @@
 - fsci-005: meaning of a 1 over 1 primary
 - fsci-006: placement of a radial loop from the right middle finger
 - fsci-007: difference between key and final
-- fsci-008: definition of an outer tracing
+- fsci-008: whorl tracing start point and outer tracing
 - fsci-009: telling identical twins apart
 - fsci-010: dental comparison for a burned body
 - fsci-011: source and position of the major division
@@ -132,3 +132,71 @@
 - fsci-130: watermark and security fiber test on paper note
 - fsci-131: optically variable features on tilt
 - fsci-132: what to do with counterfeit
+- fsci-133: pneumograph records breathing
+- fsci-134: Keeler added electrodermal channel
+- fsci-135: Lombroso hydrosphygmograph
+- fsci-136: Larson continuous recordings
+- fsci-137: no response unique to lying
+- fsci-138: purpose of irrelevant questions
+- fsci-139: sedative drugs dampen responses
+- fsci-140: false positive term
+- fsci-141: identify electrodermal tracing on chart
+- fsci-142: interpreting a reaction without claiming a lie
+- fsci-143: pretest review of every question
+- fsci-144: stimulation card test
+- fsci-145: examinee withdraws consent
+- fsci-146: orienting response versus relevant reaction
+- fsci-147: postpone when unfit
+- fsci-148: mark artifact on chart
+- fsci-149: post-test opportunity to explain
+- fsci-150: several charts for consistency
+- fsci-151: cuff time limits question set
+- fsci-152: apnea versus blocking
+- fsci-153: baseline arousal of breathing trace
+- fsci-154: electrodes and movement sensor for countermeasure detection
+- fsci-155: best report wording of polygraph opinion
+- fsci-156: judging request to admit polygraph in defense
+- fsci-157: greater response to comparison than relevant
+- fsci-158: classify a comparison question
+- fsci-159: peak of tension on hidden detail
+- fsci-160: sacrifice relevant question
+- fsci-161: comparison microscope instrument
+- fsci-162: Goddard father of firearms identification
+- fsci-163: bullet recovery tank purpose
+- fsci-164: optical bridge of comparison microscope
+- fsci-165: trigger pull meaning
+- fsci-166: AFTE inconclusive meaning
+- fsci-167: distance determination by residue patterns
+- fsci-168: sodium rhodizonate tests lead
+- fsci-169: modified Griess tests nitrites
+- fsci-170: dithiooxamide copper wipe
+- fsci-171: same ammunition for test firing
+- fsci-172: court weighs expert opinion
+- fsci-173: exterior ballistics gravity and drag
+- fsci-174: interior ballistics pressure and burning
+- fsci-175: terminal ballistics in gelatin
+- fsci-176: part struck by firing pin
+- fsci-177: obturation by case expansion
+- fsci-178: rimmed case type from drawing
+- fsci-179: what remains in ejected fired case
+- fsci-180: identify land in bore drawing
+- fsci-181: bore diameter dimension in drawing
+- fsci-182: fired bullet approximates groove diameter
+- fsci-183: count lands and grooves from bore drawing
+- fsci-184: barrel groove makes raised impression
+- fsci-185: twist direction from bullet drawing
+- fsci-186: identify land impression on bullet
+- fsci-187: where to measure bullet diameter
+- fsci-188: twist mismatch excludes firearm
+- fsci-189: individual characteristics on cartridge case
+- fsci-190: loose firearm status
+- fsci-191: judging a sound inconclusive conclusion
+- fsci-192: judging an identification statement
+- fsci-193: diagram revolver cylinder before unloading
+- fsci-194: where to mark a pistol
+- fsci-195: recovering bullet lodged in wood
+- fsci-196: why fired bullets are not marked
+- fsci-197: no cases at scene suggests revolver
+- fsci-198: packing clothing with powder residue
+- fsci-199: moisture in barrel of recovered firearm
+- fsci-200: value of seized loose cartridges
