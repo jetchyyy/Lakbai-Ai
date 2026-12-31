@@ -40,3 +40,23 @@
 - cora-b02-038: violation hearing not bound by technical evidence rules
 - cora-b02-039: Board may recommend below minimum
 - cora-b02-040: director-ordered restraint: alert health staff, report
+- cora-b02-041: post-release referral and two-month monitoring
+- cora-b02-042: complaint center acts in 72 hours
+- cora-b02-043: applying for probation waives appeal
+- cora-b02-044: mutiny participant gets no loyalty allowance
+- cora-b02-045: visitor with drugs: deny, arrest, inventory
+- cora-b02-046: lost GCTA restored after penalty served
+- cora-b02-047: chaplain's privileged communication
+- cora-b02-048: Board acts by majority
+- cora-b02-049: modify unduly restrictive probation condition
+- cora-b02-050: infant may stay one year
+- cora-b02-051: prisoner's access to own records
+- cora-b02-052: Walnut Street Jail city
+- cora-b02-053: standard for granting parole
+- cora-b02-054: who appoints volunteer probation assistant
+- cora-b02-055: Bangkok Rules identified
+- cora-b02-056: birth certificate silent on prison
+- cora-b02-057: death penalty under the Constitution
+- cora-b02-058: no separation center while under punishment
+- cora-b02-059: parole violation: arrest and recommitment
+- cora-b02-060: timing of amnesty versus pardon
