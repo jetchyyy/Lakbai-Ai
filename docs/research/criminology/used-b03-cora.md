@@ -1,0 +1,102 @@
+# Mock Board 3 CORA ideas used (one line per item)
+
+- cora-b03-001: health report must be in the individual treatment file (Mandela 92)
+- cora-b03-002: lex talionis in the Code of Hammurabi
+- cora-b03-003: denunciation as a purpose of sentencing
+- cora-b03-004: parole case may be reviewed on referral by correctional agency
+- cora-b03-005: probationer moves: control transfers to executive judge of new place
+- cora-b03-006: telephone privilege: one monitored call a month, five minutes
+- cora-b03-007: order of payment of pecuniary liabilities: reparation first
+- cora-b03-008: three-fold rule ceiling of forty years
+- cora-b03-009: privilege system to encourage good conduct (Mandela 95)
+- cora-b03-010: successive service follows order of severity
+- cora-b03-011: lateral entry: chaplain appointed jail senior inspector
+- cora-b03-012: prison industry profit must not override vocational training (Mandela 99)
+- cora-b03-013: legal consultation within sight but not hearing
+- cora-b03-014: court may let probationer's lawyer inspect the PSI report
+- cora-b03-015: recognizance custodian not a relative within fourth degree
+- cora-b03-016: lost prison key: alert shift commander at once
+- cora-b03-017: working hours must leave a weekly rest day and time for education
+- cora-b03-018: former PDL reacquires vote five years after service (RA 8189)
+- cora-b03-019: GCTA computation across year 5 to 6: 576 days
+- cora-b03-020: recognizance is a matter of right for non-capital offenses
+- cora-b03-021: Bridewell as early house of correction
+- cora-b03-022: Superintendent may mitigate a disciplinary penalty
+- cora-b03-023: plunder convict disqualified from parole
+- cora-b03-024: prisoner may refuse a religious visit (Mandela 65)
+- cora-b03-025: refused parole does not bar presidential clemency
+- cora-b03-026: definite-duration alert lapses automatically
+- cora-b03-027: copy of release order filed with sentencing court
+- cora-b03-028: preventive imprisonment credit plus GCTA for 24 months
+- cora-b03-029: correction agency may get PSI copy from court or Administration
+- cora-b03-030: local candidacy barred within two years after sentence
+- cora-b03-031: court recommendation is an extraordinary circumstance for clemency
+- cora-b03-032: social case summary report in reintegration diagnostics
+- cora-b03-033: post action phase steps after a riot
+- cora-b03-034: psychodrama developed by Moreno
+- cora-b03-035: penal transportation described
+- cora-b03-036: no body cavity search of visiting children
+- cora-b03-037: recognizance custodian penalized for failing to produce accused
+- cora-b03-038: promotion needs passed psychological, drug and physical tests
+- cora-b03-039: teaching allowance supported by Certificate of Teaching
+- cora-b03-040: staff in direct contact should not be routinely armed
+- cora-b03-041: one-escape PDL may be medium security after five years
+- cora-b03-042: penalty for officer violating RA 10592
+- cora-b03-043: released accused absent without cause may be rearrested motu proprio
+- cora-b03-044: co-accused records forwarded together
+- cora-b03-045: attrition by non-promotion after ten years
+- cora-b03-046: attrition by demotion after two years without commensurate post
+- cora-b03-047: reality therapy developed by Glasser
+- cora-b03-048: non-appealing co-accused may apply with certified copy of judgment
+- cora-b03-049: inefficiency attrition with 22 years: retired not separated
+- cora-b03-050: officer retirable within six months cannot be appointed Chief
+- cora-b03-051: recognizance indigency certified by social welfare office head
+- cora-b03-052: transfer of mentally ill PDL: health director, Director General, court informed
+- cora-b03-053: probation available for a fine-only sentence
+- cora-b03-054: San Ramon established 1870 by royal decree
+- cora-b03-055: token economy described
+- cora-b03-056: height waiver for cultural community applicants
+- cora-b03-057: arrested probationer may be admitted to bail pending violation hearing
+- cora-b03-058: TESDA course is category 2 study
+- cora-b03-059: savings withdrawal for family needs with Superintendent approval
+- cora-b03-060: detention credit not applied to a fine-only sentence
+- cora-b03-061: manual-service detail excludes PDL over fifty
+- cora-b03-062: suspected torture reported even without complaint (Mandela 71)
+- cora-b03-063: year-4 GCTA plus six study months: 366 days
+- cora-b03-064: ICCPR aim of penitentiary system: reformation and social rehabilitation
+- cora-b03-065: one unrelated prior conviction does not bar full detention credit
+- cora-b03-066: pecuniary aid for PDL injured stopping a riot
+- cora-b03-067: MSEC observers: PPA, prosecution service, civil society
+- cora-b03-068: city jail with 1,000 inmates: warden needs district warden rank
+- cora-b03-069: involuntary servitude exception for convicted persons
+- cora-b03-070: changing required job without PPO approval violates condition
+- cora-b03-071: foreign PDL release papers to Immigration
+- cora-b03-072: Board may use its own investigation besides prison reports
+- cora-b03-073: unable to report: inform supervisor two hours before
+- cora-b03-074: motivational interviewing resolves ambivalence
+- cora-b03-075: no prisoner leaves penitentiary 60 days before, 30 after election
+- cora-b03-076: superintendent raises alert after earthquake and reports
+- cora-b03-077: aggregate sentences over three years make a national inmate
+- cora-b03-078: explain supervision conditions orally and in writing at start
+- cora-b03-079: major disturbance: Superintendent takes control, runs standing plan
+- cora-b03-080: medicine brought in: health professional decides
+- cora-b03-081: Elizabeth Fry and women prisoners
+- cora-b03-082: conditions must be precise and few
+- cora-b03-083: no imprisonment for debt
+- cora-b03-084: loyalty deduction base is the whole sentence
+- cora-b03-085: recognizance for probation applicant before serving sentence
+- cora-b03-086: social inquiry report: opinions must be identified
+- cora-b03-087: John Augustus father of probation
+- cora-b03-088: gallantry: promotion to next rank after DILG and CSC validation
+- cora-b03-089: harassing complainant ends recognizance liberty
+- cora-b03-090: injured PDL worker: pay for absent days up to six months
+- cora-b03-091: one breach does not automatically mean prison
+- cora-b03-092: prison hulks described
+- cora-b03-093: radicalization handled by BuCor P/CVE Center
+- cora-b03-094: prisoner's request not to notify spouse of illness
+- cora-b03-095: Ellis REBT: disputing irrational beliefs
+- cora-b03-096: Borstal system and Ruggles-Brise
+- cora-b03-097: milieu therapy: environment as treatment
+- cora-b03-098: post-sentence release decisions reviewable, except pardon
+- cora-b03-099: recognizance: probation office monthly report, copy to complainant
+- cora-b03-100: women's transition: home leave and halfway houses

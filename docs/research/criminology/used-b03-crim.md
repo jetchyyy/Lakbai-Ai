@@ -1,0 +1,102 @@
+# Mock Board 3 CRIM ideas used (one line per item)
+
+- crim-b03-001: deductive reasoning from theory to test
+- crim-b03-002: proposition versus hypothesis
+- crim-b03-003: exploratory purpose of research
+- crim-b03-004: unregistered graduate using the title RCrim
+- crim-b03-005: signature versus modus operandi
+- crim-b03-006: private bank investigation work is practice of criminology
+- crim-b03-007: arbitrator related within sixth degree is disqualified
+- crim-b03-008: XYY does not prove born aggression
+- crim-b03-009: bomb evacuation: windows and doors open, lights on
+- crim-b03-010: Guttman cumulative scale
+- crim-b03-011: emergency restraint order reviewed every 15 days
+- crim-b03-012: turning points and desistance
+- crim-b03-013: SIM swap takes over one-time passwords
+- crim-b03-014: Eysenck: poor conditionability
+- crim-b03-015: child gets to present side before discipline
+- crim-b03-016: cluster sampling of barangays
+- crim-b03-017: juvenile intervention program covers at least three years
+- crim-b03-018: ethics review before data collection
+- crim-b03-019: police help victim remove belongings
+- crim-b03-020: protection order: use of car regardless of ownership
+- crim-b03-021: field versus laboratory experiment
+- crim-b03-022: content analysis of news reports
+- crim-b03-023: Board composition: chairperson and four members
+- crim-b03-024: static versus dynamic risk factors
+- crim-b03-025: double-barrelled survey item
+- crim-b03-026: malpractice definition applied
+- crim-b03-027: arbitral award within thirty days
+- crim-b03-028: hypothesizing after results is unethical
+- crim-b03-029: booster shoplifter
+- crim-b03-030: debriefing after withheld purpose
+- crim-b03-031: peer selection versus socialization
+- crim-b03-032: low self-control from ineffective parenting
+- crim-b03-033: Board investigations follow PRC administrative rules
+- crim-b03-034: situational prevention: remove excuses
+- crim-b03-035: just-world belief and victim blaming
+- crim-b03-036: panel study of same students
+- crim-b03-037: bond to keep the peace under RA 9262
+- crim-b03-038: must report domestic call even after reconciliation
+- crim-b03-039: inner containment insulates despite weak supervision
+- crim-b03-040: media handled by the Public Information Officer
+- crim-b03-041: object permanence
+- crim-b03-042: Beccaria: clear and published laws
+- crim-b03-043: RA 6713 simple living
+- crim-b03-044: evacuated families kept together
+- crim-b03-045: construct versus variable
+- crim-b03-046: no speculation after a blast
+- crim-b03-047: oath: best of one's ability, careless work
+- crim-b03-048: extension seminar as social responsibility
+- crim-b03-049: colleagues: collaborate and credit expertise
+- crim-b03-050: population as control variable
+- crim-b03-051: sentence served in agricultural camp
+- crim-b03-052: award vacated for arbitrator partiality
+- crim-b03-053: confidentiality versus court subpoena
+- crim-b03-054: battered woman syndrome does not forfeit custody
+- crim-b03-055: geographic versus psychological profiling
+- crim-b03-056: free medical certificate from health provider
+- crim-b03-057: explain custody in simple language
+- crim-b03-058: municipality pays one third of care expenses
+- crim-b03-059: instructor pressures students into own review center
+- crim-b03-060: BPO violation versus TPO violation
+- crim-b03-061: rejection then drift to antisocial peers
+- crim-b03-062: relativity of deviance
+- crim-b03-063: micro-credentialing under life-long learning
+- crim-b03-064: who may revise the scope of practice
+- crim-b03-065: definition of contingency plan
+- crim-b03-066: fair professional critique versus maligning
+- crim-b03-067: confidentiality exception: threat to life
+- crim-b03-068: slicing one study into papers claiming different data
+- crim-b03-069: community program objective: keep child's schooling
+- crim-b03-070: self-efficacy through mastery experiences
+- crim-b03-071: Quetelet and the cartographic school
+- crim-b03-072: unified command for multi-jurisdiction incident
+- crim-b03-073: phrenology versus Lombroso
+- crim-b03-074: lupon members are persons in authority, unpaid
+- crim-b03-075: risk principle: intensive services to high-risk
+- crim-b03-076: plan a before-after comparison for a patrol scheme
+- crim-b03-077: Type I error in a training study
+- crim-b03-078: vishing advice: caller ID can be spoofed
+- crim-b03-079: every incident has an action plan, not always written
+- crim-b03-080: mode for nominal data
+- crim-b03-081: gross negligence with property damage: suspend or revoke
+- crim-b03-082: Durkheim: crime reaction unites and marks boundaries
+- crim-b03-083: arriving units held in staging area
+- crim-b03-084: quietly dropping contrary interviews
+- crim-b03-085: spatial displacement to unguarded terminal
+- crim-b03-086: prosecutor investigates alleged ill-treatment of child
+- crim-b03-087: LCPC is primary agency for delinquency prevention plan
+- crim-b03-088: prescription suspended during diversion, up to two years
+- crim-b03-089: superior responsibility for known unlawful force
+- crim-b03-090: political crime typology
+- crim-b03-091: hate crime typology
+- crim-b03-092: protected witness cannot refuse on self-incrimination
+- crim-b03-093: Miller focal concern: smartness
+- crim-b03-094: officer must decline gift from inspected business
+- crim-b03-095: existing groups comparison is not an experiment
+- crim-b03-096: pangkat extension of up to fifteen days
+- crim-b03-097: situational prevention: reduce provocations by separating rivals
+- crim-b03-098: needless examinations to raise fee is deceit
+- crim-b03-099: child courier arrested: separate detention, free legal aid
+- crim-b03-100: default legal representative: spouse first
