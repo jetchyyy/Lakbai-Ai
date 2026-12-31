@@ -106,3 +106,16 @@
 - lead-104: raising and lowering times
 - lead-105: flag ceremony schedule
 - lead-106: salute by civilians anthem
+- lead-107: half mast former president
+- lead-108: half mast chief justice
+- lead-109: half mast procedure lowering for day
+- lead-110: hoisting half mast
+- lead-111: inclement weather already raised
+- lead-112: vertical across street direction
+- lead-113: two national flags equal
+- lead-114: sequence of hoisting with foreign flag
+- lead-115: organization flag same halyard
+- lead-116: worn out flag disposal
+- lead-117: casket position
+- lead-118: flag on stage placement
+- lead-119: anthem at sporting event and recreation
