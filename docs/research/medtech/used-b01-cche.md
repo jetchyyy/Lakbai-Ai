@@ -40,3 +40,23 @@
 - cche-b01-038: 5'-Nucleotidase (5'-NT) confirming hepatobiliary ALP without alcohol/drug induction
 - cche-b01-039: Reye syndrome (hyperammonemia, high AST, hypoglycemia, normal bilirubin post-aspirin)
 - cche-b01-040: Jendrassik-Grof (caffeine-sodium benzoate, 600 nm) resistance to Hb/pH vs Malloy-Evelyn
+- cche-b01-041: Primary hyperaldosteronism (Conn syndrome: high PAC, suppressed PRA, high ARR, hypokalemia)
+- cche-b01-042: Six Sigma DMAIC Control phase sustaining gains via SOPs and ongoing monitoring
+- cche-b01-043: Fructose-1,6-bisphosphatase bypassing irreversible PFK-1 in gluconeogenesis
+- cche-b01-044: GHS flame-over-circle pictogram for oxidizing chemicals segregated from flammables
+- cche-b01-045: CK-BB (CK-1) brain/smooth muscle isoenzyme with fastest anodal migration
+- cche-b01-046: Serum calcium mg/dL to mmol/L SI unit conversion using atomic weight 40.08
+- cche-b01-047: Ionized calcium anaerobic handling preventing CO2 loss, pH rise, and falsely low iCa2+
+- cche-b01-048: Substrate depletion (hook effect) in extreme transaminase activity requiring dilution
+- cche-b01-049: Proficiency testing Standard Deviation Index (SDI / z-score) calculation
+- cche-b01-050: Friedewald LDL-C calculation in SI units (mmol/L, TG / 2.2)
+- cche-b01-051: Inner-ring 5-deiodinase converting T4 to inactive reverse T3 (rT3)
+- cche-b01-052: Renal 1-alpha-hydroxylase calcitriol activation stimulated by PTH
+- cche-b01-053: Two-level Levey-Jennings plot showing R_4s random error violation at Run 7
+- cche-b01-054: Severinghaus pCO2 electrode measuring pH change across CO2-permeable membrane
+- cche-b01-055: Dubin-Johnson syndrome conjugated hyperbilirubinemia from defective canalicular MRP2
+- cche-b01-056: Prohibition on inter-laboratory PT result communication before submission deadline
+- cche-b01-057: CSF and paired serum isoelectric focusing for oligoclonal IgG bands in MS
+- cche-b01-058: Pilocarpine iontophoresis sweat chloride (>= 60 mmol/L) for cystic fibrosis
+- cche-b01-059: Ascorbic acid negative interference in uricase-peroxidase Trinder uric acid assay
+- cche-b01-060: Lineweaver-Burk plot distinguishing competitive (higher Km) vs noncompetitive inhibition
