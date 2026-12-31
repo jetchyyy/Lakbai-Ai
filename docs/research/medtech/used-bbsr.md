@@ -120,3 +120,23 @@
 - bbsr-118: Albumin as a negative acute-phase reactant
 - bbsr-119: Haptoglobin depletion during intravascular hemolysis via macrophage clearance
 - bbsr-120: NK cell killing via missing-self (reduced MHC Class I) recognition
+- bbsr-121: NADPH oxidase initiates neutrophil oxygen-dependent respiratory burst
+- bbsr-122: CRP slide test prozone (hook) effect resolved by serial dilution
+- bbsr-123: High-sensitivity CRP (hs-CRP) for cardiovascular risk stratification
+- bbsr-124: Procalcitonin elevation distinguishes bacterial sepsis from viral illness
+- bbsr-125: Alpha-1-antitrypsin deficiency (flat alpha-1 band, emphysema)
+- bbsr-126: CRP short half-life (~19 h) vs slower ESR driven by fibrinogen (~4 d)
+- bbsr-127: Discordant elevated ESR with normal CRP in active SLE flare
+- bbsr-128: Ceruloplasmin falsely normal in Wilson disease during acute hepatitis/pregnancy
+- bbsr-129: Hapten vs complete immunogen (requires carrier protein)
+- bbsr-130: Epitope (antigenic determinant) bound by antibody paratope
+- bbsr-131: Immunogenicity determinants (high MW >10,000 Da, complexity, foreignness)
+- bbsr-132: Conjugate vaccine carrier protein recruits T-helper cells for class switching
+- bbsr-133: Isotypic determinants on gamma heavy-chain constant region
+- bbsr-134: Secretory component protects dimeric IgA from mucosal proteolysis
+- bbsr-135: IgG3 strongest classical complement activator; IgG4 does not fix complement
+- bbsr-136: IgM pentamer (10 sites, wide span) superior agglutination and C1q activation
+- bbsr-137: IgE bound to mast cell Fc-epsilon-RI in Type I anaphylaxis
+- bbsr-138: DTT cleaves IgM pentamer disulfide bonds while sparing IgG
+- bbsr-139: Postzone (antigen excess) forms small soluble complexes instead of lattice
+- bbsr-140: Avidity (multivalent IgM 10 sites) vs single-site affinity
