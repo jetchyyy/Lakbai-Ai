@@ -117,3 +117,13 @@ def cche_134():
 def cche_156():
     tp, alb = 8.4, 2.8
     return alb / (tp - alb)
+
+
+def cche_166():
+    tb, db = 8.4, 5.9
+    return tb - db
+
+
+def cche_170():
+    ast, alt = 168.0, 70.0
+    return ast / alt

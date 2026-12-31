@@ -160,3 +160,23 @@
 - cche-158: SPEP bar chart showing 44% gamma spike requiring IFE
 - cche-159: Polyclonal IgA beta-gamma bridging in hepatic cirrhosis
 - cche-160: Fibrinogen band at beta-gamma junction when plasma used instead of serum
+- cche-161: UGT1A1 conjugation of bilirubin with glucuronic acid
+- cche-162: Albumin and PT/INR as markers of hepatic synthetic capacity
+- cche-163: ALT cytoplasmic liver specificity vs widespread AST tissue distribution
+- cche-164: ALP and GGT elevation pattern in cholestasis
+- cche-165: Albumin binding preventing glomerular filtration of unconjugated bilirubin
+- cche-166: Indirect bilirubin calculation (Total - Direct)
+- cche-167: Jendrassik-Grof caffeine-sodium benzoate accelerator role
+- cche-168: Delta bilirubin (covalently albumin-bound) persisting after biliary relief
+- cche-169: Normal GGT confirming bone origin of isolated elevated ALP
+- cche-170: De Ritis (AST/ALT) ratio calculation (168 / 70 = 2.40)
+- cche-171: Factor VII 6-hour half-life causing early PT prolongation vs albumin
+- cche-172: Complete biliary obstruction urine pattern (bilirubin+, urobilinogen absent)
+- cche-173: Jaundice table chart (indirect bili, normal LFTs, high LDH, low haptoglobin = hemolysis)
+- cche-174: Gilbert syndrome fasting-triggered unconjugated hyperbilirubinemia
+- cche-175: IUBMB EC 2 Transferases classification (AST, ALT, CK, GGT)
+- cche-176: CK-MB (CK-2) myocardial isoenzyme localization
+- cche-177: LDH-1 (HHHH) fastest anodal migration and heart/RBC origin
+- cche-178: Lipase specificity and longer 7-14 day elevation over amylase in pancreatitis
+- cche-179: L-tartrate inhibition of prostatic acid phosphatase
+- cche-180: Zero-order kinetics saturating substrate so velocity is proportional to [E]
