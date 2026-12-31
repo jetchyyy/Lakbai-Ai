@@ -1,0 +1,157 @@
+# Fact-Check Notes: hist-a
+
+Blind solve: `docs/research/medtech/picks-hist-a.json` committed before opening `quizzes.json`, study files, `laws.md`, or `used-hist.md`.
+`build-eng-bank.py --compare`: 120 agree, 0 differ, 0 not solved.
+
+## Primary Law & Guideline Sources Reopened
+
+- **RA 5527 Sec. 14** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` — *"registration shall not be required of the following: (a) Duly registered physicians."*
+- **RA 5527 Sec. 16 (PD 498)** — `https://lawphil.net/statutes/presdecs/pd1974/pd_498_1974.html` — *"degree of Bachelor of Science in Medical Technology/Bachelor of Science in Hygiene/Public Health"*
+- **RA 5527 Sec. 17 (PD 498)** — `https://lawphil.net/statutes/presdecs/pd1974/pd_498_1974.html` — *"Histopathologic Techniques, Cytotechnology, Medical Technology Laws, Related Laws and its implementing rules, and the Code"*
+- **RA 5527 Sec. 19** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` — *"general average of at least seventy-five per cent in the written test, with no rating below fifty per cent"*
+- **RA 5527 Sec. 20** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` — *"All successful examinees shall be required to take a professional oath before the Board"*
+- **RA 5527 Sec. 21 (PD 498)** — `https://lawphil.net/statutes/presdecs/pd1974/pd_498_1974.html` — *"failed to pass the board examination for medical technology but had obtained a general rating of at least 70%"*
+- **RA 5527 Sec. 23** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` — *"convicted by a court of competent jurisdiction of any criminal offense involving moral turpitude"*
+- **RA 5527 Sec. 24** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` — *"No penalty of revocation shall be imposed unless there is a unanimous vote of all the three members"*
+- **RA 5527 Sec. 29(b), (j) (PD 498)** — `https://lawphil.net/statutes/repacts/ra1969/ra_5527_1969.html` & `pd_498_1974.html` — *"without the necessary supervision, of a qualified pathologist or physician authorized"* / *"allow anyone in his employ who is not a registered medical technologist"*
+- **RA 4688 Secs. 1–2** — `https://lawphil.net/statutes/repacts/ra1966/ra_4688_1966.html` — *"register and secure a license annually at the office of the Secretary of Health"* / *"licensed physician duly qualified in laboratory medicine"*
+- **RA 7719 Secs. 2(b), 12** — `https://lawphil.net/statutes/repacts/ra1994/ra_7719_1994.html` — *"provision of blood for transfusion is a professional medical service and not a sale of a commodity"* / *"failing to dispose, within fortyeight (48) hours, blood which have been proven contaminated"*
+- **RA 11166 Sec. 29** — `https://lawphil.net/statutes/repacts/ra2018/ra_11166_2018.html` — *"fifteen (15) to below eighteen (18) years of age, consent to voluntary HIV testing shall be obtained from the child"*
+- **RA 9165 Secs. 36–38** — `https://lawphil.net/statutes/repacts/ra2002/ra_9165_2002.html` — *"positive screening laboratory test must be confirmed for it to be valid in a court of law"*
+- **RA 9288 Secs. 6–7** — `https://lawphil.net/statutes/repacts/ra2004/ra_9288_2004.html` — *"performed after twenty-four (24) hours of life but not later than three (3) days"* / *"refuse testing on the grounds of religious beliefs, but shall acknowledge in writing"*
+- **RA 7170 Sec. 4** — `https://lawphil.net/statutes/repacts/ra1992/ra_7170_1992.html` — *"vests in the surviving spouse, next of kin or other persons under obligation"*
+- **RA 10173 Sec. 3(l)** — `https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html` — *"About an individuals health, education, genetic or sexual life of a person"*
+- **RA 10912 Sec. 10** — `https://lawphil.net/statutes/repacts/ra2016/ra_10912_2016.html` — *"mandatory requirement in the renewal of the PICs of all registered and licensed professionals"*
+- **RA 10968 Sec. 3** — `https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html` — *"standards of knowledge, skills and values acquired in different ways and methods"*
+- **PRB Res. No. 72, s. 2022** — `https://www.prc.gov.ph/sites/default/files/2022-72%20published.pdf` — *"preserve independent decision-making and uphold public confidence"* / *"duty-bound to report to the proper authorities illegal acts"* / *"reprimand, suspend, or revoke the Certificate of Registration"* / *"more than one employer only when there is no conflict of interest"*
+- **DOH HCWM Manual (4th ed., 2020)** — `https://www.washinhcf.org/wp-content/uploads/2020/04/DOH-Health-Care-Waste-Management-Manual_4th-Edition_FINAL.pdf` (confirmed via search snippets; direct URL returned 404) — *"Waste that has been poorly segregated should never be re-sorted"* / *"Liquid chemical wastes should never be mixed or disposed of down the drain"*
+
+## Examiner Item-by-Item Notes (120 items)
+
+- hist-001 | Dysplasia, a disordered growth pattern with loss of cellular polarity | Dysplasia is disordered non-mature proliferation, not mature-to-mature replacement | ok
+- hist-002 | Transitional urothelium | Urothelium lines the urinary tract, not blood or lymphatic vessels | ok
+- hist-003 | Idiopathic disease arising without an identifiable cause | Idiopathic has no known cause; antibiotic-induced pneumonia is iatrogenic | ok
+- hist-004 | Etiology describes structural tissue changes; pathogenesis predicts the clinical outcome | Structural changes are morphology and outcomes are prognosis | ok
+- hist-005 | Fatigue and scleral icterus recorded in the chart | Fatigue is a subjective symptom reported by the patient, not an objective sign | ok
+- hist-006 | Prodrome, the early nonspecific warning phase before overt illness | Prodrome precedes initial illness rather than returning after quiescence | ok
+- hist-007 | Karyorrhexis, where the pyknotic nucleus breaks into fragments | Karyorrhexis is nuclear fragmentation, whereas enzymatic dissolution/fading is karyolysis | ok
+- hist-008 | Caseous necrosis | Caseous necrosis forms amorphous acellular debris without preserved cell outlines | ok
+- hist-009 | Ghon technique, removing organs in regional blocks | Ghon removes regional blocks en bloc, whereas Virchow removes each organ individually | ok
+- hist-010 | Rigor mortis | Rigor mortis is postmortem muscle stiffening, not dependent blood pooling | ok
+- hist-011 | Deciding whether forensic police clearance is legally waived | Legal clearance is not an assistant's unilateral decision; ID and consent verification is | ok
+- hist-012 | Hospital consent form signed by the attending resident with an unsealed bag | Unsealed bag without transfer signatures breaks medico-legal chain of custody | fixed
+- hist-013 | Immersed immediately in 10% neutral buffered formalin solution | Formalin fixes tissue permanently and prevents frozen section and flow cytometry | ok
+- hist-014 | Glutaraldehyde vs Carnoy's fluid (Carnoy's) | Carnoy's is a coagulant light-microscopy fixative that damages ultrastructure for EM | ok
+- hist-015 | 10% neutral buffered formalin | Aqueous formalin allows water-soluble glycogen to leach out | ok
+- hist-016 | Carnoy's solution | Carnoy's is alcohol-chloroform-acetic acid, not a picric acid fixative | ok
+- hist-017 | To chelate calcium ions and soften cortical bone during fixation | Phosphate buffers control pH near 7.0; they do not decalcify bone | ok
+- hist-018 | The tissue shrinks excessively because aldehydes fix thick blocks fast | Formalin penetrates slowly (~1 mm/hr), leaving the deep center unfixed and autolyzed | ok
+- hist-019 | Incubation in alcoholic ammonia to bleach formalin-hemoglobin pigment | Alcoholic ammonia removes formalin pigment, not Zenker's mercury pigment | ok
+- hist-020 | Pure formic acid without buffer | Acid decalcifiers impair nuclear basophilia and IHC epitopes compared with EDTA | ok
+- hist-021 | Decalcification is complete and ready for washing | A heavy white calcium oxalate precipitate proves free calcium ions remain | ok
+- hist-022 | Over-fixation in neutral formalin, dissolving all intercellular mucin | Surface drying/brittleness is caused by inadequate fixative volume, not over-fixation | ok
+- hist-023 | Formation of abundant acid hematin crystals inside vascular lumina | Acid hematin forms in acidic unbuffered formalin, not 70% ethanol | ok
+- hist-024 | Nitric acid over-crosslinks chromatin, blocking hematoxylin binding | Acid does not cross-link chromatin; it swells and hydrolyzes unfixed proteins | ok
+- hist-025 | To render tissue translucent by matching its refractive index to glass | Refractive index matching is clearing; dehydration removes water | ok
+- hist-026 | 70% ethanol | 70% ethanol is a dehydrant immiscible with molten paraffin | ok
+- hist-027 | Flat with the epidermal surface facing down against the mold base | Flat embedding yields tangential sheets rather than epidermis-dermis-subcutis in one plane | fixed
+- hist-028 | Absolute ethanol cannot remove water unless mixed with xylene first | Absolute ethanol removes water directly; graded steps prevent violent osmotic shrinkage | ok
+- hist-029 | To rehydrate collagen fibers so they stretch smoothly on the water bath | Infiltration replaces clearing solvent with molten wax for internal cutting support | ok
+- hist-030 | To dissolve the albumin adhesive off the glass microscope slide | Water bath below melting point softens wax without melting/dispersing the section | ok
+- hist-031 | Flat along the longest axis so only the serosal surface is cut | Flat embedding gives tangential cuts rather than a transverse luminal cross-section | ok
+- hist-032 | The tissue is over-cleared; place it directly into distilled water to rehydrate | Milky xylene indicates water carryover requiring return to fresh absolute ethanol | ok
+- hist-033 | Using a flotation water bath that is too cold for sectioning | Mushy shrinking tissue inside wax points to incomplete clearing or infiltration | ok
+- hist-034 | Increase the temperature of the flotation water bath by ten degrees | Chatter/venetian-blind artifact stems from mechanical vibration or clearance angle | ok
+- hist-035 | Residual water in the clearing bath; reprocess the block back to 70% ethanol | A fixed-position lengthwise scratch indicates a nicked blade edge or hard grit | ok
+- hist-036 | Insufficient time in 70% ethanol before starting the clearing baths | Brittleness/crumbling results from prolonged xylene or overheated paraffin | ok
+- hist-037 | It lowers the melting point of paraffin so dense tissue infiltrates at room temperature | Vacuum evacuates air and solvent; it does not make paraffin liquid at room temperature | fixed
+- hist-038 | Cassettes rotate continuously on a motorized carousel above open beakers | Motorized carousel describes an open processor, not a closed fluid-transfer retort | fixed
+- hist-039 | Automated ultrasonic decalcification | Stagnation is prevented by mechanical agitation or fluid circulation | ok
+- hist-040 | Low formalin volume accelerates cross-linking and turns the tissue brittle | Underfilled bottles expose top cassettes to air, drying them out | fixed
+- hist-041 | Top up the intermediate alcohol and xylene bottles with 50% ethanol | Adding 50% ethanol introduces water into late dehydration/clearing stations | ok
+- hist-042 | Greater exposure of staff to xylene and formalin vapors on the bench | Fume exposure is a disadvantage of open manual processing, not enclosed automation | ok
+- hist-043 | Incomplete fixation because small biopsies resist formalin penetration | Tiny biopsies fix and dehydrate fast and become over-processed/brittle on long runs | ok
+- hist-044 | Molten paraffin wax heated to 60 °C in the embedding center | Cryostat frozen sections use OCT compound, not hot molten paraffin | ok
+- hist-045 | Warm the cryostat chamber slightly above freezing to soften the fat | Warming worsens smearing; fatty tissue requires a colder cryostat setting | ok
+- hist-046 | Ultrasonic cavitation fractures cell membranes so paraffin enters immediately | Microwave processing accelerates diffusion via uniform dielectric heating | ok
+- hist-047 | Rapid freezing extracts neutral lipids and denatures labile tissue enzymes | Frozen sections preserve lipids and enzymes; ice crystals and thickness limit detail | fixed
+- hist-048 | High-melting-point paraffin wax | Paraffin requires heat (~56–60 °C); celloidin embeds at room temperature | ok
+- hist-049 | Oxidation converts hematoxylin into an acidic dye that binds basic cytoplasmic proteins | Hematein-mordant forms a cationic (basic) dye-lake binding acidic nuclei | ok
+- hist-050 | It differentiates cytoplasmic eosin by washing out excess red dye | Scott's tap water is an alkaline bluing agent for nuclei before eosin | ok
+- hist-051 | Xylene acts as a bluing agent and turns the entire cytoplasm bright blue | Hydrophobic xylene repels aqueous stain, leaving patchy unstained areas | ok
+- hist-052 | Initial deparaffinization in the first xylene bath | Hazy refractile water droplets indicate incomplete final dehydration before clearing | ok
+- hist-053 | Bluing in an alkaline rinse before eosin | Progressive Mayer's hematoxylin still uses bluing; it omits acid-alcohol differentiation | ok
+- hist-054 | Failure to remove paraffin wax before placing the slide in hematoxylin | Retained paraffin causes patchy unstained areas, not uniformly pale nuclei with red cytoplasm | ok
+- hist-055 | It reduces ferric iron into ferrous iron to form Prussian blue precipitates | Iron demonstration is Perls' stain; periodic acid oxidizes 1,2-glycols to aldehydes | ok
+- hist-056 | Perls' Prussian blue | Perls' stains hemosiderin iron in paraffin sections, not neutral lipids | ok
+- hist-057 | Skip periodic acid oxidation and apply Schiff reagent directly to the slide | Omitting periodic acid tests for pre-existing aldehydes, not glycogen vs globules | ok
+- hist-058 | To block Fc receptors on macrophages from binding the secondary antibody | Protein/serum blocks Fc receptors; H2O2 quenches endogenous peroxidase | ok
+- hist-059 | Failure to counterstain with Mayer's hematoxylin after DAB development | Hematoxylin only counterstains nuclei blue; absent DAB in control points to HIER/antibody omission | ok
+- hist-060 | Golden-yellow metachromasia | Amyloid confirmation under polarized light on Congo red is apple-green birefringence | ok
+- hist-061 | 10% neutral buffered formalin | NBF shrinks nuclei and gives poor Pap staining compared with 95% ethanol | ok
+- hist-062 | It neutralizes acidic vaginal mucus to preserve alkaline phosphatase | Carbowax forms a protective waxy film to prevent air-drying during transit | ok
+- hist-063 | Fixed immediately in 10% neutral buffered formalin at a 1:1 ratio | Formalin hardens proteinaceous sediment into clots; refrigeration at 2–8 °C avoids this | fixed
+- hist-064 | Heat the unfixed smear over a Bunsen burner to coagulate hemoglobin | Heat destroys cellular morphology; Carnoy's/acetic-alcohol lyses RBCs | ok
+- hist-065 | It eliminates the need for any fixation before microscopic examination | Cell blocks still require fixation and staining; their value is serial sections/IHC | ok
+- hist-066 | Clear watery saliva from the rim of the collection cup | Saliva lacks deep bronchial cells; pick-and-smear selects bloody/gray-white mucoid flecks | fixed
+- hist-067 | Samples are air-dried on uncoated slides and stained with Wright-Giemsa | LBC uses preservative vials and Pap staining to plate a clean monolayer | fixed
+- hist-068 | Filtration-transfer embeds cells in agar; density-gradient uses manual wooden-spatula spreading | ThinPrep uses membrane filtration; SurePath uses density-gradient sedimentation | ok
+- hist-069 | Over-fixation in 95% ethanol for 48 hours | Delayed wet fixation causes air-drying artifact (swollen pale nuclei, muddy cytoplasm) | ok
+- hist-070 | Using positively charged slides instead of frosted glass slides | Edge crowding and cell rupture result from misaligned filter card or excessive speed/time | ok
+- hist-071 | OG-6 stains mucin droplets orange; EA stains neutral lipids black | OG-6 stains keratin orange; EA stains non-keratinized cytoplasm pink/blue-green | ok
+- hist-072 | Skip the final xylene clearing step and mount directly from alcohol | Skipping xylene causes opacity; floaters are prevented by filtering stains and cleaning baths | ok
+- hist-073 | Running a positive control slide alongside each special stain and IHC batch | Positive control slides are analytical QC; ID matching at accessioning is pre-analytical | ok
+- hist-074 | Keep both the old and new SOPs together at the microtome bench for staff preference | Keeping obsolete SOPs at benches risks use of outdated procedures | ok
+- hist-075 | Repeat only the positive control slide and release the patient slide if the repeat passes | A failed control invalidates the patient slide run; both must be repeated together | fixed
+- hist-076 | Measuring the pH of xylene daily with a glass electrode | Xylene is non-aqueous; daily temperature logging of baths/ovens is essential QC | ok
+- hist-077 | To replace daily internal positive and negative control slides on routine batches | EQA benchmarks accuracy against peers and never replaces daily internal controls | ok
+- hist-078 | Increase paraffin oven temperature by 10 °C to melt loose fragments into the wax | Overheating damages tissue; floaters are stopped by cleaning baths, wiping forceps, filtering stains | ok
+- hist-079 | Clinical Chemistry (with instrumentation and QC) | Clinical Chemistry carries 20%; Histopathologic Techniques & Laws carries 10% | ok
+- hist-080 | The examinee may retake immediately if a 70% general average was reached on the third try | 70% allows MLT registration without exam (Sec. 21), not an immediate MTLE retake | ok
+- hist-081 | Completion of a four-year B.S. in Biology followed by a six-month hospital internship | RA 5527 Sec. 16 requires a 4-year BSMT or BSPH degree | fixed
+- hist-082 | Pass, because the weighted general average exceeds 75% | RA 5527 Sec. 19 disqualifies any examinee with a rating below 50% in any major subject | fixed
+- hist-083 | 18 years old | RA 5527 Sec. 21 requires attaining 21 years of age before COR issuance | ok
+- hist-084 | A newly graduated B.S. Medical Technology intern awaiting board results | Unregistered graduates are not exempt under RA 5527 Sec. 14; only physicians and narrow categories are | ok
+- hist-085 | Completing six months of supervised post-licensure hospital probation | RA 5527 Sec. 20 requires taking a professional oath before practice | fixed
+- hist-086 | Provisional Medical Technologist with full independent sign-out authority | >=70% general rating allows MLT registration (assisting RMT/pathologist), not independent sign-out | ok
+- hist-087 | Issue the certificate with a one-year probationary restriction | RA 5527 Sec. 23 mandates refusal of COR for moral turpitude conviction with written reason | ok
+- hist-088 | Section 29(a): practicing medical technology without a valid Certificate of Registration | The technologist is registered; practicing without pathologist/DOH-physician supervision violates Sec. 29(b) | fixed
+- hist-089 | Yes, because a two-to-one majority vote is sufficient for revocation | RA 5527 Sec. 24 requires a unanimous vote of all three Board members for revocation | fixed
+- hist-090 | Section 29(b): allowing a registered technologist to work without pathologist supervision | The staffer is an unregistered graduate, which violates Sec. 29(j) | fixed
+- hist-091 | 12 to below 15 years old without exception | Minors below 15 need mature-minor criteria + social/health worker or parent consent; 15 to <18 consent independently | ok
+- hist-092 | After 48 hours of life but not later than 7 days | RA 9288 Sec. 6 sets >24 hours to 3 days for healthy term infants (7 days is for ICU) | fixed
+- hist-093 | Two consecutive immunoassay screens from separate manufacturers | RA 9165 Secs. 36/38 require screening followed by confirmatory testing (e.g., GC/MS) | fixed
+- hist-094 | Proceed with heel-prick collection as a mandatory public-health measure without parental consent | RA 9288 Sec. 7 allows religious refusal with a signed written acknowledgment of risk | fixed
+- hist-095 | 3–5 years imprisonment, ₱500k–₱2M fine, with no closure of the testing center | RA 9165 Sec. 37 imposes 6–12 years, ₱100k–₱500k, license revocation, and center closure | fixed
+- hist-096 | Commercial blood banks may operate for profit if they test for HIV and Hepatitis B | RA 7719 phased out commercial blood banks and mandates non-profit blood services | ok
+- hist-097 | The adult child | Under RA 7170 Sec. 4(a), the surviving spouse has first priority ahead of adult children | fixed
+- hist-098 | Ordinary personal information subject to standard civil penalties | Health records are sensitive personal information under RA 10173 Sec. 3(l) with heightened penalties | fixed
+- hist-099 | Within 24 hours | RA 7719 Sec. 12 mandates disposal within 48 hours of proven TTD-contaminated blood | fixed
+- hist-100 | CPD credit units are required once within five years of passing the MTLE | RA 10912 Sec. 10 requires CPD for every PRC PIC renewal, not once only | fixed
+- hist-101 | Cognitive recall, psychomotor dexterity, affective attitude, and clinical rotation | RA 10968 Sec. 8 defines the four PQF domains as knowledge, skills and values, application, and degree of independence | fixed
+- hist-102 | Present the certificate directly at the PRC renewal counter for automatic unit credit | Unaccredited courses require validation by the MT CPD Council under self-directed learning | fixed
+- hist-103 | Accept the travel package if the kits pass comparative validation first | PRB Res. 72 Art. V Sec. 3 requires declining inducements to preserve independent decision-making | fixed
+- hist-104 | Beneficence, prioritizing life-saving transfusion over patient preference | Honoring a competent adult's informed refusal rests on patient autonomy | fixed
+- hist-105 | Discuss the issue privately with the supervisor and allow them to self-correct future runs | PRB Res. 72 Art. III Sec. 4 makes reporting illegal acts/falsification to proper authorities a duty | fixed
+- hist-106 | Only when the primary laboratory director gives verbal permission | PRB Res. 72 Annex 1 permits dual employment only when there is no conflict of interest | fixed
+- hist-107 | Follow the kit package insert independently without notifying the section head | PRB Res. 72 Art. II Sec. 3 requires seeking appropriate assistance beyond current knowledge/skills | fixed
+- hist-108 | An administrative offense punishable by a fine without suspension of the COR | PRB Res. 72 Art. VI makes violations grounds to reprimand, suspend, or revoke the COR | fixed
+- hist-109 | Last-In, First-Out (LIFO), opening the newest delivery before older stock | LIFO leaves older stock to expire; FEFO/FIFO uses earliest-expiring stock first | ok
+- hist-110 | Organizing | Organizing arranges structure/roles; monitoring indicators and initiating CAPA is controlling | ok
+- hist-111 | Capital expenditure (fixed assets) | Capital expenditures are durable equipment; stains, slides, and blades are operating supplies | ok
+- hist-112 | Span of control | Span of control is number of subordinates; reporting to one supervisor is unity of command | ok
+- hist-113 | Autonomous Chief MT structure operating without a supervising pathologist on staff | RA 4688 Sec. 2 requires a DOH-authorized supervising pathologist | fixed
+- hist-114 | Administration by a senior registered medical technologist with five years of experience | RA 4688 Sec. 2 requires supervision by a DOH-authorized physician qualified in lab medicine | fixed
+- hist-115 | Brown chemical and pharmaceutical bin | Brown is for chemical/pharmaceutical waste; sharps go in a yellow puncture-proof container | ok
+- hist-116 | Mix them with infectious blood-soaked gauze inside a yellow autoclave bag | Chemical wastes go in a brown leak-proof container and must not be mixed with infectious waste or poured down drains | ok
+- hist-117 | Register with the local city health office as a primary outpatient clinic | RA 4688 Sec. 1 requires annual registration and licensing with the Department of Health | fixed
+- hist-118 | Reach into the black bin with gloved hands and move the cotton ball to the yellow bin | DOH HCWM Manual Box 23 forbids re-sorting; treat the entire bin as the most hazardous waste inside | fixed
+- hist-119 | Chi-square test of independence | Chi-square tests categorical frequencies, not continuous normally distributed group means | ok
+- hist-120 | Diagnostic specificity | Specificity measures true negatives; true-positive detection rate is diagnostic sensitivity | ok
+
+## Summary Counts
+- Total items reviewed: 120
+- Verdict `ok`: 84
+- Verdict `fixed`: 36
+- Verdict `doubt`: 0
+- `used-hist.md` checked: all 120 ideas match `hist-001`–`hist-120`.
