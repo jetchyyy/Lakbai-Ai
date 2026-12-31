@@ -1,0 +1,252 @@
+# CDIN ideas already used (one line per item)
+
+- cdin-001 three-fold aim of investigation
+- cdin-002 cardinal point 'how'
+- cdin-003 instrumentation as a tool
+- cdin-004 modus operandi file as information tool
+- cdin-005 phase I means of identifying
+- cdin-006 phase III proving guilt: corpus delicti/association
+- cdin-007 associative evidence concept
+- cdin-008 principle: purpose of investigator's notebook
+- cdin-009 intelligence vs raw information
+- cdin-010 principle need-to-know
+- cdin-011 analyzing: which tool is failing (interview vs instrumentation vs info)
+- cdin-012 analyzing: entrapment vs instigation
+- cdin-013 analyzing: separate blotter for CICL/VAWC vs ordinary
+- cdin-014 surveillance type: stakeout
+- cdin-015 close surveillance choice
+- cdin-016 surveillance log purpose
+- cdin-017 walk-in informant handling
+- cdin-018 intelligence cycle: dissemination step
+- cdin-019 admiralty rating applied B-2 style
+- cdin-020 classification: Top Secret level
+- cdin-021 classification not used for non-security embarrassment
+- cdin-022 loose vs close combined decision
+- cdin-023 ABC method advantage
+- cdin-024 informant: unreliable source but corroborated detail
+- cdin-025 wiretap idea: informant records talk
+- cdin-026 classification/communication of secret: transmission
+- cdin-027 first responder: photograph/protect before moving; alive victim first
+- cdin-028 sketch method: triangulation
+- cdin-029 search method choice: strip for large rectangle outdoor
+- cdin-030 RA 7438 report must be read and explained by counsel
+- cdin-031 RA 9745 examination right before/after interrogation
+- cdin-032 warrantless arrest hot pursuit personal knowledge vs hearsay only
+- cdin-033 search incident: reach area only
+- cdin-034 analyzing: arrest legal but confession without counsel
+- cdin-035 analyzing: order of documenting scene: photos vs sketch role
+- cdin-036 analyzing: marking the evidence: initials vs chain
+- cdin-037 analyzing: torture vs maltreatment — blindfold and family threats = mental torture
+- cdin-038 analyzing: warrant search of house: witnesses when owner absent
+- cdin-039 hazing: death during initiation; planners liable even if absent blows
+- cdin-040 SH 7877 committed even if demand refused
+- cdin-041 Safe Spaces qualified: minor victim
+- cdin-042 investigating death: suicide claim vs hesitation/defense wounds
+- cdin-043 lividity inconsistent with position => moved
+- cdin-044 crime classification: parricide? no: death in affray? Skip: investigating kidnapping ransom: priority victim safety
+- cdin-045 dying declaration field questions; consciousness of death
+- cdin-046 witnesses separated to get independent accounts
+- cdin-047 analyzing: SH RA 7877 vs Safe Spaces: peer harassment at work
+- cdin-048 analyzing: hazing vs sanctioned fitness training
+- cdin-049 analyzing: gunshot entry vs exit
+- cdin-050 analyzing: laceration vs incised in scalp
+- cdin-051 analyzing: missing person/death: manner of death cannot be assumed
+- cdin-052 manner of death categories
+- cdin-053 algor/livor/rigor identification: cooling
+- cdin-054 abrasion defined / pattern
+- cdin-055 contusion age cannot be dated precisely
+- cdin-056 incised vs stab
+- cdin-057 hesitation wounds context
+- cdin-058 drowning froth sign alive on entry
+- cdin-059 contact wound stellate over skull
+- cdin-060 chop wound features
+- cdin-061 decomposition: warm water speed, floating
+- cdin-062 analyzing rigor inconsistent posture
+- cdin-063 analyzing homicidal vs suicidal cuts
+- cdin-064 interview vs interrogation concept
+- cdin-065 admission vs confession definition
+- cdin-066 independently relevant statement concept
+- cdin-067 open-ended question first
+- cdin-068 rapport first
+- cdin-069 suspect invited: counsel before questioning
+- cdin-070 no lawyer available: no custodial investigation
+- cdin-071 assisting counsel disqualification
+- cdin-072 extrajudicial confession with waiver witnesses
+- cdin-073 visits right under 7438
+- cdin-074 torture: prolonged interrogation and sleep denial
+- cdin-075 analyzing: dying declaration elements vs other statement
+- cdin-076 analyzing: admission by silence in custody
+- cdin-077 fencing concept
+- cdin-078 money laundering separate from predicate
+- cdin-079 covered vs suspicious transaction
+- cdin-080 carnapping with violence / definition
+- cdin-081 fencing presumption
+- cdin-082 clearance for used goods
+- cdin-083 trafficking means for adult
+- cdin-084 estafa bouncing check investigation / postdated
+- cdin-085 AML freeze order issuer
+- cdin-086 carnapping with death -> single penalty
+- cdin-087 analyzing: robbery vs theft by force / entry distinction in investigating
+- cdin-088 analyzing: child trafficking no means vs adult
+- cdin-089 three Es: engineering
+- cdin-090 LTFRB function
+- cdin-091 LTO vs LTFRB license
+- cdin-092 MMDA scope
+- cdin-093 education element
+- cdin-094 evaluating: best response to chronic violations near school
+- cdin-095 evaluating: enforcement discretion / evaluating program success measure
+- cdin-096 evaluating: who to call for franchise-less for-hire van / colorum judgment
+- cdin-097 sign categories: regulatory
+- cdin-098 flashing red meaning
+- cdin-099 double solid yellow
+- cdin-100 license validity 5/10 years
+- cdin-101 registration requirement and renewal delinquency
+- cdin-102 evaluating: choose sign type for hazard of blind curve
+- cdin-103 evaluating: which policy argument on licensing
+- cdin-104 evaluating: lane marking choice for no overtaking on crest
+- cdin-105 ROW simultaneous left yields right
+- cdin-106 parking: within 4m hydrant
+- cdin-107 emergency vehicle: pull right and stop
+- cdin-108 speed school zone 20
+- cdin-109 exiting private driveway yields
+- cdin-110 distracted driving at red light
+- cdin-111 hands free exception
+- cdin-112 drunk driving test sequence
+- cdin-113 refusing test consequences
+- cdin-114 motorcycle child conditions
+- cdin-115 child restraint age/height
+- cdin-116 motorcycle plate loss
+- cdin-117 point of possible perception
+- cdin-118 maximum engagement
+- cdin-119 final position without power
+- cdin-120 yaw mark / critical speed scuff
+- cdin-121 locked wheel skid
+- cdin-122 last clear chance applied
+- cdin-123 last clear chance not concurrent
+- cdin-124 state of necessity driving into wall
+- cdin-125 accident duty leaving scene
+- cdin-126 classification of crash severity damage only
+- cdin-127 fire tetrahedron fourth element
+- cdin-128 pyrolysis
+- cdin-129 conduction example concept
+- cdin-130 radiation across street
+- cdin-131 flash point definition
+- cdin-132 flashover recognition
+- cdin-133 backdraft precaution
+- cdin-134 growth stage ventilation limited
+- cdin-135 convection most common spread upstairs
+- cdin-136 removing fuel / heat concept from tetrahedron — cooling with water
+- cdin-137 class B
+- cdin-138 class D
+- cdin-139 salvage vs overhaul definitions
+- cdin-140 class C energized: do not use water
+- cdin-141 extinguisher use PASS aim at base
+- cdin-142 smothering: pan of grease with lid
+- cdin-143 starvation: shut gas valve
+- cdin-144 phases: overhaul preserves evidence; rescue priority / size-up first
+- cdin-145 smoke detector early warning
+- cdin-146 sprinkler active
+- cdin-147 passive protection fire wall / self closing door
+- cdin-148 standpipe
+- cdin-149 locked fire exits violation
+- cdin-150 own property arson endangering others
+- cdin-151 spite aggravating
+- cdin-152 arson vs murder by fire
+- cdin-153 arson death incidental
+- cdin-154 prima facie simultaneous fires
+- cdin-155 analyzing insurance prima facie + withdrawal of stocks
+- cdin-156 analyzing attempted vs consummated arson charring
+- cdin-157 V pattern origin
+- cdin-158 alligator char cannot fix time
+- cdin-159 sample container ignitable liquid
+- cdin-160 comparison sample
+- cdin-161 protect origin from hose stream / overhaul
+- cdin-162 analyzing irregular pattern flashover caution
+- cdin-163 analyzing: classify fire cause undetermined/accidental before incendiary
+- cdin-164 alcohol use disorder severity
+- cdin-165 alcohol withdrawal
+- cdin-166 legal definition prostitute RPC 202
+- cdin-167 trafficking vs prostitution victim
+- cdin-168 POGO illegal
+- cdin-169 gambling: bettor liability
+- cdin-170 jueteng list possession
+- cdin-171 alcohol overdose danger with sedatives
+- cdin-172 deliver definition
+- cdin-173 screening vs confirmatory
+- cdin-174 stimulant signs: meth
+- cdin-175 opioid signs
+- cdin-176 cannabis signs
+- cdin-177 MDMA hazard overheating
+- cdin-178 inhalant signs
+- cdin-179 route: smoking meth paraphernalia legal
+- cdin-180 dependence WHO definition
+- cdin-181 voluntary submission exemption
+- cdin-182 trading definition electronic
+- cdin-183 administer
+- cdin-184 chain of custody definition
+- cdin-185 four links
+- cdin-186 marking why
+- cdin-187 witnesses after RA 10640
+- cdin-188 place of inventory warrantless
+- cdin-189 search warrant place inventory
+- cdin-190 24 hours lab
+- cdin-191 saving clause requirements
+- cdin-192 earnest efforts
+- cdin-193 buy-bust witnesses at or near
+- cdin-194 analyzing: gap in link investigator to chemist
+- cdin-195 analyzing: buy-bust from seizure with late marking
+- cdin-196 possession at party max
+- cdin-197 maintaining den vs visitor
+- cdin-198 planting evidence
+- cdin-199 probation not for pushers
+- cdin-200 cultivation any quantity
+- cdin-201 jurat meaning
+- cdin-202 affidavit: personal knowledge content
+- cdin-203 pleading definition
+- cdin-204 police blotter purpose
+- cdin-205 complaint vs blotter entry distinction
+- cdin-206 blotter correction practice? use: blotter CICL entry
+- cdin-207 apply 5W1H entry
+- cdin-208 affidavit of arrest timing
+- cdin-209 sworn statement Q-and-A
+- cdin-210 joint affidavit personal knowledge
+- cdin-211 spot report when
+- cdin-212 progress report
+- cdin-213 final report
+- cdin-214 after operation report
+- cdin-215 case folder contents order
+- cdin-216 analyzing spot vs progress
+- cdin-217 analyzing opinion in report
+- cdin-218 analyzing chronology
+- cdin-219 analyzing hearsay in report sourcing
+- cdin-220 analyzing blotter vs sworn statement legal weight
+- cdin-221 evaluating memo vs special order choice
+- cdin-222 evaluating order by commander in chief
+- cdin-223 evaluating memorandum order vs EO
+- cdin-224 creating case report plan
+- cdin-225 creating memo order for patrol change
+- cdin-226 illegal access
+- cdin-227 online libel S6 / original author
+- cdin-228 Data privacy: sensitive personal info
+- cdin-229 fisheries dynamite prima facie
+- cdin-230 wildlife: possession of protected w/o permit
+- cdin-231 RA 9003 open burning
+- cdin-232 clean water discharge without permit
+- cdin-233 clean air incineration ban
+- cdin-234 WDCD meaning
+- cdin-235 WICD
+- cdin-236 WECD after lawful arrest phone
+- cdin-237 warrant effective period 10+10
+- cdin-238 preservation six months
+- cdin-239 hash value
+- cdin-240 forensic image
+- cdin-241 off-site search principle
+- cdin-242 incident response: computer on with data
+- cdin-243 mobile phone isolation faraday
+- cdin-244 citizen suit
+- cdin-245 TEPO
+- cdin-246 writ of kalikasan scope
+- cdin-247 where to file kalikasan
+- cdin-248 continuing mandamus
+- cdin-249 SLAPP criminal motion before arraignment
+- cdin-250 precautionary principle

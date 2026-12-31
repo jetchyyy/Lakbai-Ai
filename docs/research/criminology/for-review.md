@@ -25,3 +25,14 @@ Open points on 2026-12-31. Items avoid them unless noted. A licensed reader shou
 - The lawphil copy of Art. 62(5) omits physical injuries from habitual delinquency.
 - Art. 344 and Art. 266-C marriage extinction for rape and seduction: unchanged in the texts read, but bills and child marriage law (RA 11596) bear on it. Avoid.
 - The 2024 table of specifications was read from a review center copy (see overview.md).
+
+## CDIN
+
+1. **RA 11226 in the blueprint** (competency 4.4) appears to be a franchise law (search result only); items use RA 11229. Confirm with PRC's table.
+2. **PNP manuals.** Only the 2011 Criminal Investigation Manual could be opened. PNP Operational Procedures (2021) and the Intelligence Manual were not; a newer investigation manual may exist. Report names and periods follow the 2011 manual.
+3. **Non-Philippine sources** carry surveillance, legal medicine, fire behavior, traffic accident and digital evidence facts (US Army, NIJ, NIST, police academy guides). Philippine board reviewers may use different terms (e.g. Solis on death and wounds, older fire stages).
+4. **Traffic signs and markings** rest on the LTO manual as recorded by the driver's-license research, not reopened.
+5. **Destructive arson.** RA 7659's rewording of Art. 320 was not read; items avoid the exact list beyond PD 1613 and the settled examples. Frustrated arson is disputed; avoided.
+6. **Reproductions** used for the Rule on Cybercrime Warrants and the Notarial Rules.
+7. **Not confirmed:** RA 10586 alcohol levels (IRR not opened), LTO student-permit age and validity rules, amendments after 2021 to the AMLA (none found, pending bills exist), any amendment to the environmental procedure rules (SC committee drafting one).
+8. **Chain of custody:** doctrine checked through NISPEROS (2022). Later decisions were not surveyed.
