@@ -1,0 +1,5 @@
+# Blind solving doubts: claj-051 to claj-250
+
+## Batch 1 (claj-051 to claj-100)
+- `claj-080`: Picked "Illegal discharge of a firearm" based on RA 11926 (2022) amending RPC Art. 254 to cover indiscriminate discharge; "Alarm and scandal in a public place" (Art. 155) was the pre-RA 11926 rule and needs verification of exact statutory text.
+- `claj-095`: Picked "Rape may be charged, as the provision is gender-neutral" based on RA 11648 amending RPC Art. 266-A(1); needs verification of exact amended text (whether "carnal knowledge" itself was made gender-neutral for a female offender with a male victim).
