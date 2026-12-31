@@ -60,3 +60,23 @@
 - fsci-b01-058: drawing: exclusion by number of lands
 - fsci-b01-059: drawing: double loop whorl type
 - fsci-b01-060: red filter darkens blue sky in black and white
+- fsci-b01-061: drawing: same twist is consistency not identification
+- fsci-b01-062: drawing: plain arch has no ridge count
+- fsci-b01-063: acetylcysteine for acetaminophen overdose
+- fsci-b01-064: medium view relates item to surroundings
+- fsci-b01-065: bullets in one envelope damage each other
+- fsci-b01-066: small letters for arches and radial loops in non-index fingers
+- fsci-b01-067: requested writing should use similar paper and instrument
+- fsci-b01-068: scale must lie in the plane of the impression
+- fsci-b01-069: do not clean a recovered firearm
+- fsci-b01-070: personal i-dot habit as individual characteristic
+- fsci-b01-071: cobalt thiocyanate blue is presumptive for cocaine
+- fsci-b01-072: separate packaging of victim and suspect clothing
+- fsci-b01-073: transitional ballistics at the muzzle
+- fsci-b01-074: look beyond general resemblance in signatures
+- fsci-b01-075: physical developer for wet porous paper
+- fsci-b01-076: amido black for a bloody print
+- fsci-b01-077: iodine prints fade and must be photographed at once
+- fsci-b01-078: identifying marks let exhibit be recognized in court
+- fsci-b01-079: chelation for lead poisoning
+- fsci-b01-080: Purkinje nine pattern types
