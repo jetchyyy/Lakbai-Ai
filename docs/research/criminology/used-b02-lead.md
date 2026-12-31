@@ -1,0 +1,102 @@
+# Mock Board 2 LEAD ideas used (one line per item)
+
+- lead-b02-001: GIS area-level hot spot calls for neighborhood-wide response
+- lead-b02-002: bahala na: fatalism vs courage to act
+- lead-b02-003: GIS overlay with bar closing hours: manage activity at closing
+- lead-b02-004: business impact analysis identifies critical processes first
+- lead-b02-005: ningas-kugon meaning
+- lead-b02-006: budget states resources in figures
+- lead-b02-007: collaborating resolves recurring conflict
+- lead-b02-008: torture statements usable only against the torturer
+- lead-b02-009: penalty for violating the Flag Code
+- lead-b02-010: problem-oriented policing response stage: tailor beyond arrest
+- lead-b02-011: PCG search and rescue at sea
+- lead-b02-012: civilian character of police means no active military member holds police position
+- lead-b02-013: mixed-use urban design creates eyes on the street
+- lead-b02-014: delegating (able and willing) vs laissez-faire abdication
+- lead-b02-015: half-mast means halfway between top and bottom
+- lead-b02-016: limited resources mean opportunity cost
+- lead-b02-017: commanding officer who knew of torture and did nothing is liable as principal
+- lead-b02-018: Confidential classification: administrative embarrassment or injury to individual
+- lead-b02-019: PCG attached to DOTr / aids to navigation
+- lead-b02-020: problem-oriented policing is Herman Goldstein's
+- lead-b02-021: human skill definition
+- lead-b02-022: representativeness bias
+- lead-b02-023: hindsight bias
+- lead-b02-024: Maslow: satisfied need no longer motivates
+- lead-b02-025: flag not used as tablecloth/covering
+- lead-b02-026: training agency letter of authority from SOSIA
+- lead-b02-027: close family ties vs public duty: nepotism
+- lead-b02-028: policy vs procedure distinction
+- lead-b02-029: DILG Secretary ex officio chair of NAPOLCOM
+- lead-b02-030: National Flag Day May 28
+- lead-b02-031: permitted rally: isolate violators, no dispersal
+- lead-b02-032: second generation CPTED connectivity
+- lead-b02-033: weighted decision matrix
+- lead-b02-034: crab mentality
+- lead-b02-035: concurrent control
+- lead-b02-036: PCG Auxiliary
+- lead-b02-037: opening private mail without court order violates privacy, excluded
+- lead-b02-038: AFP member campaigning: partisan politics except voting
+- lead-b02-039: NAPOLCOM approves or modifies PNP plans
+- lead-b02-040: transactional leadership: contingent reward
+- lead-b02-041: flag not worn as costume
+- lead-b02-042: NBI jurisdiction: cybercrime under RA 10175
+- lead-b02-043: mere participation in assembly without permit not punishable / peaceful dispersal
+- lead-b02-044: Interpol black notice: unidentified bodies
+- lead-b02-045: management process is continuous cycle
+- lead-b02-046: amor propio: officer retaliates for criticism
+- lead-b02-047: build trust after mistreatment complaint: transparent investigation
+- lead-b02-048: status quo bias
+- lead-b02-049: PCG attached to DND in war
+- lead-b02-050: feedback control
+- lead-b02-051: extradition request procedure: diplomatic channel to DFA then DOJ
+- lead-b02-052: family duty to care for elderly; State may also
+- lead-b02-053: geographic profiling buffer zone
+- lead-b02-054: prioritize urgent and important tasks
+- lead-b02-055: standing plans save effort in repeated situations
+- lead-b02-056: McClelland need for affiliation
+- lead-b02-057: forecasting element of planning
+- lead-b02-058: half-mast for governor three days
+- lead-b02-059: BP 880: no action within two working days means granted
+- lead-b02-060: problem-oriented model case
+- lead-b02-061: extradition appeal within 10 days stays execution
+- lead-b02-062: departmentation by territory
+- lead-b02-063: impersonality of bureaucracy
+- lead-b02-064: marauder vs commuter
+- lead-b02-065: IAS investigates serious injury of suspect in custody on its own
+- lead-b02-066: Gantt chart shows schedule
+- lead-b02-067: program vs project
+- lead-b02-068: second generation CPTED community culture
+- lead-b02-069: renounce nuclear weapons: evaluate proposal
+- lead-b02-070: private security agency: Filipino citizens or wholly Filipino-owned
+- lead-b02-071: PLEB handles complaints with penalty over 30 days
+- lead-b02-072: BP 880: if police asked to assist, no firearms
+- lead-b02-073: departmentation by function
+- lead-b02-074: flag sheet: ceremonial lowering catches, no touch beneath
+- lead-b02-075: sangguniang member half-mast day of interment
+- lead-b02-076: middle manager role: link top and first-line
+- lead-b02-077: Blake and Mouton 1,1 impoverished
+- lead-b02-078: feedforward control
+- lead-b02-079: outcome bias: good decision bad outcome
+- lead-b02-080: modifiable areal unit problem
+- lead-b02-081: promotion by merit not connections
+- lead-b02-082: job descriptions and chart as organizing tools
+- lead-b02-083: private security may carry small arms only
+- lead-b02-084: agency refuses client request for privacy-violating surveillance
+- lead-b02-085: situational participating style: able but insecure
+- lead-b02-086: Rossmo method prioritizes suspects in a series
+- lead-b02-087: feedback to underperformer: private, specific, with plan
+- lead-b02-088: flag not displayed in front of building occupied by aliens
+- lead-b02-089: PCG protects the marine environment (oil spill)
+- lead-b02-090: informal vs formal leader
+- lead-b02-091: self-serving bias
+- lead-b02-092: lowering: slow, flag down mast at last note
+- lead-b02-093: check for crime displacement with before/after maps
+- lead-b02-094: overconfidence bias
+- lead-b02-095: management by exception
+- lead-b02-096: implementation stage failure
+- lead-b02-097: separation of Church and State: compulsory mass attendance
+- lead-b02-098: grid/quadrat mapping
+- lead-b02-099: hiya meaning
+- lead-b02-100: extradition provisional arrest: NBI Director secures court warrant

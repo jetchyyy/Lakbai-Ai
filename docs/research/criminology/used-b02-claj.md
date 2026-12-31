@@ -1,0 +1,102 @@
+# Mock Board 2 CLAJ ideas used (one line per item)
+
+- claj-b02-001: PDEA runs a national drug intelligence system
+- claj-b02-002: declaration against interest exposing to liability, offered to exculpate, needs corroboration
+- claj-b02-003: promulgation of judgment for light offense may be attended by counsel
+- claj-b02-004: impeachment by conviction: penalty over one year or moral turpitude; amnesty bars
+- claj-b02-005: marriage of offender and offended extinguishes seduction action
+- claj-b02-006: killing on occasion of earthquake is murder
+- claj-b02-007: bail filed in another court when arrested elsewhere
+- claj-b02-008: ruling on objection must be immediate
+- claj-b02-009: accessory by helping murderer escape (private person)
+- claj-b02-010: ten-year prescription for crimes with correctional penalty
+- claj-b02-011: bail effective until RTC judgment promulgated
+- claj-b02-012: plea of guilty with exculpatory evidence is withdrawn
+- claj-b02-013: impossible crime by inadequate means vs attempted
+- claj-b02-014: verbal insult is not unlawful aggression
+- claj-b02-015: prescription of crime runs from discovery
+- claj-b02-016: killing father-in-law is not parricide
+- claj-b02-017: admission by silence
+- claj-b02-018: Anti-Hazing Act of 2018 amends RA 8049
+- claj-b02-019: paying medical expenses not proof of liability
+- claj-b02-020: SSA prescription for offenses under Sec 11(a)
+- claj-b02-021: mere presence without agreement is not conspiracy
+- claj-b02-022: ATA terrorism requires a purpose to intimidate or coerce
+- claj-b02-023: drug cases go to designated RTCs even if small quantity
+- claj-b02-024: search warrant application outside place of crime for compelling reasons
+- claj-b02-025: court wiretap authority limited to listed crimes (theft excluded)
+- claj-b02-026: prescription runs again if proceedings unjustifiably stopped
+- claj-b02-027: BJMP holds sentenced person awaiting transfer to national penitentiary
+- claj-b02-028: direct bribery: agree to act that is not a crime
+- claj-b02-029: territoriality characteristic of criminal law
+- claj-b02-030: band aggravating (more than three armed)
+- claj-b02-031: taking without lewd designs is not forcible abduction
+- claj-b02-032: factors in weighing preponderance: manner, intelligence, means of knowing; numbers not controlling
+- claj-b02-033: estafa by false pretense before the fraud
+- claj-b02-034: motion to suppress filed in court where action filed
+- claj-b02-035: aid of persons under 15 aggravating
+- claj-b02-036: disputable presumption: possessor of thing taken in recent wrongful act
+- claj-b02-037: information in the name of the People
+- claj-b02-038: objection must state grounds
+- claj-b02-039: no intention to commit so grave a wrong
+- claj-b02-040: accessory by profiting from effects of estafa
+- claj-b02-041: indiscriminate firing by off-duty police: one degree higher
+- claj-b02-042: pre-trial matters include plea bargaining and stipulation
+- claj-b02-043: lupon: adjoining barangays in different cities may agree
+- claj-b02-044: order of secondary evidence
+- claj-b02-045: habeas corpus where rightful custody of a child is withheld
+- claj-b02-046: marital privilege survives marriage; spousal disqualification ends
+- claj-b02-047: judicial affidavit takes place of direct testimony
+- claj-b02-048: classification must apply equally to all members of the class
+- claj-b02-049: RTC appellate jurisdiction over first-level courts
+- claj-b02-050: incomplete self-defense with majority of requisites: privileged mitigation
+- claj-b02-051: light felony: accessories not liable
+- claj-b02-052: robbery with homicide
+- claj-b02-053: concubinage mode: sexual intercourse under scandalous circumstances
+- claj-b02-054: former testimony requisites: same parties, opportunity to cross-examine
+- claj-b02-055: seduction requires minor: adult of 19 none
+- claj-b02-056: ATA surveillance order effective up to 60 days
+- claj-b02-057: lupon proceedings: parties appear without counsel
+- claj-b02-058: robbery by pretended public authority
+- claj-b02-059: kidnapping for ransom regardless of short detention
+- claj-b02-060: unjust vexation
+- claj-b02-061: right to independent physical exam before and after interrogation
+- claj-b02-062: adultery needs proof of intercourse; affectionate messages insufficient
+- claj-b02-063: separated spouses: parricide still
+- claj-b02-064: mutiny / piracy by crew: mutiny on high seas
+- claj-b02-065: killing with aid of armed men is murder
+- claj-b02-066: maliciously obtained search warrant
+- claj-b02-067: altering boundary marks
+- claj-b02-068: probable cause is the standard for judicial warrant
+- claj-b02-069: corruption of public officials: giver
+- claj-b02-070: officer may break in after announcing authority and refusal
+- claj-b02-071: first-level court identification: MCTC
+- claj-b02-072: adverse party fails to produce original after notice
+- claj-b02-073: 15 days to prepare for trial after not guilty plea
+- claj-b02-074: attorney-client privilege covers secretary
+- claj-b02-075: person under inquest may apply for bail
+- claj-b02-076: suppressed evidence presumption
+- claj-b02-077: attempted: two degrees lower from reclusion temporal
+- claj-b02-078: adultery cannot be prosecuted on a neighbor's complaint
+- claj-b02-079: preparatory act is not attempt
+- claj-b02-080: deformity from lost teeth: serious physical injuries
+- claj-b02-081: nullum crimen / no penalty not prescribed by law before commission
+- claj-b02-082: consent to search shown by clear and convincing evidence
+- claj-b02-083: re-direct purpose: explain answers on cross
+- claj-b02-084: mediation failure: pangkat must be formed before court
+- claj-b02-085: relevant but incompetent: confession taken without counsel
+- claj-b02-086: BFP posts fire hazard sign and may order closure
+- claj-b02-087: dismissal before plea does not bar refiling
+- claj-b02-088: liability for wrong different from that intended (praeter intentionem)
+- claj-b02-089: forcible abduction applies to female victim only
+- claj-b02-090: warrant issued without judge's personal examination invalid
+- claj-b02-091: cybercrime violations tried by RTC regardless of low penalty
+- claj-b02-092: SSA qualified: uniformed member in uniform
+- claj-b02-093: officer need not possess warrant at arrest
+- claj-b02-094: wound/scar shown to court is object evidence
+- claj-b02-095: disturbance while intoxicated: alarms and scandals
+- claj-b02-096: taking advantage of public position aggravates
+- claj-b02-097: infanticide by babysitter (any person)
+- claj-b02-098: prosecutor as law officer with charge of prosecution
+- claj-b02-099: slight physical injuries 5 days incapacity
+- claj-b02-100: one offense per information
