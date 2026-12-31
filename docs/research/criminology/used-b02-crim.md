@@ -1,0 +1,22 @@
+# Mock Board 2 CRIM ideas used (one line per item)
+
+- crim-b02-001: Conklin: which robber type is most common
+- crim-b02-002: two-wave survey can promise confidentiality, not anonymity
+- crim-b02-003: CICL record not used against the person as adult
+- crim-b02-004: action aimed at community risk factor (drugs, weapons)
+- crim-b02-005: strip identifiers once not needed
+- crim-b02-006: criminal by passion
+- crim-b02-007: t-test for two group means
+- crim-b02-008: RA 10121 response
+- crim-b02-009: data shown on signed documents (Sec. 31)
+- crim-b02-010: RA 9262 coverage: former dating relationship
+- crim-b02-011: unrousable intoxicated arrestee is an emergency
+- crim-b02-012: lupon execution within six months
+- crim-b02-013: negative reinforcement (curfew lifted)
+- crim-b02-014: child at risk, no offense: intervention
+- crim-b02-015: school-domain risk, school plan
+- crim-b02-016: operational definition
+- crim-b02-017: corporate versus occupational crime
+- crim-b02-018: below 15: 4 hours a day
+- crim-b02-019: standard deviation comparison
+- crim-b02-020: Moffitt life-course-persistent
