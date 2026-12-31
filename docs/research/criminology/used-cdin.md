@@ -26,3 +26,28 @@
 - cdin-024 informant: unreliable source but corroborated detail
 - cdin-025 wiretap idea: informant records talk
 - cdin-026 classification/communication of secret: transmission
+- cdin-027 first responder: photograph/protect before moving; alive victim first
+- cdin-028 sketch method: triangulation
+- cdin-029 search method choice: strip for large rectangle outdoor
+- cdin-030 RA 7438 report must be read and explained by counsel
+- cdin-031 RA 9745 examination right before/after interrogation
+- cdin-032 warrantless arrest hot pursuit personal knowledge vs hearsay only
+- cdin-033 search incident: reach area only
+- cdin-034 analyzing: arrest legal but confession without counsel
+- cdin-035 analyzing: order of documenting scene: photos vs sketch role
+- cdin-036 analyzing: marking the evidence: initials vs chain
+- cdin-037 analyzing: torture vs maltreatment — blindfold and family threats = mental torture
+- cdin-038 analyzing: warrant search of house: witnesses when owner absent
+- cdin-039 hazing: death during initiation; planners liable even if absent blows
+- cdin-040 SH 7877 committed even if demand refused
+- cdin-041 Safe Spaces qualified: minor victim
+- cdin-042 investigating death: suicide claim vs hesitation/defense wounds
+- cdin-043 lividity inconsistent with position => moved
+- cdin-044 crime classification: parricide? no: death in affray? Skip: investigating kidnapping ransom: priority victim safety
+- cdin-045 dying declaration field questions; consciousness of death
+- cdin-046 witnesses separated to get independent accounts
+- cdin-047 analyzing: SH RA 7877 vs Safe Spaces: peer harassment at work
+- cdin-048 analyzing: hazing vs sanctioned fitness training
+- cdin-049 analyzing: gunshot entry vs exit
+- cdin-050 analyzing: laceration vs incised in scalp
+- cdin-051 analyzing: missing person/death: manner of death cannot be assumed
