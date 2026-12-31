@@ -20,3 +20,23 @@
 - fsci-b02-018: cigarette butts for DNA
 - fsci-b02-019: function testing for accidental discharge claim
 - fsci-b02-020: known writings of the purported signer
+- fsci-b02-021: drawing: nitrocellulose fills the powder space
+- fsci-b02-022: no residue pattern beyond about 2.5 feet
+- fsci-b02-023: typebar defects versus modern printer
+- fsci-b02-024: serial restoration belongs to the laboratory
+- fsci-b02-025: typewriter exemplar copies whole half page
+- fsci-b02-026: exposed areas darker on a negative
+- fsci-b02-027: drawing: bullet base faces the powder
+- fsci-b02-028: post-conviction DNA testing needs no order
+- fsci-b02-029: transparent tape for curved surface
+- fsci-b02-030: rubber lift is reversed
+- fsci-b02-031: sunscreen against ambient light on impression
+- fsci-b02-032: unreviewed new question mid-test
+- fsci-b02-033: drawing: twist not readable from muzzle view
+- fsci-b02-034: single-pass carbon ribbon can be read
+- fsci-b02-035: closer subject, shallower depth of field
+- fsci-b02-036: level 3 detail when minutiae are few
+- fsci-b02-037: subclass characteristic
+- fsci-b02-038: white balance for orange cast
+- fsci-b02-039: why non-offense questions are asked
+- fsci-b02-040: applicant told use of results
