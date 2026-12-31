@@ -1,0 +1,22 @@
+# Used ideas: b01-hist (Mock Board 1 — Histopathologic Techniques, MT Laws & Ethics)
+
+- hist-b01-001: Soaking brittle leiomyoma paraffin block face-down in ice water/softener before recutting
+- hist-b01-002: RA 5527 Sec. 29 penalty (P2,000-5,000 / 6 mo-2 yr) for fraudulent laboratory report
+- hist-b01-003: Cytology QA random 10% rescreening of negative Pap smears + cytologic-histologic correlation
+- hist-b01-004: Chloroform clearing agent for dense/tough tissues with minimal shrinkage/brittleness
+- hist-b01-005: Cryostat section curling caused by misaligned/too-high anti-roll plate
+- hist-b01-006: RA 11166 Sec. 30 compulsory HIV testing permitted for blood/organ donation prerequisites
+- hist-b01-007: DOH AO 2021-0037 satellite lab (same compound, institution-based) vs mobile lab
+- hist-b01-008: Eosin Y controlled differentiation through 95% and 100% ethanol baths
+- hist-b01-009: Span of control violation (28 direct reports under one section head)
+- hist-b01-010: Over-decalcification in 10% nitric acid hydrolyzing DNA and causing pale nuclei
+- hist-b01-011: PRB Res. No. 72, s. 2022 Art. II Sec. 4 strict confidentiality against HR request without consent
+- hist-b01-012: Delayed fixation (warm ischemia) causing mucosal sloughing, autolysis, loss of mitoses
+- hist-b01-013: RA 5527 Sec. 14 foreign exchange professor exemption strictly limited to teaching/consultation
+- hist-b01-014: Removing metallic surgical staples/clips before microwave tissue processing (arcing)
+- hist-b01-015: B-5 mercuric chloride fixative requiring plastic cassettes/forceps to avoid metal corrosion
+- hist-b01-016: Michel's transport medium for skin biopsy direct immunofluorescence (DIF)
+- hist-b01-017: Overheated 72 C paraffin bath causing shrinkage, brittleness, and IHC epitope loss
+- hist-b01-018: RA 5527 Sec. 21 mandatory workplace display of Certificate of Registration (COR)
+- hist-b01-019: 1% acid alcohol differentiation in regressive Harris hematoxylin staining
+- hist-b01-020: Perls' Prussian blue reaction for ferric iron (Fe3+) in hemosiderin
