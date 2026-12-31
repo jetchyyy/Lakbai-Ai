@@ -40,3 +40,23 @@
 - lead-b03-038: destruction of Top Secret: burn or pulp with witness and certificate
 - lead-b03-039: OODA loop: stuck in interpreting what was observed
 - lead-b03-040: barangay annual budget must include flag purchases
+- lead-b03-041: advantage of group decisions: more information
+- lead-b03-042: charismatic leadership described
+- lead-b03-043: buy-local campaign versus harassment of foreign shops
+- lead-b03-044: green notice: warning about a repeat offender
+- lead-b03-045: Fayol initiative: rookie drafts own plan
+- lead-b03-046: NBI primary jurisdiction: trafficking in airports
+- lead-b03-047: Gilbreth motion study of file logging
+- lead-b03-048: highest PNP non-commissioned rank
+- lead-b03-049: artistic and historic wealth as cultural treasure
+- lead-b03-050: station chiefs given local decision authority
+- lead-b03-051: task force dual reporting: matrix and its conflict risk
+- lead-b03-052: SWOT: external harmful factors are threats
+- lead-b03-053: after defining problem: generate alternatives
+- lead-b03-054: McClelland need for power
+- lead-b03-055: pre-mortem versus post-mortem review
+- lead-b03-056: compulsory elementary education cannot be made optional
+- lead-b03-057: exclusion area: entry gives direct access to evidence
+- lead-b03-058: political dynasty ban needs implementing law
+- lead-b03-059: trait theory (selection) versus behavioral theory (training)
+- lead-b03-060: PCG assists immigration enforcement at sea
