@@ -40,3 +40,33 @@
 - crim-038: Shaw and McKay zone in transition
 - crim-039: labeling secondary deviance vs primary
 - crim-040: Merton ritualism
+- crim-041: Erikson adolescence
+- crim-042: Piaget conservation
+- crim-043: Bandura vicarious reinforcement vs operant
+- crim-044: Skinner extinction plus positive reinforcement
+- crim-045: PTSD features
+- crim-046: delusion vs hallucination
+- crim-047: talking with a person with delusion
+- crim-048: depression and suicide risk response
+- crim-049: alcohol withdrawal in custody
+- crim-050: consistent limits with personality disorder
+- crim-051: father of victimology
+- crim-052: secondary victimization
+- crim-053: lifestyle exposure theory
+- crim-054: victim precipitation case
+- crim-055: cyberstalking victim advice
+- crim-056: proper use of profiling
+- crim-057: facilitation versus precipitation
+- crim-058: phishing vs server intrusion
+- crim-059: Mendelsohn completely innocent victim
+- crim-060: critique of victim precipitation
+- crim-061: economic abuse
+- crim-062: WPP administered by DOJ
+- crim-063: BPO by kagawad
+- crim-064: BPO duration
+- crim-065: warrantless arrest during violence
+- crim-066: law officer witness exclusion
+- crim-067: no forced compromise in VAWC
+- crim-068: safety duties to victim
+- crim-069: witness confidentiality
+- crim-070: intoxication is no defense
