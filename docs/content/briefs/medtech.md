@@ -29,6 +29,16 @@ Goal: someone who masters these items is ready for the PRC Medical Technologist 
 - **`reference`:** standard textbook/guideline or law and section (`CLSI GP41: Order of Draw`, `RA 5527, Sec. 19`, `Rodak's Hematology: RBC Morphology`). No internal ids or page numbers.
 - **No repeats by idea** across the practice bank and all 3 mock boards. Keep a one-line-per-item list in `docs/research/medtech/used-<code>.md`.
 
+## The half-prepared student test (the most common failure so far)
+The scripts cannot see a silly option; you must. For every wrong option ask: **would a real graduate who studied for a month pick this?** If not, rewrite it. All four options must be the same kind of thing (four times, four fixatives, four legal duties), about equally specific, and none may be rude, criminal, lazy or from another trade.
+- Bad (conflict of interest): "Only if the technologist hides the second job from both directors". Good: "Only when the first employer gives written permission".
+- Bad (drug testing): "A blood alcohol determination followed by serum creatinine". Good: "Two immunoassay screens from different makers".
+- Bad (organ donation priority): "The attending surgeon". Good: "The adult children", "Either parent".
+- Bad (newborn screening window): "At the 6-month immunization visit". Good: "Within the first 24 hours of life", "After 48 hours but not later than 7 days".
+- Bad (management): "Housekeeping under one untrained clerk". Good: two sound structures, with one that the case rules out.
+- Bad: naming the reason in one option only ("No, because..."). Give each option the same shape.
+At least three wrong options per item must pass. The stem must not contain the answer's own words.
+
 ## Drawings (`plot`, `chart`, `bloodBankGrid`, `microscopy`)
 - Use `plot` for Levey-Jennings QC charts, Beer-Lambert curves, and Henderson-Hasselbalch/titration curves; `chart` for lab panels; `bloodBankGrid` for ABO/Rh/antibody panels/crossmatch; `microscopy` for unambiguous RBC, urine cast/crystal, and parasite egg schematics.
 - Drawings show givens only; labels are single capital letters named in the stem, never the answer.

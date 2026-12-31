@@ -22,6 +22,8 @@ Write one line per item to `<scratch>/notes-<file>.md`: `id | strongest wrong op
 - **Figures:** Answer worked out strictly from `figure` data; labels do not leak the answer; `figures.test.ts` passes.
 - **Slots & quality:** Exact `competency`, `bloom`, `difficulty`, `topic` match; tempting wrong options; no length/shape/word tells; **no repeats by idea** across the practice bank and earlier mock boards.
 
+- **Half-prepared student test** (writer's brief): apply it to every wrong option of every item and rewrite the ones that fail, even when the key is right. Expect to fix many. Say in your notes how many you changed.
+
 ## 5. Finish
 Fix in place; keep ids, slots, and counts. All writer-brief checks (`check-straw-options.py`, `build-eng-bank.py --check`, `validate-eng-board-slice.py`, `figures.test.ts`, `RichText.test.ts`) must pass.
 Commit `fix(medtech): <part> independent check` ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`; don't push. No subagents. Nothing about the project or its owner in web requests.

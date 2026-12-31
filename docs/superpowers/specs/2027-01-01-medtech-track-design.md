@@ -128,3 +128,4 @@ Quota is limited: run **at most 1–2 agents at a time**, and **commit every 20 
 
 | Part | Written | Checked |
 |---|---|---|
+| `laws.md`, `HIST` practice, 120 + study files | 2027-01-01 | being checked; many wrong options too easy, checker told to fix |
