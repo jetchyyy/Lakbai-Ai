@@ -80,3 +80,23 @@
 - fsci-b02-078: Mosso's scientific cradle
 - fsci-b02-079: deceased body to room temperature
 - fsci-b02-080: drawing: spur
+- fsci-b02-081: hold superglue when trace exam needed
+- fsci-b02-082: note writing instructions on back of sample
+- fsci-b02-083: specific incident versus screening relevant questions
+- fsci-b02-084: primary divides the file first
+- fsci-b02-085: level 1 agreement cannot identify
+- fsci-b02-086: overlapping shots of long wall writing
+- fsci-b02-087: no slide film at crime scenes
+- fsci-b02-088: no field spray on a check
+- fsci-b02-089: Reid control questions
+- fsci-b02-090: pellet-to-shotgun match claim
+- fsci-b02-091: drawing: which details involve a fork
+- fsci-b02-092: typewriting of the same period
+- fsci-b02-093: overlapping room views
+- fsci-b02-094: keep original digital image
+- fsci-b02-095: SEM/EDS for primer residue
+- fsci-b02-096: unreactive relevant questions as comparison
+- fsci-b02-097: Vucetich and Rojas
+- fsci-b02-098: camera distance in photo log
+- fsci-b02-099: report with consumed and unexamined items
+- fsci-b02-100: footwear flash at 120 degrees
