@@ -200,3 +200,23 @@
 - bbsr-198: Chronic HBV low infectivity (HBsAg+, HBeAg-, anti-HBe+, anti-HBc IgG+)
 - bbsr-199: Hepatitis D (delta agent) requires HBsAg to assemble its viral envelope
 - bbsr-200: Pronase/heat pretreatment in serum CrAg latex agglutination removes RF interference
+- bbsr-201: Aspergillus galactomannan ELISA + beta-D-glucan in neutropenic pulmonary nodules
+- bbsr-202: Urine Histoplasma polysaccharide antigen ELISA for disseminated histoplasmosis
+- bbsr-203: Malaria RDT HRP2 persistence after cure vs pLDH clearance
+- bbsr-204: E. histolytica Gal/GalNAc stool antigen ELISA vs E. dispar
+- bbsr-205: Circumoval Precipitin Test (COPT) bleb formation around S. japonicum eggs
+- bbsr-206: Toxoplasma IgG+ IgM- in AIDS brain lesions indicates latent reactivation
+- bbsr-207: Serum EITB (Western blot) for neurocysticercosis vs stool microscopy for taeniasis
+- bbsr-208: Echinococcus hydatid cyst aspiration risk of Type I anaphylaxis and seeding
+- bbsr-209: CEA used for colorectal cancer recurrence monitoring, not screening
+- bbsr-210: Elevated AFP in hepatocellular carcinoma and nonseminomatous germ cell tumors
+- bbsr-211: Lower percent free PSA in prostate cancer (complexed to ACT) vs BPH
+- bbsr-212: False-negative CA 19-9 in Lewis-null Le(a-b-) pancreatic cancer patients
+- bbsr-213: CA-125 low specificity in premenopausal women (endometriosis, PID, pregnancy)
+- bbsr-214: Serum calcitonin for medullary thyroid carcinoma (MEN 2)
+- bbsr-215: Beta-hCG for gestational trophoblastic disease (hydatidiform mole, choriocarcinoma)
+- bbsr-216: Goodpasture syndrome as Type II antibody-mediated cytotoxicity
+- bbsr-217: Serum sickness as Type III immune complex hypersensitivity with low C3/C4
+- bbsr-218: Anti-CCP higher specificity (~95%) for rheumatoid arthritis than RF
+- bbsr-219: Anticentromere ANA pattern on HEp-2 associated with limited systemic sclerosis (CREST)
+- bbsr-220: Elevated anti-dsDNA with falling C3/C4 indicates active SLE nephritis flare
