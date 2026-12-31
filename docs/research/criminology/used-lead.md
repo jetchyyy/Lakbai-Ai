@@ -166,3 +166,17 @@
 - lead-164: Mintzberg negotiator
 - lead-165: span of control & unity of command case management
 - lead-166: resources balance case
+- lead-167: programmed vs nonprogrammed
+- lead-168: rational model first step
+- lead-169: Delphi technique
+- lead-170: bounded rationality
+- lead-171: nominal group case
+- lead-172: brainstorming rule case
+- lead-173: groupthink case
+- lead-174: escalation of commitment case
+- lead-175: availability bias case
+- lead-176: analyzing: quick decision experienced officer intuition
+- lead-177: analyzing: symptom vs cause
+- lead-178: analyzing: devil's advocate vs groupthink
+- lead-179: analyzing: certainty risk uncertainty
+- lead-180: analyzing: quick decision with limited info use-of-force decision
