@@ -6,3 +6,7 @@
 
 ## CLAJ Batch 2 (051-100)
 - `claj-b02-092`: Clear best option among the four, though need to verify exact wording of RA 11313 Sec. 15 ("in uniform" vs any uniformed member).
+
+## LEAD Batch 3 (001-050)
+- `lead-b02-018`: MC 78 Confidential vs Restricted — "administrative embarrassment and unwarranted injury" matches Confidential under MC 78, need to verify primary text.
+- `lead-b02-026`: Need to verify RA 11917 / SOSIA IRR exact requirement ("letter of authority to conduct the training").
