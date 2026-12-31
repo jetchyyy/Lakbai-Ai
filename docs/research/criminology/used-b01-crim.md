@@ -20,3 +20,23 @@
 - crim-b01-018: match intervention to the family discipline risk
 - crim-b01-019: mini-trial recognized
 - crim-b01-020: Agnew strain from loss and bullying
+- crim-b01-021: industrial security vigilance: chained fire exit
+- crim-b01-022: snowball sampling of fences
+- crim-b01-023: scope and delimitation sentence
+- crim-b01-024: cluster B description
+- crim-b01-025: adolescent peer sensitivity and impulsivity
+- crim-b01-026: certificate of good standing for PIC renewal
+- crim-b01-027: neutralization: insured store, denial of injury
+- crim-b01-028: 5 Ps: training and simulation is Prepare
+- crim-b01-029: searching an arrestee with PTSD
+- crim-b01-030: debriefing defined
+- crim-b01-031: court-referred mediation for premature suit
+- crim-b01-032: distressed victim during research interview
+- crim-b01-033: territorial reinforcement versus access control
+- crim-b01-034: working child trust fund at 200,000
+- crim-b01-035: CICL probation any time
+- crim-b01-036: WPP breach of MOA ends protection
+- crim-b01-037: PIC reissued every three years
+- crim-b01-038: experiment: manipulation and random assignment
+- crim-b01-039: child in alcohol advertisement prohibited
+- crim-b01-040: Bentham hedonistic calculus
