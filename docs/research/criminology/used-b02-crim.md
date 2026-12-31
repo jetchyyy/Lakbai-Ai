@@ -40,3 +40,23 @@
 - crim-b02-038: action research
 - crim-b02-039: CPTED territorial reinforcement
 - crim-b02-040: client asks secret recording: refuse
+- crim-b02-041: quota sampling
+- crim-b02-042: reinstatement petition after two years
+- crim-b02-043: secondary data analysis
+- crim-b02-044: correct a colleague's error privately
+- crim-b02-045: children as zones of peace
+- crim-b02-046: content validity
+- crim-b02-047: diagnosis alone does not mean dangerous
+- crim-b02-048: oath: professional rules at all times and places
+- crim-b02-049: PFA link to family and services
+- crim-b02-050: no signing an assistant's unverified report
+- crim-b02-051: reporting an unregistered signer is not maligning
+- crim-b02-052: sextortion advice
+- crim-b02-053: non-directional hypothesis
+- crim-b02-054: med-arb
+- crim-b02-055: diversion within 45 days
+- crim-b02-056: parent modeling rule-breaking
+- crim-b02-057: witness may not be dismissed for absences
+- crim-b02-058: disposition objectives met: dismiss and discharge
+- crim-b02-059: RA 10121 mitigation
+- crim-b02-060: serving both sides of one case
