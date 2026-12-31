@@ -8,7 +8,7 @@
 - fsci-b03-006: public record of a required private document
 - fsci-b03-007: ridge count of a right-hand whorl used as final
 - fsci-b03-008: responses fading with repetition
-- fsci-b03-009: preference of double loop over plain whorl
+- fsci-b03-009: which drawn detail has two ridge ends
 - fsci-b03-010: smaller gauge means wider bore
 - fsci-b03-011: boat tail reduces base drag
 - fsci-b03-012: report outline that lets the court weigh an expert opinion
@@ -40,7 +40,7 @@
 - fsci-b03-038: smoothing wrinkled skin of a water-soaked body
 - fsci-b03-039: which drawn part bears the headstamp
 - fsci-b03-040: vitamin K for coumarin anticoagulant bleeding
-- fsci-b03-041: semi-automatic action defined
+- fsci-b03-041: which parts of a fired bullet carry rifling marks
 - fsci-b03-042: proving a private receipt through an eyewitness to its writing
 - fsci-b03-043: crop factor equivalent of a 50 mm lens
 - fsci-b03-044: spot metering for a small subject
@@ -62,7 +62,7 @@
 - fsci-b03-060: proving an official record with an attested copy
 - fsci-b03-061: rust in bore makes disagreement inconclusive
 - fsci-b03-062: which signature may serve as a comparison standard
-- fsci-b03-063: rare small letters often make subdivision unnecessary
+- fsci-b03-063: left little finger final goes to the denominator
 - fsci-b03-064: chart lacks the electrodermal channel
 - fsci-b03-065: dose determines toxicity
 - fsci-b03-066: ascending staircase breathing
@@ -98,5 +98,5 @@
 - fsci-b03-096: using wrist flexion with rigor to print fingers
 - fsci-b03-097: photograph before rehydrating dried fingers
 - fsci-b03-098: marking antique firearms with care
-- fsci-b03-099: mutilated print file for suspected intentional damage
+- fsci-b03-099: whorl thumb shown by tracing in the major division
 - fsci-b03-100: wait for a temporary injury to heal before printing
