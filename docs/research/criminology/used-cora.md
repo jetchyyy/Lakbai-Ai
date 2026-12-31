@@ -26,3 +26,25 @@
 - cora-024: warden review of board decision
 - cora-025: dark cell prohibited
 - cora-026: BJMP entry age and degree
+- cora-027: admission: medical certificate within 24 hours
+- cora-028: admission: injury not on certificate
+- cora-029: detainee's written manifestation at reception
+- cora-030: women received only at CIW
+- cora-031: BuCor medium security by sentence
+- cora-032: no release on telephoned order
+- cora-033: release: check other pending cases
+- cora-034: count does not tally
+- cora-035: legal mail opened in inmate's presence
+- cora-036: leaving jail needs written court order
+- cora-037: counsel's right to visit
+- cora-038: women visitors searched by female officer
+- cora-039: noise barrage response
+- cora-040: hostage: first officer contains verbally
+- cora-041: incident commander: highest-ranking officer present
+- cora-042: suspected contagious disease: isolate and report
+- cora-043: contingency plans and dry runs
+- cora-044: riot plan: contain, evacuate, negotiate
+- cora-045: no total deprivation of food and water
+- cora-046: after riot: no collective punishment
+- cora-047: suicidal disclosure: immediate care
+- cora-048: after force: aid, report, review
