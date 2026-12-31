@@ -116,3 +116,36 @@
 - cdin-114 motorcycle child conditions
 - cdin-115 child restraint age/height
 - cdin-116 motorcycle plate loss
+- cdin-117 point of possible perception
+- cdin-118 maximum engagement
+- cdin-119 final position without power
+- cdin-120 yaw mark / critical speed scuff
+- cdin-121 locked wheel skid
+- cdin-122 last clear chance applied
+- cdin-123 last clear chance not concurrent
+- cdin-124 state of necessity driving into wall
+- cdin-125 accident duty leaving scene
+- cdin-126 classification of crash severity damage only
+- cdin-127 fire tetrahedron fourth element
+- cdin-128 pyrolysis
+- cdin-129 conduction example concept
+- cdin-130 radiation across street
+- cdin-131 flash point definition
+- cdin-132 flashover recognition
+- cdin-133 backdraft precaution
+- cdin-134 growth stage ventilation limited
+- cdin-135 convection most common spread upstairs
+- cdin-136 removing fuel / heat concept from tetrahedron — cooling with water
+- cdin-137 class B
+- cdin-138 class D
+- cdin-139 salvage vs overhaul definitions
+- cdin-140 class C energized: do not use water
+- cdin-141 extinguisher use PASS aim at base
+- cdin-142 smothering: pan of grease with lid
+- cdin-143 starvation: shut gas valve
+- cdin-144 phases: overhaul preserves evidence; rescue priority / size-up first
+- cdin-145 smoke detector early warning
+- cdin-146 sprinkler active
+- cdin-147 passive protection fire wall / self closing door
+- cdin-148 standpipe
+- cdin-149 locked fire exits violation
