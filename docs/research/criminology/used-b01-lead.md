@@ -20,3 +20,23 @@
 - lead-b01-018: 2,000 professionals cap
 - lead-b01-019: POSDCORB coordinating
 - lead-b01-020: Top Secret class
+- lead-b01-021: PATROL core values
+- lead-b01-022: BFP HAZMAT response
+- lead-b01-023: graduated symbol map
+- lead-b01-024: first-line: technical skill
+- lead-b01-025: authority matches responsibility
+- lead-b01-026: POSDCORB reporting
+- lead-b01-027: nonprogrammed decision
+- lead-b01-028: single-use plan: fiesta
+- lead-b01-029: democratic vs laissez-faire sergeants
+- lead-b01-030: McClelland need for achievement
+- lead-b01-031: 2013 spot check: reasonable suspicion
+- lead-b01-032: flag in parade with non-national flags
+- lead-b01-033: Hersey-Blanchard delegating
+- lead-b01-034: Peel: police are the public
+- lead-b01-035: transformational after scandal
+- lead-b01-036: PDEA custody of drugs no longer needed as evidence
+- lead-b01-037: critical patriotism vs blind loyalty
+- lead-b01-038: bayanihan vs mob punishment
+- lead-b01-039: Theory X assumption
+- lead-b01-040: unidentified visitor: courteous verification
