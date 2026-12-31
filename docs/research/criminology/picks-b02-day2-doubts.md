@@ -14,3 +14,8 @@
 - `cdin-b02-083`: Need to verify RA 11229 Sec. 4/5 exact rule on leaving a child unattended in a motor vehicle.
 - `cdin-b02-088`: Need to verify RA 11053 on repeated invitations after refusal ("prima facie evidence of vexation for recruitment" vs no offense).
 - `cdin-b02-094`: RA 4136 Sec. 38 vs Local Government Code—need to verify if still in force as stated.
+
+## FSCI Batch 3 (fsci-b02-001 to fsci-b02-050)
+- `fsci-b02-001`: Need to verify FBI whorl extension symbol for double-loop whorl on a non-index finger (`d` vs `x` vs `w`).
+- `fsci-b02-012`: Steel cabinet too large to move—verify whether fuming with superglue in place (portable tent) before powdering is standard over powder-first.
+- `fsci-b02-028`: Verify Rule on DNA Evidence Sec. 6 exact conditions for post-conviction DNA testing without prior court order.
