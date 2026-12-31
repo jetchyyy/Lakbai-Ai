@@ -40,3 +40,23 @@
 - crim-b03-038: must report domestic call even after reconciliation
 - crim-b03-039: collective efficacy explains neighborhood difference
 - crim-b03-040: EO 82: Energy Secretary for energy supply threats
+- crim-b03-041: object permanence
+- crim-b03-042: Beccaria: clear and published laws
+- crim-b03-043: RA 6713 simple living
+- crim-b03-044: evacuated families kept together
+- crim-b03-045: construct versus variable
+- crim-b03-046: no speculation after a blast
+- crim-b03-047: oath: best of one's ability, careless work
+- crim-b03-048: extension seminar as social responsibility
+- crim-b03-049: colleagues: collaborate and credit expertise
+- crim-b03-050: population as control variable
+- crim-b03-051: sentence served in agricultural camp
+- crim-b03-052: award vacated for arbitrator partiality
+- crim-b03-053: confidentiality versus court subpoena
+- crim-b03-054: battered woman syndrome does not forfeit custody
+- crim-b03-055: geographic versus psychological profiling
+- crim-b03-056: free medical certificate from health provider
+- crim-b03-057: explain custody in simple language
+- crim-b03-058: municipality pays one third of care expenses
+- crim-b03-059: instructor pressures students into own review center
+- crim-b03-060: BPO violation versus TPO violation
