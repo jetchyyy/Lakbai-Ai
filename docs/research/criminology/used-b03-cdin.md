@@ -1,0 +1,102 @@
+# Mock Board 3 CDIN ideas used (one line per item)
+
+- cdin-b03-001: Safe Spaces Act covers a subordinate harassing a superior
+- cdin-b03-002: territorial police station investigates unless higher authority directs
+- cdin-b03-003: breaking in to serve a search warrant without notice of authority and purpose
+- cdin-b03-004: disengagement in the accident sequence
+- cdin-b03-005: preliminary fire scene assessment from least to most damaged
+- cdin-b03-006: ketamine dissociative effects
+- cdin-b03-007: approach lane and path for a left turn
+- cdin-b03-008: paper bags over a decedent's hands before transport
+- cdin-b03-009: offer of compromise as implied admission in a criminal case
+- cdin-b03-010: civil liability under state of necessity
+- cdin-b03-011: agency rule not filed with UP Law Center cannot yet bind
+- cdin-b03-012: source motives: vanity versus repentance
+- cdin-b03-013: destroying preserved data after the period expires
+- cdin-b03-014: floor burned more deeply than the ceiling
+- cdin-b03-015: theft by using fruits of maliciously damaged property
+- cdin-b03-016: consent decree in environmental pre-trial
+- cdin-b03-017: ordering a system administrator to help in a computer data search
+- cdin-b03-018: fake prescription by an unlicensed person
+- cdin-b03-019: late application to hold initiation rites
+- cdin-b03-020: depression on stopping anabolic steroids
+- cdin-b03-021: nozzles aimed at the burning material: local application
+- cdin-b03-022: planning an emergency administrative rule
+- cdin-b03-023: demand for money before a fire as prima facie evidence
+- cdin-b03-024: suspending registration of an unsafe vehicle
+- cdin-b03-025: deceit must precede or accompany the taking in estafa by false pretenses
+- cdin-b03-026: competent evidence of identity before a notary
+- cdin-b03-027: letting a house be used for jueteng
+- cdin-b03-028: restraining order under the Safe Spaces Act
+- cdin-b03-029: transferring computer data to the trial court
+- cdin-b03-030: reconnaissance before surveillance
+- cdin-b03-031: concentric versus one-sided margin shows angle of fire
+- cdin-b03-032: desk officer records the time of report first
+- cdin-b03-033: expired child seat use by a driver
+- cdin-b03-034: precursors and lab equipment as prima facie proof of manufacture
+- cdin-b03-035: pre-discharge alarm for gas flooding systems
+- cdin-b03-036: elevator shaft chimney effect
+- cdin-b03-037: LTO deputizing other enforcers for drunk driving law
+- cdin-b03-038: requirements for conviction on circumstantial evidence
+- cdin-b03-039: source directing the investigation
+- cdin-b03-040: psychedelic effects from a plant product
+- cdin-b03-041: alumnus concealing hazing evidence afterwards
+- cdin-b03-042: protecting a CICL's identity in police reports
+- cdin-b03-043: carbon monoxide as the biggest killer because abundant
+- cdin-b03-044: yearly training on sobriety and breath tests
+- cdin-b03-045: restoring fire detectors after an alarm
+- cdin-b03-046: usual manner of death in hanging
+- cdin-b03-047: purpose of scene processing is reconstruction
+- cdin-b03-048: reusing a total wreck's identity numbers
+- cdin-b03-049: public attorney represents an accused at drug destruction
+- cdin-b03-050: initial contact defined by the start of force
+- cdin-b03-051: train versus station: which arson list
+- cdin-b03-052: delayed perception by a distracted driver
+- cdin-b03-053: protecting a source's identity
+- cdin-b03-054: parent inducing a child to collect jueteng bets
+- cdin-b03-055: testimony must be checked against other evidence
+- cdin-b03-056: presenting a revoked license as valid
+- cdin-b03-057: daytime service of a search warrant without a night direction
+- cdin-b03-058: environmental judgment executory pending appeal
+- cdin-b03-059: private person arrest without stating the cause
+- cdin-b03-060: non-member bystander presumption at hazing
+- cdin-b03-061: meaning of an extinguisher's numerical rating
+- cdin-b03-062: ignition without flame contact
+- cdin-b03-063: fire drawn toward a new opening
+- cdin-b03-064: harm specific to snorting cocaine
+- cdin-b03-065: distracted driving within 50 meters of a school
+- cdin-b03-066: cyber-squatting versus other data offenses
+- cdin-b03-067: disposal of the representative sample after judgment
+- cdin-b03-068: owner's defense against confiscating a burned building
+- cdin-b03-069: withdrawn plea of guilty is inadmissible
+- cdin-b03-070: defining illegal interception
+- cdin-b03-071: notice and challenge after interception
+- cdin-b03-072: lab result must be certified under oath
+- cdin-b03-073: MMDA single ticketing system
+- cdin-b03-074: photostat of registration certificate may be carried
+- cdin-b03-075: agent admission needs independent proof of agency
+- cdin-b03-076: plea entered if environmental accused misses arraignment
+- cdin-b03-077: report by the SOCO team leader
+- cdin-b03-078: products of complete combustion
+- cdin-b03-079: officer liability when a corporation is the fence
+- cdin-b03-080: fabric weave impression on a lead bullet
+- cdin-b03-081: what a verification attests
+- cdin-b03-082: naming an accused by nickname when the true name is unknown
+- cdin-b03-083: officer who fails to testify in a drug case
+- cdin-b03-084: trafficked person not punished for acts caused by trafficking
+- cdin-b03-085: red flag on a projecting load
+- cdin-b03-086: interviewing first-in firefighters
+- cdin-b03-087: receipt when the searched house is empty
+- cdin-b03-088: correcting a mistake in investigator's notes
+- cdin-b03-089: contents of a sufficient complaint
+- cdin-b03-090: observed facts versus hearsay inside an official report
+- cdin-b03-091: summoned bystander must help with a lawful arrest
+- cdin-b03-092: another person's statement does not bind an absent party
+- cdin-b03-093: debriefing a willing source
+- cdin-b03-094: documenting resuscitation marks
+- cdin-b03-095: offer to pay medical expenses is not proof of liability
+- cdin-b03-096: vehicle owner liability for a driver's distracted driving
+- cdin-b03-097: opioid withdrawal signs
+- cdin-b03-098: refusing a water quality inspection
+- cdin-b03-099: pancreatitis from alcohol misuse
+- cdin-b03-100: presence at destruction is not an admission

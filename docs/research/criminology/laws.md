@@ -964,3 +964,79 @@ Read 2026-12-31. Reused: CONST-CLEMENCY, BJMP-S61, BJMP-S63, BUCOR-S4, RPC-27, R
 - **TORTURE-REFOULER** [C] No one is expelled, returned or extradited to a State where there are substantial grounds to believe the person would be in danger of torture. RA 9745, Sec. 17.
 - **EV-SEAL** [C] No difference between sealed and unsealed private documents as to admissibility. Rule 132, Sec. 32.
 - **BP880-CAMPUS** [C] No permit for an assembly in the campus of a government-owned and operated educational institution, subject to its rules and regulations. BP 880, Sec. 4.
+
+## CDIN and FSCI: added for Mock Board 3 (read 2026-12-31)
+
+URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 https://lawphil.net/executive/execord/eo1987/eo_292_1987.html ; Rules 110-127 https://lawphil.net/courts/rules/rc_110-127_crim.html ; Rules on Evidence https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html ; environmental rules, Cybercrime Warrants: URLs in "CDIN: sources".
+
+- **B3-SSA-16** [C] Workplace gender-based harassment may be committed between peers or by a subordinate against a superior; no sexual-favor demand is required. RA 11313, Sec. 16. RA 7877 needs authority, influence or moral ascendancy (SH-7877).
+- **B3-ROC-126-7** [C] An officer refused admittance after giving notice of purpose and authority may break any outer or inner door or window. Rule 126, Sec. 7.
+- **B3-ROC-130-28** [C] Criminal cases, except quasi-offenses or those compromisable by law: an offer of compromise by the accused may be received as an implied admission of guilt. Rule 130, Sec. 28.
+- **B3-RPC-101** [C] State of necessity (Art. 11(4)): persons benefited answer civilly in proportion to the benefit. RPC, Art. 101.
+- **B3-EO292-FILE** [C] Agencies file three certified copies of every rule with the UP Law Center; a rule is effective 15 days from filing unless otherwise fixed by law or, for imminent danger, by the rule. Book VII, Ch. 2, Secs. 3-4.
+- **B3-CW-81** [C] On expiry of the preservation and examination periods, providers and law enforcement immediately and completely destroy the data. A.M. 17-11-03-SC, Sec. 8.1.
+- **B3-CW-65** [C] Officers may order any person who knows the system to give reasonably necessary information for the search. Sec. 6.5.
+- **B3-ENV-CONSENT** [C] Consent decree: judicially approved settlement to protect and preserve the environment, issued at pre-trial. A.M. 09-6-8-SC, Rule 1, Sec. 4(b); Rule 3, Sec. 5.
+- **B3-RPC-308** [C] Theft includes removing or using the fruits or object of damage one maliciously caused. RPC, Art. 308(2).
+- **B3-DRUG-19** [C] Unlawful prescription: unless authorized by law, making or issuing a prescription or writing purporting to be one for a dangerous drug (Sec. 18 covers practitioners' unnecessary prescriptions). RA 9165.
+- **B3-HAZ-S4** [C] School initiation rites: sworn written application not later than 7 days before; non-conforming applications are disapproved. RA 8049, Sec. 4, as amended by RA 11053.
+- **B3-RA4136-45** [C] Turning: right turn from the right-hand lane; left turn from the lane right of and nearest the center line, passing left of the intersection's center (different for laned and one-way highways). RA 4136, Sec. 45.
+- **B3-DRUGPOWDER** [C] "Dry powder": compound to extinguish or control Class D fires; "dry chemical": sodium/potassium bicarbonate and like agents. 29 CFR 1910.155(c), law.cornell.edu. CO2 total flooding above safe levels needs a distinctive pre-discharge alarm, 1910.162(b)(5).
+- **B3-ARSON-DEMAND** [C] A demand for money before the fire is prima facie evidence of arson. PD 1613, Sec. 6.
+- **B3-RA4136-16** [C] Unsafe or overloaded vehicles: registration may be refused, or plates surrendered and registration suspended on 72 hours' notice until corrected. RA 4136, Sec. 16.
+- **B3-RPC-315-2** [C] Estafa by false pretenses: the pretense or fraudulent act is prior to or simultaneous with the fraud. RPC, Art. 315(2).
+- **B3-NOTARY-ID** [C] Competent evidence of identity: a current official ID with photograph and signature, or oaths of credible witnesses under set conditions. 2004 Rules on Notarial Practice, Rule II, Sec. 12 (reproduction).
+- **B3-RA9287-3** [C] Penalties by role; allowing one's house, building, vehicle or land to be used is penalized as personnel/staff. RA 9287, Secs. 2-3 (lawphil).
+- **B3-SSA-27** [C] The court may issue a stay-away order before final decision. RA 11313, Sec. 27.
+- **B3-CW-72** [C] Once the criminal action is instituted, the prosecutor moves within 10 days for transmittal of the computer data to the trying court. A.M. 17-11-03-SC, Sec. 7.2.
+- **B3-CRS-EXPIRED** [C] Using substandard or expired child restraint systems is prohibited; a driver who allows it is fined. RA 11229, Secs. 7, 10(c).
+- **B3-DRUG-8** [C] Controlled precursors or lab equipment in a clandestine laboratory are prima facie proof of manufacture. RA 9165, Sec. 8.
+- **B3-DUI-DEPUTY** [C] The LTO may deputize PNP, MMDA, city and municipal traffic enforcers. RA 10586, Sec. 10.
+- **B3-CIRC** [C] Circumstantial evidence: more than one circumstance, facts proven, combination produces conviction beyond reasonable doubt; no inference on inference. Rule 133, Sec. 4.
+- **B3-HAZ-S14D** [C] Former officers, nonresident members and alumni who after the hazing act to hide or obstruct the investigation are penalized. Any person present, member or not, is prima facie a participant as principal unless the person prevented the acts or promptly reported them without peril. RA 8049, Sec. 14, as amended by RA 11053.
+- **B3-RA10883-15** [C] Identity transfer: registering or transferring the chassis, engine and plate numbers of a declared total wreck is unlawful. RA 10883, Sec. 15.
+- **B3-DRUG-21-6** [C] An accused who fails to name a representative for the destruction after written notice gets a PAO lawyer appointed by the Secretary of Justice. RA 9165, Sec. 21(6) (RA 10640 amended Sec. 21(1)-(3) only).
+- **B3-RPC-320** [C] Destructive arson includes burning a train, ship or airplane used for transport or public use. RPC, Art. 320, as amended by RA 7659 (lawphil).
+- **B3-DUI-TRAIN** [C] LTO and PNP hold yearly training on field sobriety and breath analyzer tests. RA 10586, Sec. 11.
+- **B3-FDS** [C] Fire detection systems are restored to normal operation as promptly as possible after each test or alarm. 29 CFR 1910.164(b)(2), law.cornell.edu.
+- **B3-ROC-126-9** [C] A search warrant is served in the daytime unless the affidavit asserts the property is on the person or place and the warrant directs any time. Rule 126, Sec. 9.
+- **B3-ENV-EXEC** [C] Judgments directing protection, preservation or rehabilitation are executory pending appeal unless restrained by the appellate court. A.M. 09-6-8-SC, Rule 5, Sec. 2.
+- **B3-ROC-113-9** [C] A private person arresting states intention and cause unless the person is committing the offense, pursued immediately after it, has escaped, flees or forcibly resists, or notice would imperil the arrest. Rule 113, Sec. 9.
+- **B3-RA9287-6** [C] A parent or one with moral ascendancy who induces a minor to commit an offense under the Act is penalized. RA 9287, Sec. 6.
+- **B3-RA4136-31** [C] Falsely representing a delinquent, revoked or suspended license or plate as valid is prohibited. RA 4136, Sec. 31.
+- **B3-RA10913-8** [C] Heavier penalty with license suspension for PUV, school bus/service or hazardous cargo drivers, and for anyone distracted-driving within 50 m of school premises. RA 10913, Sec. 8.
+- **B3-CY-SQUAT** [C] Cyber-squatting (Sec. 4(a)(6)) and illegal interception (4(a)(2)) as defined. RA 10175.
+- **B3-DRUG-21-7** [C] After judgment, the prosecutor informs the Board and asks leave to turn over the representative sample to PDEA for destruction. RA 9165, Sec. 21(7).
+- **B3-DRUG-21-3** [C] Lab results are certified under oath by the forensic laboratory examiner. RA 9165, Sec. 21(3) as amended.
+- **B3-ARSON-8** [C] The burned building and land are confiscated unless the owner proves no participation or knowledge despite due diligence. PD 1613, Sec. 8.
+- **B3-ROC-130-28b** [C] A withdrawn plea of guilty is not admissible against the accused. Rule 130, Sec. 28.
+- **B3-CW-56** [C] Interception: notice within 30 days of the return; challenge within 10 days of notice. A.M. 17-11-03-SC, Sec. 5.6.
+- **B3-RA7924-3** [C] MMDA transport and traffic management includes traffic enforcement, engineering, education and a single ticketing system. RA 7924, Sec. 3(b).
+- **B3-RA4136-15** [C] The registration certificate is carried in the car; a true copy or photostat may be carried instead. RA 4136, Sec. 15(a).
+- **B3-ROC-130-30** [C] Admission by co-partner or agent within authority binds after the relation is shown by other evidence. Rule 130, Sec. 30.
+- **B3-ENV-BAIL** [C] Bail undertaking: non-appearance at arraignment waives reading; court enters a plea of not guilty. A.M. 09-6-8-SC, Rule 14, Sec. 2.
+- **B3-PD1612-4** [C] The president, manager or officer who knows or should have known is liable when a juridical person is the fence. PD 1612, Sec. 4.
+- **B3-CIVPRO-3P** [C] Third-party complaint: a defending party's claim, with leave, against a non-party for contribution, indemnity, subrogation or other relief. 2019 Rules of Civil Procedure, Rule 6, Sec. 11.
+- **B3-ROC-110** [C] A complaint or information states the accused's name (or nickname, or fictitious name with a statement that the true name is unknown), offense designation, acts or omissions, offended party, approximate date and place; the exact date only when material. Rule 110, Secs. 6, 7, 11.
+- **B3-DRUG-91** [C] A law enforcer or government employee who after notice fails or refuses without valid reason to appear as a prosecution witness in a drug case is criminally and administratively liable. RA 9165, Sec. 91.
+- **B3-TIP-17** [C] Trafficked persons are not penalized for unlawful acts resulting from being trafficked; their consent is irrelevant. RA 9208, Sec. 17, as amended by RA 10364.
+- **B3-RA4136-34I** [C] Load projecting more than 1 m beyond the bed: red flags (at least 30 cm) at each projecting end; red lights at night. RA 4136, Sec. 34(i).
+- **B3-ROC-126-11** [C] With no occupant present, the officer leaves a receipt where the property was found, before two local witnesses. Rule 126, Sec. 11.
+- **B3-EV-46** [C] Entries in official records made in duty are prima facie evidence of the facts stated. Rule 130, Sec. 46.
+- **B3-ROC-113-10** [C] An officer making a lawful arrest may orally summon persons, who assist if they can without detriment to themselves. Rule 113, Sec. 10.
+- **B3-ROC-130-28c** [C] Offers to pay or payment of medical expenses are not admissible as proof of liability. Rule 130, Sec. 28.
+- **B3-RA10913-9** [C] Owner or operator is directly and principally liable with the driver for the fine unless extraordinary diligence is proved. RA 10913, Sec. 9.
+- **B3-DRUG-21-6b** [C] Presence at destruction is not an admission of guilt. RA 9165, Sec. 21(6).
+- **B3-WATER-27K** [C] Refusing entry, inspection and monitoring is a prohibited act. RA 9275, Sec. 27(k).
+- **B3-EV-19** [C] Public documents include notarized documents except last wills, and public records kept in the Philippines of private documents required by law to be entered; all other writings are private. Rule 132, Sec. 19.
+- **B3-EV-133-5** [C] Weighing expert opinion: sufficient facts or data, reliable principles and methods, reliable application. Rule 133, Sec. 5.
+- **B3-EV-20** [C] A private document offered as authentic is proved by anyone who saw it executed or written, among other means. Rule 132, Sec. 20.
+- **B3-EV-23** [C] Entries in public records made in duty are prima facie evidence of the facts; other public documents are evidence, even against a third person, of the fact of execution and its date. Rule 132, Sec. 23.
+- **B3-EV-24** [C] Official records of public documents are proved by official publication or a copy attested by the legal custodian or deputy. Rule 132, Sec. 24.
+- **B3-EV-52** [C] Expert opinion may be received from a witness shown to possess the needed knowledge, skill, experience, training or education. Rule 130, Sec. 52.
+- **B3-EV-26** [C] A public record with admissible official copy is not removed from its office except on court order when inspection is essential. Rule 132, Sec. 26.
+- **B3-EV-28** [C] A custodian's certified statement that diligent search found no record is admissible to show the office has no such record. Rule 132, Sec. 28.
+- **B3-LOCALAPP** [C] Local application system: nozzles discharge agent directly on the burning material. 29 CFR 1910.155(c).
+- **B3-CIVPRO-7-4** [C] Verification attests allegations true from personal knowledge or authentic documents, no harassment or delay, evidentiary support. 2019 Rules of Civil Procedure, Rule 7, Sec. 4.
+- **B3-ROC-130-29** [C] A party's rights are not prejudiced by another's act, declaration or omission, save as the Rules provide. Rule 130, Sec. 29.
+- **B3-EV-22b** [C] Standards for comparison: admitted or treated as genuine by the party against whom offered, or proved genuine to the judge. Rule 132, Sec. 22.

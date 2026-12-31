@@ -1,0 +1,102 @@
+# Mock Board 3 FSCI ideas used (one line per item)
+
+- fsci-b03-001: appendage spoils the recurve so the print is a tented arch
+- fsci-b03-002: 2x teleconverter doubles focal length and quarters light
+- fsci-b03-003: circle of confusion as the sharpness limit
+- fsci-b03-004: positive compensation for snow scenes
+- fsci-b03-005: dating typewriting by machine changes over time
+- fsci-b03-006: public record of a required private document
+- fsci-b03-007: ridge count of a right-hand whorl used as final
+- fsci-b03-008: responses fading with repetition
+- fsci-b03-009: which drawn detail has two ridge ends
+- fsci-b03-010: smaller gauge means wider bore
+- fsci-b03-011: boat tail reduces base drag
+- fsci-b03-012: report outline that lets the court weigh an expert opinion
+- fsci-b03-013: recording a processing that yields no prints of value
+- fsci-b03-014: standards for a suspected fake rubber stamp
+- fsci-b03-015: double-action trigger cocks and releases
+- fsci-b03-016: flumazenil for benzodiazepines
+- fsci-b03-017: what a blank cartridge does
+- fsci-b03-018: which ridges enter a ridge count
+- fsci-b03-019: baseline habit in comparison
+- fsci-b03-020: histogram clipped at the right means overexposure
+- fsci-b03-021: tracer usually cannot be identified from the traced writing
+- fsci-b03-022: viewfinder parallax at close range
+- fsci-b03-023: meaning of sensitivity in lie detection
+- fsci-b03-024: note fails magnifier and ultraviolet checks
+- fsci-b03-025: diffraction softening at small apertures
+- fsci-b03-026: ND filter for a long daylight exposure
+- fsci-b03-027: retrieve clothing quickly to keep transferred fibers
+- fsci-b03-028: S-type core is not a double loop
+- fsci-b03-029: meaning of ground truth
+- fsci-b03-030: conflicting examiner and verifier results
+- fsci-b03-031: shotshell cases, wads and pellets handling
+- fsci-b03-032: choose the test with fewer false positives
+- fsci-b03-033: chronograph measures bullet speed
+- fsci-b03-034: onset latency definition
+- fsci-b03-035: aperture priority to control depth of field
+- fsci-b03-036: urine window 120 hours, blood 24 hours
+- fsci-b03-037: bracketing when exposure is uncertain
+- fsci-b03-038: smoothing wrinkled skin of a water-soaked body
+- fsci-b03-039: which drawn part bears the headstamp
+- fsci-b03-040: vitamin K for coumarin anticoagulant bleeding
+- fsci-b03-041: which parts of a fired bullet carry rifling marks
+- fsci-b03-042: proving a private receipt through an eyewitness to its writing
+- fsci-b03-043: crop factor equivalent of a 50 mm lens
+- fsci-b03-044: spot metering for a small subject
+- fsci-b03-045: copy the back of a two-sided document separately
+- fsci-b03-046: exclusive versus inclusive comparison question
+- fsci-b03-047: which part supplies primer residue elements
+- fsci-b03-048: developing prints on the adhesive side of tape
+- fsci-b03-049: what a lone bullet can reveal
+- fsci-b03-050: individual marks separate same-model barrels
+- fsci-b03-051: three settings changed with equal exposure
+- fsci-b03-052: habitual features of natural writing
+- fsci-b03-053: symbols of the second subsecondary
+- fsci-b03-054: what a notarized deed proves against third persons
+- fsci-b03-055: tonic level versus phasic response
+- fsci-b03-056: side view cannot give total land count
+- fsci-b03-057: identification tests done by the laboratory examiner
+- fsci-b03-058: count of a scarred loop taken from the opposite finger
+- fsci-b03-059: mark a revolver on the fixed side of the frame
+- fsci-b03-060: proving an official record with an attested copy
+- fsci-b03-061: rust in bore makes disagreement inconclusive
+- fsci-b03-062: which signature may serve as a comparison standard
+- fsci-b03-063: left little finger final goes to the denominator
+- fsci-b03-064: chart lacks the electrodermal channel
+- fsci-b03-065: dose determines toxicity
+- fsci-b03-066: ascending staircase breathing
+- fsci-b03-067: showing required for expert opinion
+- fsci-b03-068: three permanent-scar file groupings
+- fsci-b03-069: print processing does not hinder firearm examination
+- fsci-b03-070: testing to verify a source's statement
+- fsci-b03-071: return to resting range after arousal
+- fsci-b03-072: Marquis purple for opiates
+- fsci-b03-073: indanedione for thermal paper
+- fsci-b03-074: band from flash above sync speed
+- fsci-b03-075: key passes over an arch thumb to the next loop
+- fsci-b03-076: focusing at hyperfocal to cover near and far
+- fsci-b03-077: left ring small letter position in the formula
+- fsci-b03-078: rare acts weaken confidence in deceptive calls
+- fsci-b03-079: public record removal only by court order
+- fsci-b03-080: bounce flash softens shadows
+- fsci-b03-081: cause of red-eye
+- fsci-b03-082: publicized detail spoils a concealed information test
+- fsci-b03-083: line by line readout bends fast objects
+- fsci-b03-084: duplicate serial numbers mean at least one fake
+- fsci-b03-085: fewer samples when questioned entries repeat
+- fsci-b03-086: ring flash for close-up even light
+- fsci-b03-087: engine off for long-lens vehicle photography
+- fsci-b03-088: marking a magazine and submitting it with the gun
+- fsci-b03-089: certificate of no record
+- fsci-b03-090: safety data sheet for hazards
+- fsci-b03-091: Teichmann crystals mean blood, not species
+- fsci-b03-092: who opines on wound versus clothing residue
+- fsci-b03-093: red plus green light gives yellow
+- fsci-b03-094: clean wrap keeps foreign matter out
+- fsci-b03-095: instructed lie comparison question
+- fsci-b03-096: using wrist flexion with rigor to print fingers
+- fsci-b03-097: photograph before rehydrating dried fingers
+- fsci-b03-098: marking antique firearms with care
+- fsci-b03-099: whorl thumb shown by tracing in the major division
+- fsci-b03-100: wait for a temporary injury to heal before printing
