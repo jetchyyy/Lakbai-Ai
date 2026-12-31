@@ -80,14 +80,14 @@
 - fsci-078: telephoto compression
 - fsci-079: comparing 28 and 200 at same f-number
 - fsci-080: film speed for enlargement of tire tread
-- fsci-081: compelled blood sample is not testimonial
+- fsci-081: DNA paternity probability presumption
 - fsci-082: DNA testing order does not admit results
 - fsci-083: unaccredited DNA laboratory
 - fsci-084: what a positive paraffin test shows
-- fsci-085: meaning of a positive color test
+- fsci-085: plant peroxidase false positive in blood screening
 - fsci-086: what a Takayama test shows
 - fsci-087: test for human origin after positive presumptive
-- fsci-088: confirm a positive drug screen
+- fsci-088: semen identification without sperm
 - fsci-089: packing wet bloody clothing
 - fsci-090: storing liquid whole blood
 - fsci-091: purpose of reference samples
@@ -104,7 +104,7 @@
 - fsci-102: known writings term
 - fsci-103: device for indented writing
 - fsci-104: where watermarks are seen
-- fsci-105: public vs private document after notarization
+- fsci-105: ultraviolet reveals differences in paper or erasure
 - fsci-106: meaning of questioned document
 - fsci-107: collected standards advantage
 - fsci-108: non-destructive ink finding
@@ -122,8 +122,8 @@
 - fsci-120: typewriter linked by defects
 - fsci-121: photocopy linked by trash marks
 - fsci-122: whether expert is indispensable
-- fsci-123: familiar witness proving handwriting
-- fsci-124: explaining alteration in offered document
+- fsci-123: opposite hand specimens
+- fsci-124: reconstructing torn document
 - fsci-125: handling to keep both exams
 - fsci-126: marking a document inconspicuously
 - fsci-127: distinguishing tracing from simulation
@@ -171,7 +171,7 @@
 - fsci-169: modified Griess tests nitrites
 - fsci-170: dithiooxamide copper wipe
 - fsci-171: same ammunition for test firing
-- fsci-172: court weighs expert opinion
+- fsci-172: helixometer for barrel interior
 - fsci-173: exterior ballistics gravity and drag
 - fsci-174: interior ballistics pressure and burning
 - fsci-175: terminal ballistics in gelatin
