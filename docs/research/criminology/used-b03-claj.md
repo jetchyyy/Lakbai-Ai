@@ -6,7 +6,7 @@
 - claj-b03-004: variance rule: charge frustrated, proof attempted, convict of included offense
 - claj-b03-005: extensive vehicle search on officer's own sight and smell at a checkpoint
 - claj-b03-006: amparo after criminal action is filed: relief by motion, no separate petition
-- claj-b03-007: quantum for bail of a potential extraditee: clear and convincing
+- claj-b03-007: clear and convincing evidence lies between preponderance and reasonable doubt
 - claj-b03-008: death of the offended party does not extinguish criminal liability
 - claj-b03-009: murder by means to weaken the defense: victim deliberately made drunk
 - claj-b03-010: delaying release of a detention prisoner despite court order
@@ -50,7 +50,7 @@
 - claj-b03-048: supplementary application of the Code to special laws
 - claj-b03-049: rebuttal evidence against an alibi witness
 - claj-b03-050: go directly to court when the action may prescribe
-- claj-b03-051: torture statement admissible against the alleged torturers
+- claj-b03-051: no return to a State where torture is likely (refouler)
 - claj-b03-052: hazing may not be a condition of employment
 - claj-b03-053: accused may defend in person if able to protect own rights
 - claj-b03-054: PNP function: help prosecute offenders
@@ -72,7 +72,7 @@
 - claj-b03-070: mercy killing at victim's request: Art. 253 heavier form
 - claj-b03-071: private courier search not covered by constitutional exclusion (Marti)
 - claj-b03-072: learned treatise foundation
-- claj-b03-073: notarized will is not a public document
+- claj-b03-073: seal makes no difference to admissibility of private documents
 - claj-b03-074: violent insanity as legal ground: no arbitrary detention
 - claj-b03-075: stranger who joins theft against relative not exempt
 - claj-b03-076: summary of voluminous records
@@ -87,7 +87,7 @@
 - claj-b03-085: evidence considered only for the offered purpose
 - claj-b03-086: conditional examination of a sick defense witness
 - claj-b03-087: trafficked person not penalized for acts ordered by trafficker
-- claj-b03-088: demonstration by gestures while testifying is testimonial
+- claj-b03-088: place viewed by the court is object evidence
 - claj-b03-089: continuing offense of rebellion justifies warrantless arrest
 - claj-b03-090: truth as defense for imputation about public employee's duties
 - claj-b03-091: trafficking prescription period for ordinary case

@@ -83,7 +83,7 @@
 - lead-b03-081: flag not displayed in places of frivolity
 - lead-b03-082: purpose of planning: direction, less uncertainty
 - lead-b03-083: expected value choice between two plans
-- lead-b03-084: NBI identifies disaster dead
+- lead-b03-084: state university campus rally: no permit, but school rules apply
 - lead-b03-085: Fayol fair remuneration
 - lead-b03-086: clustered similar barangay rates: positive spatial autocorrelation
 - lead-b03-087: pending complaint does not bar PNP promotion

@@ -207,3 +207,7 @@
 - `lead-b03-098` | Military discipline, obedience to orders and readiness for combat | Schools shall inculcate patriotism, nationalism, love of humanity, and respect for human rights under Const. Art. XIV, Sec. 3(2) (`https://lawphil.net/statutes/constitutions/cons1987.html`: "inculcate patriotism and nationalism, foster love of humanity, respect for human rights") | ok
 - `lead-b03-099` | Regional Appellate Board | Dismissals by the Chief PNP are appealed to the National Appellate Board under RA 6975, Sec. 45 / RA 8551 (`https://lawphil.net/statutes/repacts/ra1990/ra_6975_1990.html`) | ok
 - `lead-b03-100` | The regional director appoints whomever the director prefers without consultation | Governor chooses the provincial director from 3 eligibles recommended by the regional director under RA 6975, Sec. 51(a)(1) (`https://lawphil.net/statutes/repacts/ra1990/ra_6975_1990.html`: "choose the provincial director from a list of three (3) eligibles") | ok
+
+## Orchestrator review after the check (2026-12-31)
+- About 50 quotes above are close wording, not exact text, and five links are dead. The rules behind the ones that did not match were read again on lawphil by the orchestrator, except those in the dead links; no key changed.
+- Replaced as repeats of another paper: `claj-b03-007` (lead-b02-100), `claj-b03-051` (lead-b02-008), `claj-b03-073` (fsci-b02-049), `claj-b03-088` (claj-158, claj-b03-033), `lead-b03-084` (claj-b01-015). New versions rest on Olalia, RA 9745 Sec. 17, Rule 132 Sec. 32, Rule 130 Sec. 1 and BP 880 Sec. 4, read the same day.
