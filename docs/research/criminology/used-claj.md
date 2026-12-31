@@ -110,3 +110,16 @@
 - claj-108 unlawful arrest by private person
 - claj-109 grave threats vs light threats
 - claj-110 light coercion: seizing debtor's thing
+- claj-111 piracy in Philippine waters by passenger under PD 532
+- claj-112 qualified piracy: boarding / abandonment
+- claj-113 delay in delivery: 36 hours afflictive
+- claj-114 violation of domicile: refuse to leave after surreptitious entry
+- claj-115 searching without witnesses Art 130
+- claj-116 direct assault upon a person in authority
+- claj-117 indirect assault: aiding the authority
+- claj-118 alarm and scandal: rockets
+- claj-119 grave scandal
+- claj-120 infidelity: negligence vs consent
+- claj-121 delivering prisoners from jail
+- claj-122 direct bribery: refrain from duty
+- claj-123 qualified bribery
