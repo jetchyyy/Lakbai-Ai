@@ -2731,5 +2731,397 @@
     "answer": 0,
     "explanation": "The cycle threshold (Ct) is the PCR cycle number at which fluorescence crosses the detection threshold. Because amplification is exponential, samples with more starting template cross the threshold earlier, yielding a lower Ct value.",
     "reference": "CLSI MM03: Molecular Diagnostic Methods for Infectious Diseases"
+  },
+  {
+    "id": "micp-141",
+    "competency": "D.1.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "A microbiology laboratory needs to rapidly identify a positive blood culture isolate from a subcultured colony within 10 minutes by analyzing its ribosomal protein mass-to-charge fingerprint. Which technology performs this identification?",
+    "options": [
+      "Pulsed-field gel electrophoresis (PFGE)",
+      "MALDI-TOF mass spectrometry",
+      "Sanger dideoxy chain-termination sequencing",
+      "Loop-mediated isothermal amplification (LAMP)"
+    ],
+    "answer": 1,
+    "explanation": "Matrix-Assisted Laser Desorption/Ionization Time-of-Flight (MALDI-TOF) mass spectrometry ionizes intact bacterial or yeast ribosomal proteins and separates them by mass-to-charge ratio to produce a species-specific spectral fingerprint in minutes. PFGE is for strain typing, Sanger sequencing is for gene sequencing, and LAMP is an isothermal NAAT.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Proteomics and MALDI-TOF"
+  },
+  {
+    "id": "micp-142",
+    "competency": "D.1.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Which molecular typing method digests whole chromosomal DNA with a rare-cutting restriction enzyme and separates large DNA fragments by periodically switching electric field orientation to investigate a hospital MRSA outbreak?",
+    "options": [
+      "Pulsed-field gel electrophoresis (PFGE)",
+      "Transcription-mediated amplification (TMA)",
+      "Branched DNA (bDNA) signal amplification",
+      "Multiplex real-time SYBR Green PCR"
+    ],
+    "answer": 0,
+    "explanation": "PFGE (using rare-cutting enzymes such as SmaI for S. aureus) resolves large chromosomal DNA fragments by alternating electric field directions, providing high-resolution strain relatedness for hospital outbreak investigations (alongside whole-genome sequencing). TMA and bDNA are diagnostic amplification assays, not strain-typing methods.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Molecular Epidemiology"
+  },
+  {
+    "id": "micp-143",
+    "competency": "D.1.3",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "In a real-time PCR assay for Mycobacterium tuberculosis, a patient's sputum shows no amplification curve for the M. tuberculosis target AND no amplification curve for the internal amplification control (IC). How should this result be reported?",
+    "options": [
+      "Negative for Mycobacterium tuberculosis",
+      "Indeterminate / invalid due to PCR inhibition or extraction failure",
+      "Low-positive Mycobacterium tuberculosis below the limit of quantification",
+      "Positive for nontuberculous mycobacteria"
+    ],
+    "answer": 1,
+    "explanation": "When both the target and the internal amplification control (IC) fail to amplify, the assay cannot distinguish a true negative from specimen-derived PCR inhibitors (e.g., heme, heparin, mucus) or nucleic acid extraction failure. The result must be reported as invalid/indeterminate and repeated (e.g., after dilution or re-extraction).",
+    "reference": "CLSI MM03: Molecular Diagnostic Methods for Infectious Diseases"
+  },
+  {
+    "id": "micp-144",
+    "competency": "D.1.3",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "A multiplex real-time PCR run for respiratory pathogens yields the cycle threshold (Ct) values shown in the table (assay cutoff: Ct <=38.0 = Detected). How should the technologist handle this run?",
+    "options": [
+      "Release Patient 1 as Influenza A positive and Patient 2 as Negative",
+      "Reject the entire run because the No-Template Control shows target amplification",
+      "Release Patient 2 only and repeat Patient 1 after 1:10 dilution",
+      "Repeat the Internal Control on Patient 2 before releasing Patient 1"
+    ],
+    "answer": 1,
+    "explanation": "In the table, the No-Template Control (NTC) has a Ct of 29.5 (<38.0) for Influenza A, indicating reagent or amplicon carryover contamination. Under molecular QA standards, any positive signal in the NTC invalidates the entire run for that target, and no patient results may be released until contamination is resolved.",
+    "reference": "CLSI MM03: Quality Control in Molecular Testing",
+    "figure": {
+      "type": "chart",
+      "kind": "table",
+      "title": "Multiplex Respiratory RT-PCR Run Log (Cutoff Ct <=38.0)",
+      "headers": [
+        "Sample",
+        "Influenza A Ct",
+        "Internal Control Ct"
+      ],
+      "rows": [
+        [
+          "Positive Control",
+          "26.4",
+          "28.1"
+        ],
+        [
+          "No-Template Control (NTC)",
+          "29.5",
+          "Not detected"
+        ],
+        [
+          "Patient 1",
+          "27.8",
+          "28.5"
+        ],
+        [
+          "Patient 2",
+          "Not detected",
+          "29.0"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "micp-145",
+    "competency": "E.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Which biological indicator organism is placed inside a steam autoclave load to verify that sterilization temperature and time (121°C for 15 minutes) were sufficient to destroy bacterial endospores?",
+    "options": [
+      "Bacillus atrophaeus (formerly B. subtilis var. niger)",
+      "Geobacillus stearothermophilus",
+      "Staphylococcus aureus ATCC 25923",
+      "Escherichia coli ATCC 25922"
+    ],
+    "answer": 1,
+    "explanation": "Geobacillus stearothermophilus endospores are highly heat-resistant and serve as the standard biological indicator for steam autoclaves (121°C–134°C) and hydrogen peroxide plasma sterilizers. Bacillus atrophaeus spores are used for dry-heat ovens and ethylene oxide gas sterilizers.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Sterilization Quality Control"
+  },
+  {
+    "id": "micp-146",
+    "competency": "E.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "When using a Class II Type A2 Biosafety Cabinet (BSC) for routine microbiology work, how should the technologist maintain proper laminar airflow and containment?",
+    "options": [
+      "Keep the front sash at the marked operating height and avoid blocking the front and rear grilles",
+      "Place a continuous Bunsen burner flame inside the cabinet to sterilize the HEPA filter",
+      "Raise the front sash fully open to maximize air intake velocity across the work surface",
+      "Line the entire perforated front grille with absorbent bench paper to catch spills"
+    ],
+    "answer": 0,
+    "explanation": "A Class II BSC relies on an unobstructed air curtain at the front grille and exhaust through the rear grille with the sash set at its certified operating height (typically 8–10 inches). Covering grilles disrupts laminar airflow, and open Bunsen flames create turbulence and can damage the HEPA filter.",
+    "reference": "CDC/NIH Biosafety in Microbiological and Biomedical Laboratories (BMBL): Biosafety Cabinets"
+  },
+  {
+    "id": "micp-147",
+    "competency": "E.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "In an automated continuous-monitoring blood culture instrument (e.g., BACTEC or BacT/ALERT), what parameter is measured every 10–15 minutes to flag a bottle as positive?",
+    "options": [
+      "Production of CO2 from microbial metabolism causing fluorescence or colorimetric pH change",
+      "Direct optical counting of Gram-positive cocci passing through a flow cell",
+      "Increase in electrical resistance caused by erythrocyte rouleaux formation",
+      "Precipitation of sodium polyanethole sulfonate crystals at the bottle base"
+    ],
+    "answer": 0,
+    "explanation": "Automated blood culture systems detect microbial growth non-invasively by sensing CO2 produced by metabolizing organisms—either via a CO2-sensitive fluorescent sensor (BACTEC) or a colorimetric pH-sensitive liquid emulsion sensor (BacT/ALERT) at the bottom of the bottle.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Automated Blood Culture Systems"
+  },
+  {
+    "id": "micp-148",
+    "competency": "E.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "When viewing an acid-fast Ziehl-Neelsen smear under a compound light microscope using the 100x oil-immersion objective, what is the proper adjustment of the substage condenser and iris diaphragm?",
+    "options": [
+      "Condenser raised close to the stage with the iris diaphragm largely open",
+      "Condenser lowered to the bottom with the iris diaphragm nearly closed",
+      "Condenser removed completely and dark-field stop inserted",
+      "Phase-contrast annular ring engaged with 10x oculars removed"
+    ],
+    "answer": 0,
+    "explanation": "Oil-immersion (100x) bright-field microscopy of stained smears requires maximum illumination and numerical aperture: the substage condenser is raised to just below the slide and the iris diaphragm is opened (typically 75%–100%) to resolve tiny bacilli. Lowering the condenser and closing the diaphragm is used for unstained wet mounts to increase contrast.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Microscopy"
+  },
+  {
+    "id": "micp-149",
+    "competency": "E.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "A technologist notices that a 35°C non-CO2 bacteriology incubator has drifted to 38.5°C on the morning temperature log. Which immediate action is appropriate before incubating new clinical plates?",
+    "options": [
+      "Document the out-of-range temperature, adjust the thermostat, and verify with a calibrated thermometer",
+      "Leave the door propped open for 2 hours and continue using the incubator without logging",
+      "Move all anaerobic jars and Mueller-Hinton plates to a 42°C Campylobacter incubator",
+      "Erase the 38.5°C entry and re-check the digital display at the end of the shift"
+    ],
+    "answer": 0,
+    "explanation": "Quality assurance requires recording any out-of-range equipment temperature, verifying the reading against a NIST-traceable calibrated reference thermometer, adjusting/servicing the unit, and assessing whether incubated cultures (such as AST plates or fastidious organisms) were affected.",
+    "reference": "CLSI QMS01: Quality Management System in the Clinical Laboratory"
+  },
+  {
+    "id": "micp-150",
+    "competency": "F.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Why does 70% ethyl or isopropyl alcohol disinfect clean laboratory bench surfaces more effectively than 100% (absolute) alcohol?",
+    "options": [
+      "Water in 70% alcohol slows evaporation and is required to denature microbial proteins",
+      "100% alcohol polymerizes bacterial peptidoglycan into an impermeable spore coat",
+      "Water in 70% alcohol oxidizes bacterial endospores into vegetative cells",
+      "100% alcohol evaporates only after reacting with sodium hypochlorite"
+    ],
+    "answer": 0,
+    "explanation": "Protein coagulation/denaturation requires water. Absolute (100%) alcohol rapidly dehydrates the outer surface of bacterial cells without penetrating deeply and evaporates too quickly, whereas 70% alcohol penetrates the cell wall and denatures proteins effectively (though alcohols do not kill bacterial endospores).",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Disinfection and Sterilization"
+  },
+  {
+    "id": "micp-151",
+    "competency": "F.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "In hospital infection control, which disinfectant concentration and contact time are standard for decontaminating a blood or body-fluid spill on a non-porous laboratory bench using household sodium hypochlorite (5.25%–6% bleach)?",
+    "options": [
+      "1:10 dilution (~0.5% or 5,000 ppm available chlorine) for at least 10 minutes",
+      "1:100 dilution (~0.05% or 500 ppm available chlorine) wiped dry immediately",
+      "70% ethanol sprayed lightly and allowed to air-dry in 15 seconds",
+      "2% glutaraldehyde poured directly onto the spill for 30 seconds"
+    ],
+    "answer": 0,
+    "explanation": "For visible blood or infectious spills on non-porous surfaces, CDC/BMBL guidelines recommend covering with absorbent material and applying a freshly prepared 1:10 dilution of household bleach (~0.5% / 5,000 ppm sodium hypochlorite) for at least 10 minutes (1:100 is used for routine clean-surface wiping, not gross blood spills).",
+    "reference": "CDC/NIH BMBL: Decontamination and Disinfection"
+  },
+  {
+    "id": "micp-152",
+    "competency": "F.2.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Under Republic Act No. 11166 (Philippine HIV and AIDS Policy Act), a 16-year-old adolescent requests a voluntary HIV test at a DOH-licensed clinic without parental accompaniment. How should the medical technologist and counselor proceed?",
+    "options": [
+      "Require written consent from both parents before drawing blood",
+      "Allow the 16-year-old to give independent written consent for HIV testing",
+      "Refuse testing unless a barangay health worker signs as legal guardian",
+      "Perform the test anonymously and post the result to the school clinic"
+    ],
+    "answer": 1,
+    "explanation": "Under RA 11166 Sec. 29(a), a person aged 15 to below 18 years may consent to voluntary HIV testing independently without parental or guardian consent. Confidentiality must also be strictly protected under Sec. 44.",
+    "reference": "RA 11166, Secs. 29(a), 44"
+  },
+  {
+    "id": "micp-153",
+    "competency": "F.2.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "During a suspected nosocomial outbreak of carbapenem-resistant Klebsiella pneumoniae in a neonatal ICU, what is the microbiology laboratory's primary epidemiological role?",
+    "options": [
+      "Preserve outbreak isolates, generate antibiograms, and coordinate molecular strain typing",
+      "Prescribe empiric colistin and meropenem directly to all exposed neonates",
+      "Discard all positive blood culture plates after 24 hours to reduce biohazard waste",
+      "Report patient names publicly to local media to warn the surrounding community"
+    ],
+    "answer": 0,
+    "explanation": "In outbreak surveillance, the clinical microbiology laboratory identifies cases, tracks resistance patterns via cumulative antibiograms, saves isolates for phenotypic/molecular typing (e.g., PFGE or WGS), and collaborates with the infection prevention and control committee.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Infection Control and Surveillance"
+  },
+  {
+    "id": "micp-154",
+    "competency": "G.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Which pair of ATCC reference strains serves as the positive and negative quality control organisms for the cytochrome oxidase test?",
+    "options": [
+      "Pseudomonas aeruginosa ATCC 27853 (positive) and Escherichia coli ATCC 25922 (negative)",
+      "Staphylococcus aureus ATCC 25923 (positive) and Streptococcus pyogenes ATCC 19615 (negative)",
+      "Enterococcus faecalis ATCC 29212 (positive) and Klebsiella pneumoniae ATCC 700603 (negative)",
+      "Proteus mirabilis ATCC 12453 (positive) and Neisseria gonorrhoeae ATCC 49226 (negative)"
+    ],
+    "answer": 0,
+    "explanation": "For cytochrome oxidase QC, Pseudomonas aeruginosa (oxidase-positive, purple within 10 seconds) and Escherichia coli (oxidase-negative, no color change) are the standard control pair. Neisseria gonorrhoeae is also oxidase-positive, whereas Proteus mirabilis is oxidase-negative.",
+    "reference": "CLSI M22 / Mahon: Quality Control of Biochemical Reagents"
+  },
+  {
+    "id": "micp-155",
+    "competency": "G.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Under CLSI M22-A3, which commercially prepared plated culture media are exempt from routine in-house user quality control testing when the manufacturer provides a Certificate of Analysis?",
+    "options": [
+      "Routine non-fastidious media such as 5% sheep blood agar, MacConkey agar, and Sabouraud agar",
+      "Fastidious selective media such as Chocolate agar, Modified Thayer-Martin agar, and Campylobacter agar",
+      "All anaerobic media including KVLB and BBE agar",
+      "Mueller-Hinton agar used for Kirby-Bauer disk diffusion susceptibility testing"
+    ],
+    "answer": 0,
+    "explanation": "CLSI M22-A3 exempts routine, reliably performing commercial media (such as BAP, MAC, CNA, HE, XLD, and Sabouraud agar) from user QC testing if manufacturer QC certificates are documented. Fastidious or critical selective media (Chocolate, Thayer-Martin, Campylobacter agar) and Mueller-Hinton AST media still require user QC.",
+    "reference": "CLSI M22-A3: Quality Control for Commercially Prepared Microbiological Culture Media"
+  },
+  {
+    "id": "micp-156",
+    "competency": "G.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "When performing daily quality control on newly opened antimicrobial susceptibility disks (Kirby-Bauer), how frequently must QC strains (e.g., E. coli ATCC 25922, S. aureus ATCC 25923) be tested under CLSI M100 once 20 to 30 consecutive days of satisfactory performance are documented?",
+    "options": [
+      "Weekly thereafter (plus whenever a new lot or shipment of disks or agar is introduced)",
+      "Once per year during external proficiency testing only",
+      "Only when a patient isolate shows multidrug resistance",
+      "Monthly for Gram-negative rods and quarterly for Gram-positive cocci"
+    ],
+    "answer": 0,
+    "explanation": "Under CLSI M02/M100, laboratories must run daily AST QC until 20 or 30 consecutive days pass with <=1 out-of-range result per 20 days (or <=3 per 30 days), after which QC frequency may be reduced to weekly (and upon each new lot/shipment of media or disks).",
+    "reference": "CLSI M02 / M100: Quality Control Frequency"
+  },
+  {
+    "id": "micp-157",
+    "competency": "G.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "What is the minimum frequency for running positive and negative quality control smears on Ziehl-Neelsen or Kinyoun acid-fast stains in a mycobacteriology laboratory?",
+    "options": [
+      "With each new batch/lot of stain and on every day patient smears are stained",
+      "Once a month using archived sputum slides",
+      "Only when a patient smear is reported as 3+ positive",
+      "Every 6 months during biosafety cabinet certification"
+    ],
+    "answer": 0,
+    "explanation": "Acid-fast stains (Ziehl-Neelsen, Kinyoun, auramine-rhodamine) require known positive (e.g., M. tuberculosis or M. avium) and negative (e.g., E. coli) control slides each day of use and with every new lot/batch of stain to verify carbolfuchsin penetration and acid-alcohol decolorization.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Mycobacteriology QC"
+  },
+  {
+    "id": "micp-158",
+    "competency": "G.1.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Which positive and negative QC organisms are appropriate to verify the sterility and performance of a newly prepared batch of 5% sheep blood agar?",
+    "options": [
+      "Uninoculated plate at 35°C for 24–48 h (sterility); S. pyogenes (beta) and S. pneumoniae (alpha)",
+      "Uninoculated plate at 4°C for 24 h (sterility); E. coli (beta) and B. fragilis (alpha)",
+      "Inoculate with P. aeruginosa only and incubate anaerobically for 7 days",
+      "Stain an uninoculated plate with Gram stain without incubation"
+    ],
+    "answer": 0,
+    "explanation": "In-house prepared sheep blood agar requires sterility testing (incubating representative uninoculated plates at 35°C for 24–48 hours with zero growth) and performance testing with known beta-hemolytic (Streptococcus pyogenes) and alpha-hemolytic (Streptococcus pneumoniae) QC strains.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Culture Media Quality Control"
+  },
+  {
+    "id": "micp-159",
+    "competency": "G.2.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "A laboratory participates in an external quality assessment (proficiency testing) program for bacteriology. How must proficiency testing (PT) specimens be handled under standard laboratory QA rules?",
+    "options": [
+      "Tested in the exact same manner as routine patient specimens without inter-laboratory consultation",
+      "Sent to a reference hospital laboratory for confirmation before submitting results",
+      "Assigned exclusively to the chief pathologist while routine staff process patient samples",
+      "Repeated in triplicate on five different automated platforms before reporting"
+    ],
+    "answer": 0,
+    "explanation": "Proficiency testing (EQA) samples must be integrated into routine workflow and tested by the same personnel, methods, and reagents used for patient specimens; referring PT samples to another lab or comparing answers with peers prior to submission is strictly prohibited.",
+    "reference": "CLSI QMS01 / ISO 15189: External Quality Assessment"
+  },
+  {
+    "id": "micp-160",
+    "competency": "G.2.1",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Molecular tests, instrumentation, epidemiology and lab QA/biosafety",
+    "category": "theory",
+    "question": "Which quality assurance metric tracks the percentage of blood culture sets yielding common skin commensals (such as coagulase-negative staphylococci) in only a single bottle, with an accepted benchmark of <3%?",
+    "options": [
+      "Blood culture contamination rate",
+      "Mean time to positivity (TTP)",
+      "Critical value notification turnaround time",
+      "Specimen rejection rate for hemolyzed serum"
+    ],
+    "answer": 0,
+    "explanation": "Monitoring the blood culture contamination rate (target <3% per CLSI M47 / ASM benchmarks) is a key preanalytical QA indicator that reflects phlebotomy skin-antisepsis quality and helps prevent unnecessary vancomycin therapy.",
+    "reference": "CLSI M47: Principles and Procedures for Blood Cultures"
   }
 ]

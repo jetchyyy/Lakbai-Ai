@@ -140,3 +140,23 @@
 - micp-138: PCR thermal cycle order (denaturation 94-95C, annealing 50-65C, extension 72C)
 - micp-139: Reverse transcriptase converts viral RNA to cDNA in RT-PCR
 - micp-140: Lower Ct value in qPCR corresponds to higher starting target nucleic acid
+- micp-141: MALDI-TOF MS ribosomal protein fingerprinting for rapid colony ID
+- micp-142: PFGE rare-cutting restriction enzyme strain typing for MRSA outbreaks
+- micp-143: Both target and internal control negative in PCR = invalid/inhibited
+- micp-144: Multiplex RT-PCR run table with positive No-Template Control (reject run)
+- micp-145: Geobacillus stearothermophilus spores as steam autoclave biological indicator
+- micp-146: Class II BSC sash height and unobstructed front/rear grilles
+- micp-147: Automated blood culture systems detect CO2 production via fluorescence/colorimetry
+- micp-148: Raised condenser and open iris diaphragm for 100x oil-immersion AFB microscopy
+- micp-149: Out-of-range incubator temperature (38.5C) documented and verified with calibrated thermometer
+- micp-150: 70% alcohol outperforms 100% alcohol because water is needed for protein denaturation
+- micp-151: 1:10 household bleach (~0.5% / 5,000 ppm) for >=10 min on blood/body-fluid spills
+- micp-152: RA 11166 Sec. 29(a) independent consent for HIV testing at age 16
+- micp-153: Microbiology lab role in ICU carbapenem-resistant K. pneumoniae outbreak
+- micp-154: Oxidase QC pair (P. aeruginosa ATCC 27853 + and E. coli ATCC 25922 -)
+- micp-155: CLSI M22-A3 exempts routine commercial media (BAP, MAC) with CoA from user QC
+- micp-156: CLSI M02/M100 weekly AST QC after 20-30 consecutive passing days
+- micp-157: Daily + new-lot positive/negative control slides for acid-fast staining
+- micp-158: In-house 5% sheep blood agar sterility (35C 24-48h) and S. pyogenes/S. pneumoniae QC
+- micp-159: Proficiency testing (EQA) specimens tested identically to routine patient samples
+- micp-160: Blood culture contamination rate QA metric (<3% benchmark)
