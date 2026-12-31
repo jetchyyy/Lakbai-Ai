@@ -100,3 +100,23 @@
 - cmic-098: Refrigeration at 2-8C precipitating amorphous urates/phosphates
 - cmic-099: Equilibrating refrigerated urine to 20-25C before dipstick (slow enzyme kinetics if cold)
 - cmic-100: Semen off-site transport at 20-37C delivered within 1 hour
+- cmic-101: Rejecting urine with label on lid only and mismatched hospital number
+- cmic-102: Rejecting urine contaminated with fecal material and toilet tissue
+- cmic-103: Phase-contrast microscopy for unstained hyaline casts, mucus, Trichomonas
+- cmic-104: Polarized light microscopy with red compensator for oval fat bodies and synovial crystals
+- cmic-105: Dark-field microscopy principle (opaque stop, scattered light) for spirochetes
+- cmic-106: Automated reagent strip reader principle (reflectance photometry)
+- cmic-107: Automated sediment fluorescence flow cytometry SSC measuring internal complexity/granularity
+- cmic-108: Cytocentrifuge concentrating small-volume body fluid cells into monolayer
+- cmic-109: Freezing-point depression osmometer preferred over vapor-pressure for volatile alcohols
+- cmic-110: Refractometer QC with distilled water (1.000) and 5% NaCl (1.022)
+- cmic-111: DOH HCWM4 yellow container/liner for infectious urine cups and pipettes
+- cmic-112: Immediate 15-minute eyewash irrigation after 6N HCl eye splash
+- cmic-113: Capped tubes and waiting for complete rotor stop to prevent centrifuge aerosols
+- cmic-114: Biological spill cleanup with 10% bleach (0.5% NaOCl) for 10-15 min and yellow biohazard bag
+- cmic-115: Daily + new-bottle positive/negative liquid QC and room-temp desiccant storage for reagent strips
+- cmic-116: Blotting reagent strip edge to prevent chemical runover between adjacent pads
+- cmic-117: DOH AO 2021-0037 max 3-month equipment-breakdown referral to another DOH-licensed lab
+- cmic-118: Cleaning 100x oil-immersion objective with lens paper and approved lens cleaner (no xylene)
+- cmic-119: Centrifuge preventive maintenance using tachometer for RPM and stopwatch for timer
+- cmic-120: Daily flow-cell rinse and optical background check on automated urine analyzer
