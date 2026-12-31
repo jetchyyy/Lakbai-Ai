@@ -80,3 +80,23 @@
 - micp-078: CLSI M100 30-ug cefoxitin disk screen for mecA-mediated MRSA (<=21 mm R)
 - micp-079: CLSI M100 D-zone test for inducible clindamycin resistance
 - micp-080: CLSI M02/M100 Mueller-Hinton agar at 35C in ambient air for 16-18 h
+- micp-081: 0.5 McFarland turbidity standard (~1.5 x 10^8 CFU/mL) for Kirby-Bauer AST
+- micp-082: CLSI M100 ESBL confirmatory disk diffusion table (cefotaxime/ceftazidime + clavulanate >=5 mm)
+- micp-083: Excess Ca2+/Mg2+ in Mueller-Hinton agar falsely shrinks P. aeruginosa aminoglycoside zones
+- micp-084: CLSI M100 mCIM+ and eCIM+ identifies Ambler Class B metallo-beta-lactamase
+- micp-085: Vitamin K1 and hemin supplement requirements for obligate anaerobes
+- micp-086: KVLB agar (kanamycin, vancomycin, laked blood) for Bacteroides and Prevotella
+- micp-087: Methylene blue redox indicator turns blue to colorless under anaerobiosis
+- micp-088: Bacteroides fragilis BBE black colonies, K/V/C resistant, catalase-positive
+- micp-089: Clostridium perfringens double-zone hemolysis and Nagler lecithinase positivity
+- micp-090: CLSI M11 reference agar dilution on supplemented Brucella agar for anaerobes
+- micp-091: Special-potency disks (V/K/C) used for presumptive anaerobe grouping only
+- micp-092: NALC acts as mucolytic agent in NALC-NaOH sputum processing for AFB
+- micp-093: Malachite green inhibits contaminants in Lowenstein-Jensen medium
+- micp-094: Mycobacterium tuberculosis buff rough eugonic colonies, niacin+, nitrate+
+- micp-095: WHO/Philippine NTP DSSM grading (1-10 AFB/OIF in >=50 fields = 2+)
+- micp-096: Runyon Group I photochromogens (M. kansasii, M. marinum) pigment on light exposure
+- micp-097: CLSI M24 1% agar proportion method (>=1% growth = resistant) for M. tuberculosis
+- micp-098: Xpert MTB/RIF rpoB gene mutation predicts rifampin resistance
+- micp-099: Mycoplasma pneumoniae lacks peptidoglycan cell wall (Gram-invisible, beta-lactam resistant)
+- micp-100: Dark-field microscopy for motile Treponema pallidum from primary chancre

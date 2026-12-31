@@ -1589,5 +1589,396 @@
     "answer": 0,
     "explanation": "Under CLSI M02/M100, non-fastidious bacteria (Enterobacterales, Pseudomonas aeruginosa, Staphylococcus, Enterococcus) are tested on unsupplemented Mueller-Hinton agar (4 mm depth, pH 7.2–7.4) at 35°C (+/- 2°C) in ambient air (not CO2, which lowers agar pH and alters aminoglycoside/macrolide zones) for 16–18 hours (24 hours for vancomycin/oxacillin).",
     "reference": "CLSI M02 / M100: Disk Diffusion Susceptibility Testing"
+  },
+  {
+    "id": "micp-081",
+    "competency": "A.3.5",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Bacteriology: aerobic bacteria",
+    "category": "theory",
+    "question": "Under CLSI M100 standards, what turbidity standard is used to prepare the standardized bacterial suspension for Kirby-Bauer disk diffusion susceptibility testing?",
+    "options": [
+      "0.5 McFarland standard (approximately 1.5 x 10^8 CFU/mL)",
+      "1.0 McFarland standard (approximately 3.0 x 10^8 CFU/mL)",
+      "2.0 McFarland standard (approximately 6.0 x 10^8 CFU/mL)",
+      "3.0 McFarland standard (approximately 9.0 x 10^8 CFU/mL)"
+    ],
+    "answer": 0,
+    "explanation": "CLSI M02/M100 requires adjusting the broth or saline inoculum to match a 0.5 McFarland turbidity standard (~1.5 x 10^8 CFU/mL), prepared by mixing 0.05 mL of 1.175% BaCl2·2H2O with 9.95 mL of 1% H2SO4. Using a 1.0–3.0 McFarland standard creates too heavy an inoculum and falsely shrinks inhibition zones.",
+    "reference": "CLSI M02 / M100: Inoculum Preparation"
+  },
+  {
+    "id": "micp-082",
+    "competency": "A.3.5",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Bacteriology: aerobic bacteria",
+    "category": "theory",
+    "question": "A Klebsiella pneumoniae blood isolate undergoes disk diffusion testing under CLSI M100 breakpoints (cefotaxime: S >=26 mm, I 23–25 mm, R <=22 mm; ceftazidime: S >=21 mm, I 18–20 mm, R <=17 mm; meropenem: S >=23 mm, I 20–22 mm, R <=19 mm; clavulanate synergy: >=5 mm increase). Based on the zone table, which resistance phenotype is present?",
+    "options": [
+      "AmpC beta-lactamase producer",
+      "Extended-spectrum beta-lactamase (ESBL) producer",
+      "Metallo-beta-lactamase (MBL) carbapenemase producer",
+      "Penicillinase-hyperproducing wild-type strain"
+    ],
+    "answer": 1,
+    "explanation": "From the table, the isolate is resistant to cefotaxime (14 mm) and ceftazidime (15 mm), susceptible to meropenem (26 mm), and shows a >=5 mm increase in zone diameter when clavulanate is added (cefotaxime + clavulanate = 25 mm, +11 mm; ceftazidime + clavulanate = 23 mm, +8 mm). This clavulanate-reversible cephalosporin resistance defines an ESBL producer.",
+    "reference": "CLSI M100: Enterobacterales ESBL Screening and Confirmatory Testing",
+    "figure": {
+      "type": "chart",
+      "kind": "table",
+      "title": "Kirby-Bauer Disk Diffusion Zone Diameters (mm)",
+      "headers": [
+        "Antimicrobial Disk",
+        "Measured Zone (mm)"
+      ],
+      "rows": [
+        [
+          "Cefotaxime (30 ug)",
+          "14"
+        ],
+        [
+          "Cefotaxime + Clavulanate (30/10 ug)",
+          "25"
+        ],
+        [
+          "Ceftazidime (30 ug)",
+          "15"
+        ],
+        [
+          "Ceftazidime + Clavulanate (30/10 ug)",
+          "23"
+        ],
+        [
+          "Meropenem (10 ug)",
+          "26"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "micp-083",
+    "competency": "A.3.5",
+    "bloom": "evaluating",
+    "difficulty": "hard",
+    "topic": "Bacteriology: aerobic bacteria",
+    "category": "theory",
+    "question": "During Kirby-Bauer testing of Pseudomonas aeruginosa on Mueller-Hinton agar, a technologist measures a gentamicin zone that is 4 mm smaller than the CLSI M100 quality control range for P. aeruginosa ATCC 27853, while the ampicillin zone for E. coli ATCC 25922 is within range. Which medium defect most specifically explains the reduced aminoglycoside zone?",
+    "options": [
+      "Excessive Ca2+ and Mg2+ cation concentration in the Mueller-Hinton agar",
+      "Excessive thymidine content in the Mueller-Hinton agar",
+      "Agar depth poured at 2 mm instead of the standard 4 mm",
+      "Incubation at 35°C in ambient air rather than 5% CO2"
+    ],
+    "answer": 0,
+    "explanation": "Excessive divalent cations (Ca2+ and Mg2+) in Mueller-Hinton agar stabilize the outer membrane of P. aeruginosa and antagonize aminoglycoside (and tetracycline) activity, yielding falsely small zones (false resistance). Excess thymidine antagonizes trimethoprim-sulfamethoxazole; overly thin agar (2 mm) allows greater antibiotic diffusion and falsely large zones.",
+    "reference": "CLSI M02 / M100: Mueller-Hinton Agar Quality Control"
+  },
+  {
+    "id": "micp-084",
+    "competency": "A.3.5",
+    "bloom": "evaluating",
+    "difficulty": "hard",
+    "topic": "Bacteriology: aerobic bacteria",
+    "category": "theory",
+    "question": "A carbapenem-resistant Escherichia coli isolate tests meropenem-resistant (zone 12 mm; CLSI M100 R <=19 mm) and shows a positive modified carbapenem inactivation method (mCIM) AND a positive EDTA-modified carbapenem inactivation method (eCIM, >=5 mm increase over mCIM). Which class of carbapenemase is confirmed?",
+    "options": [
+      "Ambler Class A serine carbapenemase (e.g., KPC)",
+      "Ambler Class B metallo-beta-lactamase (e.g., NDM)",
+      "Ambler Class D oxacillinase (e.g., OXA-48-like)",
+      "Chromosomal AmpC hyperproduction with porin loss"
+    ],
+    "answer": 1,
+    "explanation": "Under CLSI M100, a positive mCIM confirms carbapenemase production, and adding EDTA in eCIM chelates zinc ions required by Ambler Class B metallo-beta-lactamases (MBLs such as NDM, VIM, IMP), restoring meropenem inhibition by >=5 mm. Serine carbapenemases (Class A KPC, Class D OXA-48) are unaffected by EDTA (eCIM-negative).",
+    "reference": "CLSI M100: mCIM and eCIM for Carbapenemase Detection"
+  },
+  {
+    "id": "micp-085",
+    "competency": "A.4.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Why must anaerobic blood agar plates be supplemented with vitamin K1 and hemin before inoculating obligate anaerobes such as Bacteroides and Prevotella?",
+    "options": [
+      "They are essential growth factors required by fastidious anaerobic Gram-negative bacilli",
+      "They neutralize atmospheric oxygen that diffuses into the GasPak jar",
+      "They inhibit swarming of Clostridium septicum across the agar surface",
+      "They act as redox indicators that turn colorless when anaerobiosis is achieved"
+    ],
+    "answer": 0,
+    "explanation": "Fastidious obligate anaerobes, particularly Bacteroides, Prevotella, and Porphyromonas species, require hemin (X factor) and vitamin K1 (menadione) for growth and pigment production. Methylene blue or resazurin serves as the redox indicator (turning colorless when anaerobic).",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Anaerobic Bacteriology"
+  },
+  {
+    "id": "micp-086",
+    "competency": "A.4.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Which selective medium contains kanamycin and vancomycin along with laked sheep blood to isolate Bacteroides and Prevotella while inhibiting facultative Gram-negative rods and Gram-positive bacteria?",
+    "options": [
+      "Phenylethyl alcohol (PEA) anaerobic blood agar",
+      "Kanamycin-vancomycin laked blood (KVLB) agar",
+      "Cycloserine-cefoxitin-fructose agar (CCFA)",
+      "Bacteroides bile esculin (BBE) agar"
+    ],
+    "answer": 1,
+    "explanation": "KVLB agar uses kanamycin (to inhibit facultative Gram-negative bacilli) and vancomycin (to inhibit Gram-positive bacteria) with laked sheep blood to accelerate black pigmentation of Prevotella and Porphyromonas. BBE selects for the B. fragilis group, and CCFA selects for Clostridioides difficile.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Anaerobic Culture Media"
+  },
+  {
+    "id": "micp-087",
+    "competency": "A.4.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "What color change in a methylene blue indicator strip inside an anaerobic jar confirms that an anaerobic atmosphere has been achieved?",
+    "options": [
+      "From blue to colorless (white)",
+      "From colorless to bright pink",
+      "From yellow to dark purple",
+      "From green to brick-red"
+    ],
+    "answer": 0,
+    "explanation": "Methylene blue is blue in the presence of oxygen (oxidized state) and becomes colorless/white when oxygen is removed and the redox potential drops (reduced state). Resazurin is pink when oxidized and colorless when reduced.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Anaerobic Incubation"
+  },
+  {
+    "id": "micp-088",
+    "competency": "A.4.2",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "An obligate anaerobic Gram-negative bacillus isolated from an intra-abdominal abscess grows on Bacteroides bile esculin (BBE) agar producing black colonies, is resistant to kanamycin (1,000 ug), vancomycin (5 ug), and colistin (10 ug) special-potency disks, and is catalase-positive. Which organism is identified?",
+    "options": [
+      "Fusobacterium nucleatum",
+      "Bacteroides fragilis",
+      "Prevotella melaninogenica",
+      "Porphyromonas gingivalis"
+    ],
+    "answer": 1,
+    "explanation": "Bacteroides fragilis is uniquely resistant to all three special-potency anaerobic disks (kanamycin, vancomycin, colistin), grows in 20% bile and hydrolyzes esculin on BBE agar (turning the medium black), and is catalase-positive. Fusobacterium is kanamycin-susceptible and colistin-susceptible; Prevotella and Porphyromonas are inhibited by 20% bile.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Bacteroides fragilis Group"
+  },
+  {
+    "id": "micp-089",
+    "competency": "A.4.2",
+    "bloom": "analyzing",
+    "difficulty": "hard",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "An anaerobic blood agar plate from a patient with myonecrosis yields large, boxcar-shaped Gram-positive bacilli that produce a characteristic 'double zone' of beta-hemolysis on sheep blood agar and a positive Nagler (lecithinase) reaction on egg yolk agar inhibited by specific antitoxin. Which organism is this?",
+    "options": [
+      "Clostridioides difficile (Clostridium difficile)",
+      "Clostridium perfringens",
+      "Clostridium septicum",
+      "Cutibacterium acnes (Propionibacterium acnes)"
+    ],
+    "answer": 1,
+    "explanation": "Clostridium perfringens produces a classic double zone of hemolysis (inner clear zone from theta toxin, outer hazy zone from alpha toxin/lecithinase) and a positive Nagler reaction on egg yolk agar (opalescence neutralized by anti-alpha-toxin). Clostridioides difficile is lecithinase-negative and grows on CCFA; Cutibacterium acnes is a small pleomorphic diphtheroid-like anaerobe.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Clostridium"
+  },
+  {
+    "id": "micp-090",
+    "competency": "A.4.3",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Under CLSI M11 guidelines, which antimicrobial susceptibility testing method is the reference standard for obligate anaerobic bacteria?",
+    "options": [
+      "Agar dilution using Brucella agar supplemented with hemin, vitamin K1, and laked sheep blood",
+      "Standard Kirby-Bauer disk diffusion on unsupplemented Mueller-Hinton agar in 5% CO2",
+      "Broth macrodilution in tryptic soy broth incubated aerobically at 35°C",
+      "Automated turbidimetric reading in MacConkey broth at 18 hours"
+    ],
+    "answer": 0,
+    "explanation": "CLSI M11 designates agar dilution on supplemented Brucella agar (with hemin, vitamin K1, and 5% laked sheep blood) as the reference method for anaerobic AST (broth microdilution is also approved for Bacteroides fragilis group). Routine disk diffusion is NOT valid for anaerobes because slow growth alters zone sizes.",
+    "reference": "CLSI M11: Methods for Antimicrobial Susceptibility Testing of Anaerobic Bacteria"
+  },
+  {
+    "id": "micp-091",
+    "competency": "A.4.3",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Why are special-potency antimicrobial disks (vancomycin 5 ug, kanamycin 1,000 ug, colistin 10 ug) placed on an anaerobic blood agar plate?",
+    "options": [
+      "For presumptive taxonomic grouping of anaerobes, not for clinical therapy guidance",
+      "To determine clinical MIC breakpoints for metronidazole and clindamycin",
+      "To sterilize the anaerobic jar of facultative Gram-positive contaminants",
+      "To induce sporulation in slow-growing Peptostreptococcus isolates"
+    ],
+    "answer": 0,
+    "explanation": "Special-potency disks (vancomycin 5 ug, kanamycin 1,000 ug, colistin 10 ug) are used strictly as presumptive identification aids (e.g., Gram-positive vs Gram-negative, Bacteroides vs Fusobacterium/Prevotella), never for reporting therapeutic antimicrobial susceptibility.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Anaerobic Identification"
+  },
+  {
+    "id": "micp-092",
+    "competency": "A.5.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "In the N-acetyl-L-cysteine-sodium hydroxide (NALC-NaOH) digestion-decontamination method for sputum mycobacterial culture, what is the specific role of NALC?",
+    "options": [
+      "Mucolytic agent that liquefies mucus by breaking disulfide bonds",
+      "Alkaline bactericide that kills rapidly growing normal respiratory flora",
+      "Buffering agent that neutralizes the specimen to pH 6.8 before centrifugation",
+      "Selective dye that inhibits fungal spores on Lowenstein-Jensen slants"
+    ],
+    "answer": 0,
+    "explanation": "In NALC-NaOH processing, N-acetyl-L-cysteine (NALC) is a mucolytic agent that cleaves disulfide bonds in mucoproteins to release trapped mycobacteria, while NaOH (typically 2% final concentration) decontaminates the specimen by killing normal bacterial flora.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Mycobacteria"
+  },
+  {
+    "id": "micp-093",
+    "competency": "A.5.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Which ingredient in Lowenstein-Jensen (LJ) egg-based medium inhibits the growth of contaminating bacteria?",
+    "options": [
+      "Malachite green",
+      "Crystal violet",
+      "Bile salts",
+      "Potassium tellurite"
+    ],
+    "answer": 0,
+    "explanation": "Lowenstein-Jensen medium contains coagulated whole eggs, potato flour, glycerol, and malachite green; malachite green acts as a selective agent that suppresses contaminating Gram-positive and Gram-negative bacteria during the weeks-long incubation required for mycobacteria.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Mycobacteriology"
+  },
+  {
+    "id": "micp-094",
+    "competency": "A.5.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "What colony morphology and biochemical profile on Lowenstein-Jensen medium are classic for Mycobacterium tuberculosis?",
+    "options": [
+      "Buff-colored, rough, cauliflower-like ('eugonic') colonies that are niacin-positive and nitrate-positive",
+      "Smooth, yellow-orange photochromogenic colonies that are niacin-negative and Tween-80-positive",
+      "Rapidly growing (3–5 days) non-pigmented colonies that are arylsulfatase-positive at 3 days",
+      "Deep orange scotochromogenic colonies that are urease-negative and heat-stable catalase-positive"
+    ],
+    "answer": 0,
+    "explanation": "Mycobacterium tuberculosis grows slowly (2–6 weeks) as dry, rough, buff-colored ('breadcrumb' or 'cauliflower') colonies and is classically positive for niacin accumulation, nitrate reduction, and heat-labile (68°C negative) catalase.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Mycobacterium tuberculosis Complex"
+  },
+  {
+    "id": "micp-095",
+    "competency": "A.5.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Under the WHO / Philippine National Tuberculosis Control Program (NTP) Direct Sputum Smear Microscopy (DSSM) grading scale for Ziehl-Neelsen stained smears (1000x oil immersion), how is a smear with 1 to 10 acid-fast bacilli (AFB) per oil-immersion field in at least 50 fields reported?",
+    "options": [
+      "Doubtful / scanty (exact count)",
+      "1+",
+      "2+",
+      "3+"
+    ],
+    "answer": 2,
+    "explanation": "Under the WHO / Philippine NTP DSSM Ziehl-Neelsen grading scale: 0 = no AFB in 300 fields; +n (scanty) = 1–9 AFB per 100 fields; 1+ = 10–99 AFB per 100 fields; 2+ = 1–10 AFB per field in at least 50 fields; 3+ = >10 AFB per field in at least 20 fields.",
+    "reference": "WHO / Philippine NTP Manual of Procedures: Direct Sputum Smear Microscopy Grading"
+  },
+  {
+    "id": "micp-096",
+    "competency": "A.5.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "In the Runyon classification of nontuberculous mycobacteria, which group produces bright yellow-orange pigment only after exposure to light (photochromogens)?",
+    "options": [
+      "Runyon Group I (e.g., Mycobacterium kansasii, Mycobacterium marinum)",
+      "Runyon Group II (e.g., Mycobacterium gordonae, Mycobacterium scrofulaceum)",
+      "Runyon Group III (e.g., Mycobacterium avium complex)",
+      "Runyon Group IV (e.g., Mycobacterium abscessus, Mycobacterium fortuitum)"
+    ],
+    "answer": 0,
+    "explanation": "Runyon Group I consists of slow-growing photochromogens (M. kansasii, M. marinum) that are non-pigmented in the dark and develop yellow-orange beta-carotene pigment upon light exposure. Group II are scotochromogens (pigmented in dark and light), Group III are non-photochromogens, and Group IV are rapid growers (<7 days).",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Nontuberculous Mycobacteria"
+  },
+  {
+    "id": "micp-097",
+    "competency": "A.5.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Under CLSI M24 (1% agar proportion method on Middlebrook 7H10/7H11 agar) for Mycobacterium tuberculosis antimicrobial susceptibility testing, how is resistance to a first-line drug such as isoniazid or rifampin defined?",
+    "options": [
+      "Growth of >=1% of colonies on the drug-containing quadrant compared to the drug-free control",
+      "Growth of >=10% of colonies on the drug-containing quadrant compared to the drug-free control",
+      "Any single colony appearing on the drug-containing quadrant at 7 days",
+      "Complete inhibition of growth on the drug-free control quadrant at 21 days"
+    ],
+    "answer": 0,
+    "explanation": "In the CLSI M24 1% agar proportion method, the number of colonies on the drug-containing quadrant is compared to the drug-free control quadrant; if the resistant population is >=1% of the control count, the isolate is reported as resistant to that drug.",
+    "reference": "CLSI M24: Susceptibility Testing of Mycobacteria, Nocardiae, and Other Aerobic Actinomycetes"
+  },
+  {
+    "id": "micp-098",
+    "competency": "A.5.2",
+    "bloom": "applying",
+    "difficulty": "medium",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "In the Philippine NTP / WHO diagnostic algorithm, a sputum specimen tested by Xpert MTB/RIF detects Mycobacterium tuberculosis complex DNA along with a mutation in the rpoB gene. Which drug resistance does this molecular result predict?",
+    "options": [
+      "Isoniazid resistance",
+      "Rifampin resistance",
+      "Pyrazinamide resistance",
+      "Ethambutol resistance"
+    ],
+    "answer": 1,
+    "explanation": "Xpert MTB/RIF targets the 81-bp rifampin resistance-determining region (RRDR) of the rpoB gene. Mutations in rpoB confer rifampin resistance, which serves as a critical surrogate marker for multidrug-resistant tuberculosis (MDR-TB) under the Philippine NTP.",
+    "reference": "WHO / Philippine NTP Manual of Procedures: Xpert MTB/RIF"
+  },
+  {
+    "id": "micp-099",
+    "competency": "A.6.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Why does Mycoplasma pneumoniae fail to stain with the routine Gram stain and show intrinsic resistance to beta-lactam antibiotics?",
+    "options": [
+      "It lacks a peptidoglycan cell wall and is bounded only by a sterol-containing membrane",
+      "It possesses a thick mycolic acid capsule that repels crystal violet and penicillin",
+      "It is an obligate intracellular bacterium that resides inside host phagolysosomes",
+      "It produces a chromosomal carbapenemase that hydrolyzes all beta-lactams"
+    ],
+    "answer": 0,
+    "explanation": "Mycoplasma species are the smallest free-living bacteria and completely lack a peptidoglycan cell wall (possessing a trilaminar membrane containing sterols instead), so they cannot be visualized by Gram stain and are intrinsically resistant to cell-wall-active agents such as penicillins and cephalosporins.",
+    "reference": "Mahon & Lehman's Textbook of Diagnostic Microbiology: Mycoplasma and Ureaplasma"
+  },
+  {
+    "id": "micp-100",
+    "competency": "A.6.1",
+    "bloom": "understanding",
+    "difficulty": "easy",
+    "topic": "Bacteriology: anaerobes, mycobacteria and unusual bacteria",
+    "category": "theory",
+    "question": "Which microscopic method is used to directly visualize motile Treponema pallidum spirochetes in exudate from a primary syphilitic chancre?",
+    "options": [
+      "Dark-field microscopy",
+      "Ziehl-Neelsen acid-fast stain",
+      "India ink wet mount",
+      "Lactophenol cotton blue mount"
+    ],
+    "answer": 0,
+    "explanation": "Treponema pallidum is too thin (~0.1–0.2 um) to be resolved by standard bright-field Gram staining and cannot be cultured on routine media; dark-field microscopy of serous chancre fluid reveals tightly coiled, corkscrew-motile spirochetes against a dark background.",
+    "reference": "Bailey & Scott's Diagnostic Microbiology: Spirochetes"
   }
 ]
