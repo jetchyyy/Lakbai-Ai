@@ -1,0 +1,22 @@
+# Used ideas: CMIC (Clinical Microscopy)
+
+- cmic-001: Proximal convoluted tubule obligatory reabsorption of glucose, amino acids, 65% water/Na
+- cmic-002: Glomerular basement membrane negative charge repelling albumin
+- cmic-003: Urea as ~50% of dissolved urine solids
+- cmic-004: Urea and creatinine elevation confirming abdominal drain fluid is urine
+- cmic-005: BSA-corrected creatinine clearance calculation
+- cmic-006: Refractometer specific gravity correction for glucose and protein
+- cmic-007: Urochrome as primary pigment for normal yellow urine
+- cmic-008: Sweet fruity urine odor from ketone bodies in DKA
+- cmic-009: Amorphous phosphates in alkaline urine dissolving in 2% acetic acid without effervescence
+- cmic-010: Refractometer principle (refractive index proportional to dissolved solids)
+- cmic-011: Harmonic oscillation densitometry principle (U-tube resonant frequency)
+- cmic-012: Urinalysis chart — dark amber urine with yellow foam and 3+ bilirubin (conjugated bilirubinuria)
+- cmic-013: Urinometer calibration bias correction in distilled water
+- cmic-014: Blondheim ammonium sulfate precipitation test distinguishing hemoglobin from myoglobin
+- cmic-015: Urinalysis chart — refractometer SG >1.035 vs strip SG 1.010 from radiographic contrast dye
+- cmic-016: Isosthenuria (fixed SG 1.010) across serial specimens indicating loss of tubular concentrating/diluting ability
+- cmic-017: Protein reagent strip pad principle (protein error of indicators at pH 3.0)
+- cmic-018: Glucose reagent strip pad principle (glucose oxidase-peroxidase double sequential reaction)
+- cmic-019: Ketone nitroprusside pad failing to detect beta-hydroxybutyric acid
+- cmic-020: Negative nitrite pad with Gram-positive cystitis lacking nitrate reductase
