@@ -140,3 +140,23 @@
 - cche-138: Abell-Kendall CDC reference method for total cholesterol
 - cche-139: Postural hemoconcentration (~10%) requiring seated rest before lipid draw
 - cche-140: Familial hypercholesterolemia (LDLR mutation, Type IIa, tendon xanthomas)
+- cche-141: Fredrickson Type I chylomicronemia (LPL or Apo C-II deficiency)
+- cche-142: Fredrickson Type III dysbetalipoproteinemia (Apo E2/E2, beta-VLDL)
+- cche-143: Lipoprotein(a) Apo(a) homology to plasminogen impairing fibrinolysis
+- cche-144: Tangier disease (ABCA1 mutation, near-absent HDL-C, orange tonsils)
+- cche-145: Cardiometabolic table chart (high TG, low HDL-C, IFG = atherogenic dyslipidemia)
+- cche-146: Lipoprotein-X accumulation in cholestatic liver disease
+- cche-147: Immunoglobulins synthesized by plasma cells vs hepatic synthesis of other proteins
+- cche-148: Negative acute-phase reactants (albumin, prealbumin, transferrin)
+- cche-149: Prealbumin (transthyretin) 2-day half-life for short-term nutrition monitoring
+- cche-150: Haptoglobin binding free hemoglobin and dropping in intravascular hemolysis
+- cche-151: Ceruloplasmin deficiency in Wilson disease
+- cche-152: Alpha-1-antitrypsin deficiency (absent alpha-1 band, emphysema/cirrhosis)
+- cche-153: Beta-2-transferrin by IFE to confirm CSF rhinorrhea
+- cche-154: Biuret cupric ion chelation of >=2 peptide bonds at 540 nm
+- cche-155: BCG positive bias with alpha/beta globulins vs BCP specificity for albumin
+- cche-156: Albumin-to-globulin (A/G) ratio calculation
+- cche-157: SPEP at pH 8.6 (net negative charge, albumin fastest to anode)
+- cche-158: SPEP bar chart showing 44% gamma spike requiring IFE
+- cche-159: Polyclonal IgA beta-gamma bridging in hepatic cirrhosis
+- cche-160: Fibrinogen band at beta-gamma junction when plasma used instead of serum

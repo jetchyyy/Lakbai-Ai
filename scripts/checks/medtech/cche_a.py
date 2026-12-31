@@ -112,3 +112,8 @@ def cche_133():
 def cche_134():
     tc, hdl = 242.0, 52.0
     return tc - hdl
+
+
+def cche_156():
+    tp, alb = 8.4, 2.8
+    return alb / (tp - alb)
