@@ -195,3 +195,16 @@
 - claj-193 expert testimony weight factors
 - claj-194 administrative case standard: substantial evidence applied
 - claj-195 burden of proof never shifts
+- claj-196 RTC: penalty above six years
+- claj-197 first-level: negligence damage to property
+- claj-198 Sandiganbayan: salary grade 27 RA 3019, damage above 1M
+- claj-199 Family Court: child victim
+- claj-200 venue: offense committed during a bus trip
+- claj-201 RTC vs MTC: maximum penalty governs not fine
+- claj-202 Sandiganbayan vs RTC: bribery amount not over 1M
+- claj-203 prejudicial question suspends
+- claj-204 complaint vs information
+- claj-205 complaint: who may subscribe
+- claj-206 civil action deemed instituted unless waived, reserved
+- claj-207 control of prosecution
+- claj-208 amendment before plea without leave
