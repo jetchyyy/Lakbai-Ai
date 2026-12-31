@@ -20,3 +20,23 @@
 - micp-b01-018: Long-term viral culture storage (>48-72 h) at -70C rather than -20C
 - micp-b01-019: Chart table identifying Aeromonas hydrophila (beta-hemolytic, TCBS-, CIN bull's-eye, 0% NaCl+)
 - micp-b01-020: Hektoen Enteric agar colony appearance of Shigella (blue-green, no black center) vs E. coli (salmon-pink/orange)
+- micp-b01-021: Mycoplasma hominis fried-egg colonies on SP4 agar, arginine-positive, glucose-negative
+- micp-b01-022: CLSI M100 S. pneumoniae 1-ug oxacillin <=19 mm screen requires quantitative penicillin MIC
+- micp-b01-023: Erysipelothrix rhusiopathiae catalase-negative, H2S+, vancomycin-resistant GPB from fish spine puncture
+- micp-b01-024: Corynebacterium diphtheriae gray-black colonies with brown halos on CTBA/Tinsdale agar
+- micp-b01-025: Brucella slow-growing coccobacilli, rapid urease+, BSL-3 BSC containment
+- micp-b01-026: 150-ug O/129 susceptibility and positive string test separate Vibrio from Aeromonas
+- micp-b01-027: Fusobacterium nucleatum pointed-end GNR, indole+, K/C susceptible, V resistant
+- micp-b01-028: Nitrocefin beta-lactamase QC pair (S. aureus ATCC 29213 + and ATCC 25923 -)
+- micp-b01-029: Mueller-Hinton agar final pH (7.2-7.4) verified at 25C after gelling
+- micp-b01-030: Chilomastix mesnili lemon-shaped cyst with hyaline knob and shepherd's crook fibril
+- micp-b01-031: Plasmodium malariae late recurrence from persistent erythrocytic recrudescence (no hypnozoites)
+- micp-b01-032: Strongyloides stercoralis internal autoinfection driving corticosteroid hyperinfection
+- micp-b01-033: LAMP isothermal amplification (60-65C) using Bst DNA polymerase with strand displacement
+- micp-b01-034: Sheather's sucrose flotation (sp. gr. 1.27) for coccidian oocysts
+- micp-b01-035: Three stool specimens on alternate days over up to 10 days for intermittent protozoan shedding
+- micp-b01-036: Schistosoma japonicum fork-tailed cercariae penetrating intact human skin
+- micp-b01-037: Actinomyces israelii sulfur granules, branching GPB, 1% H2SO4 non-acid-fast, anaerobic
+- micp-b01-038: Francisella tularensis cysteine-requiring BSL-3 coccobacillus growing on BCYE
+- micp-b01-039: Suprapubic bladder aspirate plated with 0.01 mL calibrated loop for low-count sensitivity
+- micp-b01-040: Activated charcoal in BCYE and Regan-Lowe adsorbs toxic fatty acids and free radicals
