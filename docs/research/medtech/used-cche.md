@@ -20,3 +20,23 @@
 - cche-018: Gravimetric pipette calibration with density correction factor
 - cche-019: Automated analyzer cuvette-check (cell-blank) purpose
 - cche-020: Post-lamp-replacement optical check, recalibration, and QC verification
+- cche-021: CLSI C3-A4 CLRW minimum resistivity (>= 10 MOhm-cm at 25 C)
+- cche-022: Sample probe carryover from high-CK specimen to following sample
+- cche-023: Worn sample syringe seal causing erratic negative bias across photometric assays
+- cche-024: Lyophilized QC reconstitution with Class A pipette and gentle swirling
+- cche-025: Lot-to-lot reagent verification with QC and parallel patient samples
+- cche-026: Light-sensitive reagent storage in amber/opaque containers
+- cche-027: High 340 nm reagent blank from premature NADH oxidation
+- cche-028: Prohibition on topping off old reagent bottles with fresh reagent
+- cche-029: Dilution factor calculation (0.25 mL serum + 0.75 mL saline)
+- cche-030: Molarity mass calculation (500 mL of 0.150 M NaCl)
+- cche-031: C1V1=C2V2 dilution from 12.0 M HCl stock
+- cche-032: Beer-Lambert unknown concentration from standard and unknown absorbances
+- cche-033: Glucose mg/dL to mmol/L SI unit conversion
+- cche-034: Normality of 2.5 M H2SO4 solution
+- cche-035: Three-step serial dilution factor calculation
+- cche-036: Ionized calcium mmol/L to mEq/L conversion
+- cche-037: Percent (v/v) ethanol dilution calculation
+- cche-038: Logarithmic decrease of %T with increasing concentration
+- cche-039: Analytical precision vs accuracy (trueness)
+- cche-040: Diagnostic specificity definition (true negatives among disease-free)

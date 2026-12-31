@@ -9,3 +9,50 @@ def cche_008():
 def cche_018():
     mass_g, factor = 0.0982, 1.0033
     return mass_g * factor * 1000.0
+
+
+def cche_029():
+    v_s, v_d, measured = 0.25, 0.75, 165.0
+    return measured * (v_s + v_d) / v_s
+
+
+def cche_030():
+    v_l, m, mw = 0.500, 0.150, 58.44
+    return m * v_l * mw
+
+
+def cche_031():
+    c1, c2, v2 = 12.0, 0.50, 250.0
+    return (c2 * v2) / c1
+
+
+def cche_032():
+    c_std, a_std, a_unk = 150.0, 0.450, 0.600
+    return (a_unk / a_std) * c_std
+
+
+def cche_033():
+    mg_dl, mw = 126.0, 180.16
+    return (mg_dl * 10.0) / mw
+
+
+def cche_034():
+    m, valence = 2.5, 2
+    return m * valence
+
+
+def cche_035():
+    df1 = 2.0
+    df2 = (0.5 + 1.5) / 0.5
+    df3 = (0.5 + 2.0) / 0.5
+    return df1 * df2 * df3
+
+
+def cche_036():
+    mmol_l, valence = 1.20, 2
+    return mmol_l * valence
+
+
+def cche_037():
+    c1, c2, v2 = 70.0, 10.0, 350.0
+    return (c2 * v2) / c1
