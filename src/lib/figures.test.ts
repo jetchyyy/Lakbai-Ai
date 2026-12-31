@@ -8,7 +8,7 @@ import { SAMPLE_FIGURES } from '../components/figures/samples';
 import type { Figure } from '../types/figure';
 import { figureAlt, validateFigure } from './figures';
 
-const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical,pharmacy,civil-service}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech,phle,cse}/parts/*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<{ figure?: Figure }[]>(['../../scripts/civil-pilot/*.json', '../../scripts/{civil,electrical,mechanical,pharmacy,civil-service,criminology}-bank/*/quizzes.json', '../../src/data/mockBoards/{civil,ree,rme,mech,phle,cse,crim}/parts/*.json'], { eager: true, import: 'default' });
 const pilot: Figure[] = Object.values(files).flatMap((items) => items.flatMap((q) => (q.figure ? [q.figure] : [])));
 
 const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView, { figure }));
@@ -26,7 +26,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(25);
+    expect(counts.size).toBe(26);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -120,5 +120,16 @@ describe('figures', () => {
     expect(fraction('K/(s + 1)(s + 2)')).toEqual(['K', '(s + 1)(s + 2)']);
     expect(fraction('(s + 1)/(s + 2)')).toEqual(['s + 1', 's + 2']);
     for (const plain of ['1/s', 'G(s)', '1/(s + 1) + 2']) expect(fraction(plain)).toBeNull();
+  });
+
+  it('never names the answer in the text for a forensic drawing', () => {
+    const answers = /\b(arch|loop|whorl|core|delta|bifurcation|ending|island|enclosure|spur|bridge|primer|powder|case|rim|lands?|grooves?|caliber|twist|pneumograph|galvan\w*|cardio\w*)\b/i;
+    for (const f of SAMPLE_FIGURES) if (f.type === 'forensic') expect(figureAlt(f).replace('with a groove in front of it', '')).not.toMatch(answers);
+  });
+
+  it('rejects forensic marks that a pattern does not have', () => {
+    expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'plain-arch', marks: [{ at: 'delta', label: 'A' }] } })).not.toEqual([]);
+    expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'loop', marks: [{ at: 'delta', n: 2, label: 'A' }] } })).not.toEqual([]);
+    expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'plain-whorl', opens: 'left' } })).not.toEqual([]);
   });
 });

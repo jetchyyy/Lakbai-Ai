@@ -5,6 +5,7 @@ import { drawChart } from './Chart';
 import { drawCircuit } from './Circuit';
 import { drawConnection } from './Connection';
 import { drawCycle } from './Cycle';
+import { drawForensic } from './Forensic';
 import { drawFrame } from './Frame';
 import { drawHydraulic } from './Hydraulic';
 import { drawLadder } from './Ladder';
@@ -53,6 +54,7 @@ export function draw(s: Sheet, f: Figure) {
     case 'pattern': return drawPattern(s, f);
     case 'road': return drawRoad(s, f);
     case 'signal': return drawSignal(s, f);
+    case 'forensic': return drawForensic(s, f);
     case 'picture': return; // an <img>, see FigureView
   }
 }

@@ -53,6 +53,7 @@ FIGURES = {
     'prescription',
     'chart', 'pattern',
     'road', 'signal',
+    'forensic',
 }
 
 

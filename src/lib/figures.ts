@@ -1,4 +1,4 @@
-import type { ChartFigure, RoadArm, RoadFigure, SignalFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
+import type { ForensicFigure, RidgeDetail, ChartFigure, RoadArm, RoadFigure, SignalFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
 
 
 /** Arms that exist in each layout. */
@@ -235,6 +235,8 @@ function describe(f: Figure): string {
       return roadText(f);
     case 'signal':
       return signalText(f);
+    case 'forensic':
+      return forensicText(f);
   }
 }
 
@@ -265,6 +267,48 @@ function signalText(f: SignalFigure): string {
   if (s.kind === 'light') return `Vertical traffic light with the ${s.color} lamp lit${s.arrow ? ` as a ${s.arrow === 'up' ? 'straight-ahead' : s.arrow} arrow` : ''}${s.flashing ? ', flashing' : ''}`;
   if (s.kind === 'lane') return s.mark === 'red-x' ? 'Overhead lane signal showing a red cross' : 'Overhead lane signal showing a green arrow pointing down';
   return `Rear view of a car with the driver's left arm ${s.pose === 'left' ? 'stretched straight out of the window' : s.pose === 'right' ? 'out of the window, forearm bent upward' : 'out of the window, forearm pointing down'}`;
+}
+
+/** Describes what is seen without naming the pattern, detail or part being asked about. */
+const PRINT_TEXT = {
+  'plain-arch': 'ridges enter on one side, rise gently in the middle and leave on the other side',
+  'tented-arch': 'ridges cross from side to side, with a sharp upright rise in the middle above one point where ridges part',
+  loop: 'ridges enter on one side, turn back around one center and leave on the same side, with one point where ridges part',
+  'plain-whorl': 'ridges circle fully around one center, between two points where ridges part at about the same level',
+  'central-pocket': 'a small circling center inside ridges that turn back, with two points where ridges part, one much closer to the center',
+  'double-loop': 'two separate groups of ridges curl around each other in an S shape, with two points where ridges part',
+} as const;
+const RIDGE_TEXT: Record<RidgeDetail, string> = {
+  ending: 'a ridge that stops',
+  bifurcation: 'one ridge that becomes two',
+  dot: 'a tiny round mark between ridges',
+  'short-ridge': 'a very short separate line between ridges',
+  enclosure: 'a ridge that splits and joins again around a small space',
+  spur: 'a small branch leaving a ridge',
+  bridge: 'a short line joining two ridges',
+};
+const CARTRIDGE_SPOT = { bullet: 'the pointed front piece', case: 'the outer shell', powder: 'the grains inside', primer: 'the small cup at the center of the back end', rim: 'the edge at the back end' } as const;
+const BARREL_SPOT = { land: 'a raised part of the bore', groove: 'a cut-back part of the bore', 'land-diameter': 'the distance across the bore between opposite raised parts', 'groove-diameter': 'the distance across the bore between opposite cut-back parts' } as const;
+const BULLET_SPOT = { 'land-mark': 'one of the wide dark slanted marks', 'groove-mark': 'the area between two dark marks', base: 'the flat bottom end', nose: 'the rounded top end' } as const;
+const TRACE_TEXT = { breathing: 'slow, even up-and-down waves', skin: 'one smooth line', cardio: 'small quick beats' } as const;
+
+function forensicText(f: ForensicFigure): string {
+  const s = f.shown;
+  const marked = (label: string, what: string) => `${label} marks ${what}`;
+  switch (s.kind) {
+    case 'fingerprint':
+      return list([`Fingerprint: ${PRINT_TEXT[s.pattern]}${s.pattern === 'loop' ? ` (${s.opens ?? 'left'} side of the picture)` : ''}`, ...(s.marks ?? []).map((m) => marked(m.label, m.at === 'core' ? 'the center of the turning ridges' : 'a point where ridges part'))]);
+    case 'ridges':
+      return list(['Close-up of friction ridges', ...s.details.map((d) => `panel ${d.label} circles ${RIDGE_TEXT[d.detail]}`)]);
+    case 'cartridge':
+      return list([`Cartridge cut open along its length, its back edge ${s.rim === 'rimmed' ? 'wider than the shell' : 'level with the shell, with a groove in front of it'}`, ...s.marks.map((m) => marked(m.label, CARTRIDGE_SPOT[m.part]))]);
+    case 'barrel':
+      return list([`Barrel seen from the muzzle with ${s.lands} raised and ${s.lands} cut-back parts`, ...s.marks.map((m) => marked(m.label, BARREL_SPOT[m.part]))]);
+    case 'bullet':
+      return list([`Fired bullet standing on its base, with marks that lean to the ${s.twist} going up`, ...(s.marks ?? []).map((m) => marked(m.label, BULLET_SPOT[m.part]))]);
+    case 'polygraph':
+      return list(['Chart with tracings over time', ...s.channels.map((c) => `tracing ${c.label}: ${TRACE_TEXT[c.trace]}`), ...s.questions.map((q) => `after question ${q.label}: ${q.reacts ? 'all tracings change clearly' : 'no clear change'}`)]);
+  }
 }
 
 function chartText(f: ChartFigure): string {
@@ -896,6 +940,48 @@ function check(f: Figure): string[] {
       if (s.kind === 'light') need(['red', 'yellow', 'green'].includes(s.color) && (s.arrow === undefined || ['left', 'right', 'up'].includes(s.arrow)), 'unknown light');
       else if (s.kind === 'lane') need(s.mark === 'red-x' || s.mark === 'green-arrow', 'unknown lane mark');
       else need(s.kind === 'hand' && ['left', 'right', 'stop'].includes(s.pose), 'unknown hand signal');
+      break;
+    }
+    case 'forensic': {
+      const s = f.shown;
+      if (!s) { need(false, 'nothing is shown'); break; }
+      const letters = (marks: { label: string }[]) => {
+        need(marks.every((m) => /^[A-Z]$/.test(m.label)), 'labels must be single capital letters');
+        need(new Set(marks.map((m) => m.label)).size === marks.length, 'labels must differ');
+      };
+      const oneEach = (keys: string[]) => need(new Set(keys).size === keys.length, 'the same part is marked twice');
+      if (s.kind === 'fingerprint') {
+        need(s.pattern in PRINT_TEXT, 'unknown print pattern');
+        need(s.opens === undefined || ((s.opens === 'left' || s.opens === 'right') && s.pattern === 'loop'), 'opens is left or right, for loops only');
+        const poles = { 'plain-arch': [0, 0], 'tented-arch': [1, 1], loop: [1, 1], 'plain-whorl': [2, 2], 'central-pocket': [2, 2], 'double-loop': [2, 2] }[s.pattern] ?? [0, 0];
+        need((s.marks ?? []).every((m) => (m.at === 'core' || m.at === 'delta') && (m.n ?? 1) <= poles[m.at === 'core' ? 0 : 1]), 'this pattern has no such core or delta');
+        letters(s.marks ?? []);
+        oneEach((s.marks ?? []).map((m) => `${m.at}${m.n ?? 1}`));
+      } else if (s.kind === 'ridges') {
+        need(Array.isArray(s.details) && s.details.length >= 1 && s.details.length <= 4, 'ridges needs 1 to 4 details');
+        need((s.details ?? []).every((d) => d.detail in RIDGE_TEXT), 'unknown ridge detail');
+        letters(s.details ?? []);
+      } else if (s.kind === 'cartridge') {
+        need(s.rim === 'rimless' || s.rim === 'rimmed', 'unknown rim');
+        need((s.marks ?? []).every((m) => m.part in CARTRIDGE_SPOT), 'unknown cartridge part');
+        letters(s.marks ?? []);
+        oneEach((s.marks ?? []).map((m) => m.part));
+      } else if (s.kind === 'barrel') {
+        need([4, 6, 8].includes(s.lands), 'lands must be 4, 6 or 8');
+        need((s.marks ?? []).every((m) => m.part in BARREL_SPOT), 'unknown barrel part');
+        letters(s.marks ?? []);
+        oneEach((s.marks ?? []).map((m) => m.part));
+      } else if (s.kind === 'bullet') {
+        need(s.twist === 'left' || s.twist === 'right', 'unknown twist');
+        need((s.marks ?? []).every((m) => m.part in BULLET_SPOT), 'unknown bullet part');
+        letters(s.marks ?? []);
+        oneEach((s.marks ?? []).map((m) => m.part));
+      } else if (s.kind === 'polygraph') {
+        need(Array.isArray(s.channels) && s.channels.length >= 1 && s.channels.length <= 3 && s.channels.every((c) => c.trace in TRACE_TEXT), 'polygraph needs 1 to 3 known channels');
+        letters(s.channels ?? []);
+        oneEach((s.channels ?? []).map((c) => c.trace));
+        need(Array.isArray(s.questions) && s.questions.length >= 1 && s.questions.length <= 5 && s.questions.every((q) => /^.{1,4}$/.test(q.label)), 'polygraph needs 1 to 5 questions with short labels');
+      } else need(false, 'unknown forensic drawing');
       break;
     }
     default:

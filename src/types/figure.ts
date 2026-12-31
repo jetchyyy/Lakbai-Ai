@@ -395,10 +395,30 @@ export interface SignalFigure extends FigureBase {
     | { kind: 'hand'; pose: 'left' | 'right' | 'stop' };
 }
 
+/** A friction ridge detail (Galton detail). `short-ridge` is also called an island. */
+export type RidgeDetail = 'ending' | 'bifurcation' | 'dot' | 'short-ridge' | 'enclosure' | 'spur' | 'bridge';
+/** Forensic science drawings (Criminology). Labels are single capital letters named in the question; never the answer. */
+export interface ForensicFigure extends FigureBase {
+  type: 'forensic';
+  shown:
+    /** `opens` is the side of the picture a loop's ridges enter and leave by (default left); say which hand in the question. `n: 2` picks the second core or delta. */
+    | { kind: 'fingerprint'; pattern: 'plain-arch' | 'tented-arch' | 'loop' | 'plain-whorl' | 'central-pocket' | 'double-loop'; opens?: 'left' | 'right'; marks?: { at: 'core' | 'delta'; n?: 1 | 2; label: string }[] }
+    /** One to four panels, each with one circled detail. */
+    | { kind: 'ridges'; details: { detail: RidgeDetail; label: string }[] }
+    /** A centerfire cartridge cut open. */
+    | { kind: 'cartridge'; rim: 'rimless' | 'rimmed'; marks: { part: 'bullet' | 'case' | 'powder' | 'primer' | 'rim'; label: string }[] }
+    /** A rifled bore from the muzzle. An even number of lands, so opposite ones face each other. */
+    | { kind: 'barrel'; lands: 4 | 6 | 8; marks: { part: 'land' | 'groove' | 'land-diameter' | 'groove-diameter'; label: string }[] }
+    /** A fired bullet, nose up; the rifling marks lean to the side of the twist. */
+    | { kind: 'bullet'; twist: 'left' | 'right'; marks?: { part: 'land-mark' | 'groove-mark' | 'base' | 'nose'; label: string }[] }
+    /** Chart tracings; `reacts` draws a clear reaction after that question on every channel. */
+    | { kind: 'polygraph'; channels: { trace: 'breathing' | 'skin' | 'cardio'; label: string }[]; questions: { label: string; reacts?: boolean }[] };
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
   | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
   | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure
-  | ChartFigure | PatternFigure | RoadFigure | SignalFigure;
+  | ChartFigure | PatternFigure | RoadFigure | SignalFigure | ForensicFigure;
 export type FigureType = Figure['type'];

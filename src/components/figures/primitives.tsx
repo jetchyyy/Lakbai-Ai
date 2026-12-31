@@ -34,7 +34,7 @@ export const mid = (a: Pt, b: Pt): Pt => pt((a.x + b.x) / 2, (a.y + b.y) / 2);
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /** A number as a person would write it. */
 export const num = (v: number) => String(Number(v.toFixed(3)));
-const r = (v: number) => Math.round(v * 10) / 10;
+export const r = (v: number) => Math.round(v * 10) / 10;
 const xy = (p: Pt) => `${r(p.x)},${r(p.y)}`;
 
 export const textWidth = (text: string, size: number) =>
