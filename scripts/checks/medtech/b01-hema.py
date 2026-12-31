@@ -35,3 +35,13 @@ def hema_b01_060():
 def hema_b01_064():
     inr, mnpt, isi = 3.375, 12.0, 1.50
     return mnpt * (inr ** (1 / isi))
+
+
+def hema_b01_081():
+    pct_fetal, maternal_vol = 0.90, 5000
+    return (pct_fetal / 100) * maternal_vol
+
+
+def hema_b01_099():
+    sens, spec = 0.90, 0.80
+    return (1 - sens) / spec

@@ -80,3 +80,23 @@
 - hema-b01-078: Splenic macrophage pitting of Heinz bodies forming bite cells in G6PD deficiency
 - hema-b01-079: Cephalic vein lateral (thumb-side) antecubital anatomy as second choice
 - hema-b01-080: Leak-proof biohazard bag with separate outer requisition pouch for specimen transport
+- hema-b01-081: Calculation — Fetal-maternal hemorrhage whole blood volume from Kleihauer-Betke %
+- hema-b01-082: Analyzer background check failure (>0.1 x 10^9/L WBC) requiring aperture clean/diluent flush
+- hema-b01-083: Chart figure — Hemoglobin H disease (--/-alpha, 12% Hb H, golf-ball inclusions)
+- hema-b01-084: Sodium metabisulfite reducing agent deoxygenating Hb S to induce sickling
+- hema-b01-085: Tissue macrophages presenting exogenous antigens via MHC Class II to CD4+ T cells
+- hema-b01-086: HSC self-renewal and asymmetric division maintaining lifelong stem cell pool
+- hema-b01-087: Uniformly low WBC/RBC/Hb/PLT from short-sample aspiration or partial probe clog
+- hema-b01-088: Spun microhematocrit 2-3% higher than automated Hct in sickle cell disease due to trapped plasma
+- hema-b01-089: Manual eosinophil count diluent (propylene glycol/Na2CO3 lysis, phloxine B stain)
+- hema-b01-090: Reading spun microhematocrit at top of packed RBC layer excluding buffy coat
+- hema-b01-091: Tissue factor (Factor III) as extravascular membrane glycoprotein not soluble in plasma
+- hema-b01-092: Bone marrow stromal niche anchoring HSCs and secreting paracrine cytokines
+- hema-b01-093: Critical value escalation to covering physician or charge nurse when ordering MD unreachable
+- hema-b01-094: 200-cell manual differential in marked leukocytosis (140 x 10^9/L) to reduce sampling variance
+- hema-b01-095: Sezary syndrome (erythroderma, cerebriform nuclei, CD4+ CD7- CD26- T cells)
+- hema-b01-096: May-Hegglin anomaly (MYH9 giant platelets + Dohle-like inclusions) misdiagnosed as refractory ITP
+- hema-b01-097: Parvovirus B19 transient aplastic crisis in hereditary spherocytosis (reticulocytopenia, giant pronormoblasts)
+- hema-b01-098: Alpha-2-antiplasmin deficiency (delayed bleeding, normal PT/aPTT/FXIII, shortened euglobulin lysis)
+- hema-b01-099: Calculation — Negative likelihood ratio (LR-) from sensitivity and specificity
+- hema-b01-100: Three-level daily hematology QC verifying precision/bias across clinical decision thresholds
