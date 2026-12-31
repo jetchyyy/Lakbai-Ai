@@ -20,3 +20,23 @@
 - hema-b01-018: Aperture impedance coincidence error (simultaneous cells counted as one larger pulse)
 - hema-b01-019: Multiple myeloma (lytic bone lesions, IgG/IgA M-protein, Mott cells) vs Waldenstrom macroglobulinemia
 - hema-b01-020: Romanowsky stain cationic thiazine dyes (methylene blue/azure B) binding acidic DNA/RNA
+- hema-b01-021: Calculation — Manual CSF WBC count in Neubauer hemacytometer (undiluted, 18 mm2)
+- hema-b01-022: Lot-to-lot reagent crossover verification using parallel patient specimens
+- hema-b01-023: Sudan Black B (SBB) cytochemical stain stability on aged unfixed myeloid smears
+- hema-b01-024: Betke alkali denaturation test principle (Hb F resists strong alkali)
+- hema-b01-025: EDTA-induced platelet satellitism resolved by sodium citrate redraw (x 1.1)
+- hema-b01-026: CLSI GP41 syringe-to-evacuated-tube transfer order via transfer device
+- hema-b01-027: Alpha-granule secretion releasing PF4 and exposing surface P-selectin (CD62P)
+- hema-b01-028: Thrombin time (TT) principle measuring fibrinogen-to-fibrin conversion
+- hema-b01-029: Congenital afibrinogenemia (infinite PT/aPTT/TT, undetectable Clauss fibrinogen, cryoprecipitate)
+- hema-b01-030: Reticulocyte stage retaining residual rRNA/mitochondria after nuclear extrusion
+- hema-b01-031: Sodium lauryl sulfate (SLS)-hemoglobin method eliminating toxic cyanide waste
+- hema-b01-032: Ionized calcium (Factor IV) bridging Gla domains to platelet phosphatidylserine
+- hema-b01-033: Open canalicular system (OCS) as conduit for platelet granule secretion
+- hema-b01-034: Eosinophil kinetics (brief blood transit, prolonged mucosal tissue survival via IL-5)
+- hema-b01-035: Microscopy figure — Elliptocyte in hereditary elliptocytosis (spectrin/protein 4.1R defect)
+- hema-b01-036: Hypersplenism platelet sequestration despite normal/increased marrow megakaryocytes
+- hema-b01-037: FLAER flow cytometry on granulocytes/monocytes preferred in recently transfused PNH
+- hema-b01-038: Endothelial prostacyclin (PGI2) elevating platelet cAMP to inhibit aggregation
+- hema-b01-039: Calculation — Chang's percent correction for 1:1 aPTT mixing study
+- hema-b01-040: Calculation — Positive likelihood ratio (LR+) from sensitivity and specificity
