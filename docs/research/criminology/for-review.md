@@ -36,3 +36,31 @@ Open points on 2026-12-31. Items avoid them unless noted. A licensed reader shou
 6. **Reproductions** used for the Rule on Cybercrime Warrants and the Notarial Rules.
 7. **Not confirmed:** RA 10586 alcohol levels (IRR not opened), LTO student-permit age and validity rules, amendments after 2021 to the AMLA (none found, pending bills exist), any amendment to the environmental procedure rules (SC committee drafting one).
 8. **Chain of custody:** doctrine checked through NISPEROS (2022). Later decisions were not surveyed.
+
+## FSCI
+
+Open points on 2026-12-31 for `fsci-a`. A licensed examiner should settle these.
+
+### Where Philippine reviewers may differ from the source used
+
+1. **Marking fired bullets and cases.** Local practice and many reviewers mark the bullet at the base or nose and the case near the mouth. The FBI Handbook and FM 3-19.13 say not to mark them. fsci-196 names the FBI Handbook; no item asks for a marking spot on a bullet or case.
+2. **Radial and ulnar on the card.** Items state the hand and use the FBI rule. Some reviewers describe the slope "/" or "\" without the hand.
+3. **Tented arch types and rules of thumb for core and delta** follow the FBI book (angle of 90° or less, upthrust of 45° or more).
+4. **Principles of fingerprinting** are often listed with "infallibility". Items do not claim it.
+5. **Polygraph phases** are counted as three here (pretest, testing, post-test); reviewers count four or five. No item asks for the number. "Galvanograph" and "galvanometer" both appear locally for the skin channel; fsci-133 uses "Galvanometer" only as a wrong option.
+6. **Polygraph chart marks** (X, XX, +, −, stimulus lines) were not confirmed from an opened standard (polygraph.org.uk and the DoDPI handbook not read). No item tests a symbol.
+7. **Kinds of forgery** ("simple or spurious, simulated, traced") : only simulation and tracing were read (FM). No item tests "spurious forgery".
+8. **Branches of ballistics** include "transitional" in some lists and not in others. No item asks how many there are.
+9. **Photography:** "four Cs", view names (long/mid/close) and f-number trivia vary; items use overall, medium, close-up (FM).
+
+### Weak or secondary sources
+
+- Physics and equipment facts (stops, filters, aberrations, guide number, focal length, image sensor, SLR, visible spectrum) and the branches of ballistics rest on Wikipedia or general physics.
+- BSP files were read from web.archive.org copies (bsp.gov.ph refused). They are from 2010 and April 2022; check current features, the enhanced series and the December 2024 polymer 50, 100 and 500 (not tested).
+- The DNA Rule was read from two reproductions.
+- FM 3-19.13 is a 2005 manual: its film-over-digital advice is dated. Items that use it (film speed, 2 mm per foot, 25 signature repetitions) name film or the Army guide where it matters.
+- NIJ training pages are marked archived.
+
+### Least sure
+
+- fsci-044 (visible range, general physics), fsci-063 and fsci-115 (US Army numbers), fsci-076 (surveillance advice), fsci-147 (postponing for illness is standard practice, not read in a named standard), fsci-187 (area A and B wording on the drawing).
