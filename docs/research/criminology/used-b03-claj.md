@@ -80,3 +80,23 @@
 - claj-b03-078: school authorities who allow hazing liable as accomplices
 - claj-b03-079: fugitives from justice held in city or district jails
 - claj-b03-080: BP 22: no reservation of separate civil action
+- claj-b03-081: crime punishable by reclusion temporal prescribes in 20 years
+- claj-b03-082: extraterritorial application: Philippine airship
+- claj-b03-083: unnecessary severity in executing a valid search warrant
+- claj-b03-084: notification duty after ATC-authorized custody
+- claj-b03-085: evidence considered only for the offered purpose
+- claj-b03-086: conditional examination of a sick defense witness
+- claj-b03-087: trafficked person not penalized for acts ordered by trafficker
+- claj-b03-088: viewing a large machine is object evidence
+- claj-b03-089: continuing offense of rebellion justifies warrantless arrest
+- claj-b03-090: truth as defense for imputation about public employee's duties
+- claj-b03-091: trafficking prescription period for ordinary case
+- claj-b03-092: equal protection: higher fine for non-residents not substantial distinction
+- claj-b03-093: private harborer of a known habitual offender is accessory
+- claj-b03-094: forced signing of public deed is robbery
+- claj-b03-095: waiver of illegal arrest does not waive exclusion of seized evidence
+- claj-b03-096: impersonating the husband: rape by fraudulent machination
+- claj-b03-097: conditional grave threat: degree depends on attaining the purpose
+- claj-b03-098: searching papers after being invited in: violation of domicile
+- claj-b03-099: editor's liability for defamatory article
+- claj-b03-100: appeal from RTC original jurisdiction to CA by notice of appeal
