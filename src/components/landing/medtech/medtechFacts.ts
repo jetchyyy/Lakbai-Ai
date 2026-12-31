@@ -1,20 +1,21 @@
-import type { PaperFact } from '../engineering/papers';
+import { paperFacts, type PaperFact } from '../engineering/papers';
+import { ALL_TRACKS } from '../../../lib/tracks';
 
 /**
  * Official MTLE subjects, items, hours, weights, dates and pass rule: docs/research/medtech/overview.md
  * (PRB of Medical Technology Res. No. 13 s. 2023, 2026 Programs, PRC 2027 schedule, RA 5527 Sec. 19 & 21).
  */
-export const MEDTECH_FACTS: PaperFact[] = [
-  { code: 'CCHE', name: 'Clinical Chemistry', weight: 20, items: 100, hours: 2, when: 'Day 1 · 8:00–10:00' },
-  { code: 'MICP', name: 'Microbiology and Parasitology', weight: 20, items: 100, hours: 2, when: 'Day 1 · 11:00–1:00' },
-  { code: 'CMIC', name: 'Clinical Microscopy', weight: 10, items: 100, hours: 2, when: 'Day 1 · 2:00–4:00' },
-  { code: 'HEMA', name: 'Hematology', weight: 20, items: 100, hours: 2, when: 'Day 2 · 8:00–10:00' },
-  { code: 'BBSR', name: 'Blood Banking and Serology', weight: 20, items: 100, hours: 2, when: 'Day 2 · 11:00–1:00' },
-  { code: 'HIST', name: 'Histopathologic Techniques, Medical Technology Laws and Ethics', weight: 10, items: 100, hours: 2, when: 'Day 2 · 2:00–4:00' },
-];
+export const MEDTECH_FACTS: PaperFact[] = paperFacts('mtle', [
+  { code: 'CCHE', name: 'Clinical Chemistry', when: 'Day 1 · 8:00–10:00' },
+  { code: 'MICP', name: 'Microbiology and Parasitology', when: 'Day 1 · 11:00–1:00' },
+  { code: 'CMIC', name: 'Clinical Microscopy', when: 'Day 1 · 2:00–4:00' },
+  { code: 'HEMA', name: 'Hematology', when: 'Day 2 · 8:00–10:00' },
+  { code: 'BBSR', name: 'Blood Banking and Serology', when: 'Day 2 · 11:00–1:00' },
+  { code: 'HIST', name: 'Histopathologic Techniques, Medical Technology Laws and Ethics', when: 'Day 2 · 2:00–4:00' },
+]);
 
 /** RA 5527 Sec. 19 & Sec. 21 (as amended by PD 498). */
-export const MEDTECH_PASSING = { average: 75, floor: 50, mltFloor: 70, weightBar: 60 } as const;
+export const MEDTECH_PASSING = { average: ALL_TRACKS.mtle.mock.passing, floor: ALL_TRACKS.mtle.mock.minPaper!, mltFloor: 70, weightBar: 60 } as const;
 
 export const MEDTECH_DATES = {
   exam: '7-8 August 2027',

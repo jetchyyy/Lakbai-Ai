@@ -249,6 +249,9 @@ export const LICENSES: License[] = [
     blurb: 'A Medical Technologist Licensure Exam reviewer is on the way. Join the waitlist and be first in when it opens.',
     facts: ['All six MTLE subjects', 'Try the free "Will I pass?" calculator', 'Coming soon'],
     waitlist: 'mtle',
+    flag: 'medtech',
+    openBlurb: 'Board-style practice, flashcards, study games and 2-day mock boards for all six MTLE subjects.',
+    openFacts: ['All six MTLE subjects', 'Built on the Board of Medical Technology Enhanced TOS', 'Mock boards scored by the RA 5527 rule'],
   },
   {
     id: 'drivers-license',

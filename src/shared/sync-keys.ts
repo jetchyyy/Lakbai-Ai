@@ -31,6 +31,7 @@ export const SYNCED_KEYS = [
   'cpa-cse-mock-boards',
   'cpa-pmle-mock-boards',
   'cpa-crim-mock-boards',
+  'cpa-mtle-mock-boards',
   'cpa-study-plan',
   'cpa-study-plan-others',
   'cpa-study-plan-done',
@@ -63,8 +64,8 @@ export const DL_LEVELS = ['nonpro', 'pro'] as const;
 export type DlLevel = (typeof DL_LEVELS)[number];
 /** LET Secondary majors (8 specialization codes). Elementary takers have `letMajor: null`. */
 export const LET_MAJORS = ['LENG', 'LFIL', 'LMAT', 'LSCI', 'LSOC', 'LVAL', 'LPED', 'LCAR', 'LAFA', 'LHE', 'LIA', 'LICT', 'LTVT'] as const;
-/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the Psychometricians exam (PmLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical), the Civil Service Exam, the Criminologist exam (CLE), or the LTO Driver's License exam. */
-export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'pmle', 'let', 'civil', 'ree', 'rme', 'mech', 'cse', 'crim', 'dl'] as const;
+/** What the user reviews for: the CPA board exam, a technician certification, the Nursing board exam (NLE), the US NCLEX-RN, the Pharmacist Licensure Exam (PhLE), the Psychometricians exam (PmLE), the Medical Technologist exam (MTLE), the LET, or an engineering exam (Civil, Electrical, Master Electrician, Mechanical), the Civil Service Exam, the Criminologist exam (CLE), or the LTO Driver's License exam. */
+export const TRACKS = ['cpa', 'ctt', 'ctb', 'cb', 'cat', 'nle', 'nclex', 'phle', 'pmle', 'mtle', 'let', 'civil', 'ree', 'rme', 'mech', 'cse', 'crim', 'dl'] as const;
 export type TrackId = (typeof TRACKS)[number];
 /** Nursing licenses (NLE in the Philippines, NCLEX-RN in the US): no legacy CPA XP, nursing ranks and games. */
 export const NURSING_TRACKS: readonly TrackId[] = ['nle', 'nclex'];
@@ -75,8 +76,11 @@ export const isPharmacyTrack = (id: string | null | undefined): boolean => (PHAR
 /** Psychology license (PmLE): no legacy CPA XP, psychometrician ranks. */
 export const PSYCHOLOGY_TRACKS: readonly TrackId[] = ['pmle'];
 export const isPsychologyTrack = (id: string | null | undefined): boolean => (PSYCHOLOGY_TRACKS as readonly string[]).includes(id ?? '');
-/** Healthcare licenses (Nursing, Pharmacy and Psychology). */
-export const isHealthcareTrack = (id: string | null | undefined): boolean => isNursingTrack(id) || isPharmacyTrack(id) || isPsychologyTrack(id);
+/** Medical Technology license (MTLE): no legacy CPA XP, medtech ranks. */
+export const MEDTECH_TRACKS: readonly TrackId[] = ['mtle'];
+export const isMedtechTrack = (id: string | null | undefined): boolean => (MEDTECH_TRACKS as readonly string[]).includes(id ?? '');
+/** Healthcare licenses (Nursing, Pharmacy, Psychology and Medical Technology). */
+export const isHealthcareTrack = (id: string | null | undefined): boolean => isNursingTrack(id) || isPharmacyTrack(id) || isPsychologyTrack(id) || isMedtechTrack(id);
 /** Teaching licenses (LET): no legacy CPA XP. */
 export const TEACHING_TRACKS: readonly TrackId[] = ['let'];
 export const isTeachingTrack = (id: string | null | undefined): boolean => (TEACHING_TRACKS as readonly string[]).includes(id ?? '');
@@ -142,6 +146,8 @@ export interface Features {
   driversLicense?: boolean;
   /** The Criminology (CLE) track: flag on, early access, or staff. */
   criminology?: boolean;
+  /** The Medical Technology (MTLE) track: flag on, early access, or staff. */
+  medtech?: boolean;
   /** Ask Ody is switched on (it still needs Pro; see /api/ai/status). */
   aiTutor?: boolean;
   /** Chat with Ody is switched on (it still needs Pro). */
@@ -279,4 +285,10 @@ export interface AdminDriversLicenseAccessBody {
 export interface AdminCriminologyAccessBody {
   criminology: boolean;
   switchToCriminology?: boolean;
+}
+
+/** POST /api/admin/users/:id/medtech-access */
+export interface AdminMedtechAccessBody {
+  medtech: boolean;
+  switchToMedtech?: boolean;
 }

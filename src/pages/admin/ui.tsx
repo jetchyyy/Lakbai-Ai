@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { useSession } from '../../lib/auth';
 import { InlineLoader } from '../../components/common/Loader';
-import { isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack } from '../../shared/sync-keys';
+import { isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isMedtechTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack } from '../../shared/sync-keys';
 
 /** Shared bits for the admin pages. */
 
@@ -68,6 +68,7 @@ export const TRACK_SHORT: Record<string, string> = {
   mech: 'MELE',
   phle: 'PhLE',
   pmle: 'PmLE',
+  mtle: 'MTLE',
   crim: 'CLE',
   cse: 'CSE',
   dl: 'LTO Exam',
@@ -79,6 +80,7 @@ export const statusLabel = (status: string | null | undefined, track?: string | 
     if (isEngineeringTrack(track)) return 'Engineering student';
     if (isPharmacyTrack(track)) return 'Pharmacy student';
     if (isPsychologyTrack(track)) return 'Psychology student';
+    if (isMedtechTrack(track)) return 'MedTech student';
     if (isCriminologyTrack(track)) return 'Criminology student';
     if (isGovernmentTrack(track)) return 'College student';
     if (isDrivingTrack(track)) return 'Student';

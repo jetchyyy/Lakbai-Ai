@@ -248,6 +248,25 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { DEVP: 20, ABNP: 20, IOPS: 20, PSAS: 40 },
     },
   },
+  // Items, times, weights and pass rule: docs/research/medtech/overview.md (RA 5527 Sec. 19; PRC Res. No. 1809-2024 allows non-programmable scientific calculators).
+  mtle: {
+    id: 'mtle',
+    name: 'Medical Technologist Licensure Exam',
+    short: 'MTLE',
+    issuer: 'PRC Board of Medical Technology',
+    subjects: ['CCHE', 'MICP', 'CMIC', 'HEMA', 'BBSR', 'HIST'],
+    calculator: 'scientific',
+    splitsQuestionTypes: false,
+    mock: {
+      items: 100,
+      minutes: 120,
+      paperMinutes: { CCHE: 120, MICP: 120, CMIC: 120, HEMA: 120, BBSR: 120, HIST: 120 },
+      passing: 75,
+      minPaper: 50,
+      papers: { CCHE: 100, MICP: 100, CMIC: 100, HEMA: 100, BBSR: 100, HIST: 100 },
+      weights: { CCHE: 20, MICP: 20, CMIC: 10, HEMA: 20, BBSR: 20, HIST: 10 },
+    },
+  },
   // Items, times, weights and pass rule: docs/research/criminology/overview.md (IRR of RA 11131, Sec. 17). No calculators on exam day.
   crim: {
     id: 'crim',
@@ -293,7 +312,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician', crim: 'criminology', dl: 'driversLicense' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician', mtle: 'medtech', crim: 'criminology', dl: 'driversLicense' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

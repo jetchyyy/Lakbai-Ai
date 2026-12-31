@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
 import { hasMockBoards } from './mockNav';
-import { LET_MAJORS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
+import { LET_MAJORS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isMedtechTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -296,6 +296,38 @@ describe('crim (Criminologist Licensure Exam) track', () => {
     expect(tracksFor({ nursing: true, psychometrician: true }).some((t) => t.id === 'crim')).toBe(false);
     expect(tracksFor({ nursing: false, criminology: true }).some((t) => t.id === 'crim')).toBe(shipped);
     expect(trackOf('crim').id).toBe(shipped ? 'crim' : 'cpa');
+  });
+});
+
+describe('mtle (Medical Technologist Licensure Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['cche', 'micp', 'cmic', 'hema', 'bbsr', 'hist'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the six subjects, scientific calculator, weights and pass rule', () => {
+    const t = ALL_TRACKS.mtle;
+    expect([t.name, t.short, t.issuer, t.calculator, t.splitsQuestionTypes]).toEqual([
+      'Medical Technologist Licensure Exam', 'MTLE', 'PRC Board of Medical Technology', 'scientific', false,
+    ]);
+    expect(t.mock).toMatchObject({
+      items: 100,
+      minutes: 120,
+      papers: { CCHE: 100, MICP: 100, CMIC: 100, HEMA: 100, BBSR: 100, HIST: 100 },
+      weights: { CCHE: 20, MICP: 20, CMIC: 10, HEMA: 20, BBSR: 20, HIST: 10 },
+      passing: 75,
+      minPaper: 50,
+    });
+    expect(isMedtechTrack('mtle')).toBe(true);
+    expect(isNonAccountingTrack('mtle')).toBe(true);
+    expect(isHealthcareTrack('mtle')).toBe(true);
+    expect(hasMockBoards('mtle')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('mtle');
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'mtle')).toBe(false);
+    expect(tracksFor({ nursing: true, psychometrician: true }).some((t) => t.id === 'mtle')).toBe(false);
+    expect(tracksFor({ nursing: false, medtech: true }).some((t) => t.id === 'mtle')).toBe(shipped);
+    expect(trackOf('mtle').id).toBe(shipped ? 'mtle' : 'cpa');
   });
 });
 

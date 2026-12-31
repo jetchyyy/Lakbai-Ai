@@ -10,7 +10,7 @@ import { ALL_TRACKS } from './tracks';
 export const TWO_DAY_BOARD_COUNT = 3;
 export const TWO_DAY_FREE_BOARDS = 1;
 
-export type TwoDayBoardId = 'phle' | 'pmle' | 'crim';
+export type TwoDayBoardId = 'phle' | 'pmle' | 'crim' | 'mtle';
 
 interface TwoDayConfig {
   storageKey: string;
@@ -39,6 +39,25 @@ function crimDeferredNote({ average, below }: BoardResult<string>): string | nul
   if (average === null || average < passing || below.length === 0) return null;
   if (below.length >= 3) return `Your average is enough, but failing three or more subjects counts as failing the whole exam (rules of RA 11131, Sec. 17).`;
   return `On the real exam this result is deferred (rules of RA 11131, Sec. 17). You retake only ${below.join(' and ')}, once, within two years, and need at least 80% in ${below.length > 1 ? 'each of them' : 'it'}, not just ${minPaper}%.`;
+}
+
+/** RA 5527 Sec. 19 60%-by-weight caution and Sec. 21 70% MLT eligibility note. */
+function mtleResultNote({ average, passed, percents }: BoardResult<string>): string | null {
+  if (average === null || passed === null) return null;
+  if (!passed) {
+    return average >= 70
+      ? 'With a general rating of 70% or higher on a failed exam, RA 5527 Sec. 21 allows registration without examination as a Medical Laboratory Technician.'
+      : null;
+  }
+  const { passing, weights = {} } = ALL_TRACKS.mtle.mock;
+  const below75Weight = Object.entries(weights).reduce(
+    (sum, [code, w]) => ((percents[code] ?? 100) < passing ? sum + w : sum),
+    0,
+  );
+  if (below75Weight >= 60) {
+    return 'Caution: 60% or more of the exam weight is below 75%. RA 5527 Sec. 19 bars candidates who failed in 60% or more of the subjects by relative weight, without defining "failed" there — check PRC\'s official rating.';
+  }
+  return null;
 }
 
 export const TWO_DAY_BOARDS: Record<TwoDayBoardId, TwoDayConfig> = {
@@ -97,9 +116,28 @@ export const TWO_DAY_BOARDS: Record<TwoDayBoardId, TwoDayConfig> = {
     },
     resultNote: crimDeferredNote,
   },
+  mtle: {
+    storageKey: 'cpa-mtle-mock-boards',
+    exam: 'Medical Technologist Licensure Exam',
+    unit: 'subject',
+    tiered: false,
+    days: [
+      { title: 'Day 1: CCHE, MICP and CMIC', papers: ['CCHE', 'MICP', 'CMIC'] },
+      { title: 'Day 2: HEMA, BBSR and HIST', papers: ['HEMA', 'BBSR', 'HIST'] },
+    ],
+    paperNames: {
+      CCHE: 'Clinical Chemistry',
+      MICP: 'Microbiology and Parasitology',
+      CMIC: 'Clinical Microscopy',
+      HEMA: 'Hematology',
+      BBSR: 'Blood Banking and Serology',
+      HIST: 'Histopathologic Techniques, MT Laws and Ethics',
+    },
+    resultNote: mtleResultNote,
+  },
 };
 
-export const isTwoDayBoardId = (id: string): id is TwoDayBoardId => id === 'phle' || id === 'pmle' || id === 'crim';
+export const isTwoDayBoardId = (id: string): id is TwoDayBoardId => id === 'phle' || id === 'pmle' || id === 'crim' || id === 'mtle';
 
 export const twoDayPapers = (id: TwoDayBoardId): SubjectCode[] => TWO_DAY_BOARDS[id].days.flatMap((d) => d.papers);
 
@@ -111,7 +149,7 @@ export function twoDayBoards(id: TwoDayBoardId) {
   const { mock } = ALL_TRACKS[id];
   const papers = twoDayPapers(id);
   const items = (p: SubjectCode) => mock.papers![p]!;
-  const seconds = (p: SubjectCode) => mock.paperMinutes![p]! * 60;
+  const seconds = (p: SubjectCode) => (mock.paperMinutes?.[p] ?? mock.minutes) * 60;
   const weights = Object.fromEntries(papers.map((p) => [p, mock.weights![p]!])) as Record<string, number>;
   const done = (progress: TwoDayProgress, board: number) => papers.every((p) => paperDone(progress[board]?.[p]));
   return {

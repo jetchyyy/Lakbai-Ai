@@ -1,8 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Gift, MailCheck, ShieldCheck } from 'lucide-react';
 import { LandingShell, type ShellNavItem } from '../../components/landing/LandingShell';
 import { SectionHead } from '../../components/landing/SectionHead';
-import { usePageTitle, usePublicPlans } from '../../components/landing/publicData';
+import { PricingSection } from '../../components/landing/PricingSection';
+import { usePageTitle, usePublicFeatures, usePublicPlans } from '../../components/landing/publicData';
 import { Reveal, WordRise } from '../../components/landing/motion';
 import { MEDTECH_DATES, MEDTECH_FACTS, MEDTECH_PASSING } from '../../components/landing/medtech/medtechFacts';
 import { PassCalculator } from '../../components/landing/medtech/PassCalculator';
@@ -24,6 +26,9 @@ const PROMISES = [
   { icon: ShieldCheck, text: 'No account required, just your name and email' },
   { icon: Gift, text: 'Free plan to start, and one Pro plan covers every license' },
 ] as const;
+
+const START_Q = 'Can I start reviewing now?';
+const START_OPEN = 'Yes. Create a free account and pick Medical Technologist Licensure Exam. Mock Board 1 is free, and Pro opens Boards 2 and 3.';
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -47,33 +52,44 @@ const FAQ: { q: string; a: string }[] = [
     a: 'Yes. PRC Resolution No. 1809-2024 allows one non-programmable calculator inside the examination room, subject to inspection and reset before the exam starts.',
   },
   {
-    q: 'Can I start reviewing now?',
+    q: START_Q,
     a: 'Not yet. We are building the Medical Technology reviewer now. Join the waitlist and we will email you when it opens.',
   },
 ];
 
 const cta = 'group inline-flex items-center h-12 px-6 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold active:scale-[0.97] transition';
 
-/** Public waitlist page for the Medical Technologist Licensure Exam reviewer (/medtech). */
+/** Public page for the Medical Technologist Licensure Exam reviewer (/medtech). Shows the waitlist until the track's flag is on. */
 export const MedTechLanding: React.FC = () => {
-  const { offer } = usePublicPlans();
-  usePageTitle('Medical Technology (MTLE) reviewer: join the waitlist | Lakbai AI by ODC');
+  const { plans, offer } = usePublicPlans();
+  const open = Boolean(usePublicFeatures().medtech);
+  usePageTitle(open ? 'Medical Technology (MTLE) reviewer | Lakbai AI by ODC' : 'Medical Technology (MTLE) reviewer: join the waitlist | Lakbai AI by ODC');
 
   return (
-    <LandingShell nav={NAV} offer={offer}>
+    <LandingShell nav={open ? NAV.map((n) => (n.href === '#waitlist' ? { href: '#pricing', label: 'Pricing' } : n)) : NAV} offer={offer}>
       <section className="max-w-6xl mx-auto px-4 md:px-6 pt-8 md:pt-14 pb-12 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         <div>
-          <p className="mb-3 text-sm font-semibold text-[#b8470a] dark:text-[#ff8a3d]">Medical Technologist Licensure Exam (MTLE) · Coming soon</p>
+          <p className="mb-3 text-sm font-semibold text-[#b8470a] dark:text-[#ff8a3d]">Medical Technologist Licensure Exam (MTLE) · {open ? 'Now open' : 'Coming soon'}</p>
           <h1 className="font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-6xl lg:leading-[1.05] tracking-tight text-slate-900 dark:text-slate-50">
             <WordRise text="Know where you stand before the board exam" delay={0.1} />
           </h1>
           <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-            Check your scores against the RA 5527 passing rule. Then join the waitlist for the Medical Technology reviewer we&apos;re building for the August 2027 exam.
+            Check your scores against the RA 5527 passing rule.{' '}
+            {open
+              ? 'Then review all six subjects with practice questions, mock boards and an AI study partner.'
+              : 'Then join the waitlist for the Medical Technology reviewer we’re building for the August 2027 exam.'}
           </p>
-          <a href="#waitlist" className={`mt-6 ${cta}`}>
-            Join the waitlist
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-          </a>
+          {open ? (
+            <Link to="/signup?license=mtle" className={`mt-6 ${cta}`}>
+              Start free
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+            </Link>
+          ) : (
+            <a href="#waitlist" className={`mt-6 ${cta}`}>
+              Join the waitlist
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+            </a>
+          )}
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
             Exam {exam} · Filing {filing}
           </p>
@@ -93,6 +109,13 @@ export const MedTechLanding: React.FC = () => {
         <PaperCards facts={MEDTECH_FACTS} />
       </section>
 
+      {open ? (
+        <section id="pricing" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
+          <SectionHead eyebrow="Pricing" title="Start free. Go Pro when you're ready." />
+          <p className="-mt-4 mb-6 text-sm text-slate-500 dark:text-slate-400">One Pro plan covers every license.</p>
+          <PricingSection plans={plans} />
+        </section>
+      ) : (
       <section id="waitlist" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 py-12">
         <Reveal from={{ y: 28 }}>
           <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 md:p-10">
@@ -113,10 +136,11 @@ export const MedTechLanding: React.FC = () => {
           </div>
         </Reveal>
       </section>
+      )}
 
       <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-10">
         <SectionHead eyebrow="FAQ" title="Questions & answers" />
-        <FaqList items={FAQ} />
+        <FaqList items={open ? FAQ.map((f) => (f.q === START_Q ? { ...f, a: START_OPEN } : f)) : FAQ} />
         <p className="mt-8 max-w-3xl text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
           Lakbai AI is an independent reviewer and is not affiliated with PRC or the Board of Medical Technology. Check prc.gov.ph for official announcements.
         </p>

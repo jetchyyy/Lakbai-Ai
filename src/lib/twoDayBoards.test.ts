@@ -115,3 +115,25 @@ describe('three-day boards (Criminology)', () => {
     expect(availableTwoDayBoards('crim')).toContain(1);
   });
 });
+
+describe('two-day boards (MedTech)', () => {
+  const boards = twoDayBoards('mtle');
+  const done = (score: number) => ({ answers: {}, startedAt: 0, finishedAt: 1, score, total: 100 });
+  const saved = (scores: number[]) => Object.fromEntries(boards.papers.map((p, i) => [p, done(scores[i])]));
+
+  it('covers six papers over two days, 600 items, 120 min each, not tiered', () => {
+    expect(boards.days.map((d) => d.papers)).toEqual([['CCHE', 'MICP', 'CMIC'], ['HEMA', 'BBSR', 'HIST']]);
+    expect([boards.totalItems, boards.passAverage, boards.passMinimum, boards.tiered]).toEqual([600, 75, 50, false]);
+    expect(boards.seconds('CCHE')).toBe(7200);
+    expect(boards.seconds('HIST')).toBe(7200);
+  });
+
+  it('adds the RA 5527 60%-by-weight caution and 70% MLT eligibility note', () => {
+    const note = (scores: number[]) => boards.resultNote!(boards.result(saved(scores)));
+    expect(note([70, 70, 95, 70, 95, 95])).toMatch(/60% or more.*below 75%/);
+    expect(note([72, 72, 72, 72, 72, 72])).toMatch(/70%.*Medical Laboratory Technician/);
+    expect(note([100, 100, 49, 100, 100, 100])).toMatch(/70%.*Medical Laboratory Technician/);
+    expect(note([65, 65, 65, 65, 65, 65])).toBeNull();
+    expect(note([80, 80, 80, 80, 80, 80])).toBeNull();
+  });
+});

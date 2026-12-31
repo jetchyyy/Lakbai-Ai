@@ -13,7 +13,8 @@ export type SubjectCode =
   | 'VERB' | 'NUMA' | 'ANLY' | 'CLER' | 'GINF'
   | 'DEVP' | 'ABNP' | 'IOPS' | 'PSAS'
   | 'DSGN' | 'DRUL' | 'DLAW' | 'DSAF' | 'DPRO'
-  | 'CLAJ' | 'LEAD' | 'CDIN' | 'FSCI' | 'CRIM' | 'CORA';
+  | 'CLAJ' | 'LEAD' | 'CDIN' | 'FSCI' | 'CRIM' | 'CORA'
+  | 'CCHE' | 'MICP' | 'CMIC' | 'HEMA' | 'BBSR' | 'HIST';
 export const SUBJECT_CODES: SubjectCode[] = [
   'FAR', 'AFAR', 'AUD', 'TAX', 'RFBT', 'MAS',
   'CTT', 'CTB', 'CB', 'CAT',
@@ -28,6 +29,7 @@ export const SUBJECT_CODES: SubjectCode[] = [
   'DEVP', 'ABNP', 'IOPS', 'PSAS',
   'DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO',
   'CLAJ', 'LEAD', 'CDIN', 'FSCI', 'CRIM', 'CORA',
+  'CCHE', 'MICP', 'CMIC', 'HEMA', 'BBSR', 'HIST',
 ];
 
 /** Theory = concepts and rules; problem = computations, entries and adjustments. */
