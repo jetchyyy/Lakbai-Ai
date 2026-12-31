@@ -50,6 +50,7 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 - **BFP-INV** [C] The Bureau of Fire Protection investigates all causes of fires and, if necessary, files the complaint with the city or provincial prosecutor. RA 6975, Sec. 54; restated in RA 11589 (2021).
 - **PDEA-S82** [C] PDEA is the implementing arm of the Dangerous Drugs Board, responsible for enforcing the drug law. RA 9165, Sec. 82.
 - **PDEA-S84** [C] PDEA investigates violators, arrests, searches, seizes, keeps custody of seized drugs no longer needed as evidence, and runs a national drug intelligence system. RA 9165, Sec. 84.
+- **DDB-S77** [C] The Dangerous Drugs Board, under the Office of the President, is the policy-making and strategy-formulating body on drug prevention and control. RA 9165, Sec. 77.
 - **BJMP-S61** [C] The Jail Bureau (BJMP, under the DILG) supervises and controls all city and municipal jails; provincial jails are under the provincial government. RA 6975, Sec. 61.
 - **BJMP-S63** [C] District, city and municipal jails hold city and municipal prisoners, fugitives from justice, and persons detained awaiting investigation, trial or transfer to the national penitentiary. RA 6975, Sec. 63.
 - **BUCOR-S4** [C] BuCor (under the DOJ) is in charge of safekeeping and reformation of national inmates sentenced to more than three years. RA 10575, Sec. 4 (2013).
@@ -85,6 +86,9 @@ Could not open: sc.judiciary.gov.ph (HTTP 403, including the Nov 2026 amendment 
 - **WRIT-HC** [C] Habeas corpus reaches all illegal confinement or detention, and cases where rightful custody is withheld. It is not allowed, or release not ordered, where the person is held under process or judgment of a court with jurisdiction. CONST Art. III, Sec. 15 (suspension of the privilege only for invasion or rebellion when public safety requires); R102, Secs. 1, 4.
 - **WRIT-AMPARO** [C] Remedy for a person whose right to life, liberty and security is violated or threatened by an unlawful act or omission of a public official or employee, **or a private individual or entity**. Proof: substantial evidence; a public respondent must show extraordinary diligence and cannot rely on the presumption of regularity. Interim reliefs include temporary protection, inspection, production and witness protection orders. No separate petition once a criminal action is filed (relief by motion there). AMPARO, Secs. 1, 14, 17, 22.
 - **WRIT-DATA** [C] Remedy for a person whose right to **privacy** in life, liberty or security is violated or threatened by one gathering, collecting or storing data about the person, family, home and correspondence; the court may order deletion, destruction or rectification. HDATA, Secs. 1, 16.
+
+- **R65** [C] Certiorari: against a tribunal or officer exercising judicial or quasi-judicial functions acting without or in excess of jurisdiction or with grave abuse of discretion; prohibition: to stop such proceedings, including ministerial ones; mandamus: against unlawful neglect of a duty the law specifically enjoins. All require no other adequate remedy. Rules of Court, Rule 65, Secs. 1-3 (LP/courts/rules/rc_1-71_civil.html).
+- **R66** [C] Quo warranto: against one who usurps or unlawfully holds a public office, position or franchise. Rule 66, Sec. 1 (same file).
 
 ## CLAJ: criminal law, Book 1
 

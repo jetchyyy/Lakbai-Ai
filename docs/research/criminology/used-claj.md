@@ -1,0 +1,27 @@
+# CLAJ ideas already used (one line per item)
+
+- claj-001 PDEA is the implementing arm of the DDB
+- claj-002 BFP investigates causes of fires
+- claj-003 PNP issues firearm and explosive licenses
+- claj-004 NBI primary jurisdiction: killing of a judge
+- claj-005 PDEA drug-law role vs PNP general enforcement
+- claj-006 quantum at preliminary investigation and inquest
+- claj-007 purpose of inquest
+- claj-008 prosecutor's charging decision vs judge's probable cause for a warrant
+- claj-009 first-level court: penalty up to six years regardless of fine
+- claj-010 ordinance violations: first-level court
+- claj-011 Family Court for a minor accused
+- claj-012 BuCor: national inmates
+- claj-013 BJMP: city jail detainees
+- claj-014 provincial jails: provincial government
+- claj-015 substantive due process (6 p.m. closing)
+- claj-016 equal protection, germaneness (tricycle drivers)
+- claj-017 procedural due process (no chance to present evidence)
+- claj-018 "invitation" is custodial investigation
+- claj-019 no emergency or order of battle excuse (RA 9745)
+- claj-020 warrant covers only the place described
+- claj-021 search order by a prosecutor is void
+- claj-022 self-incrimination: dictated handwriting vs photo and scar
+- claj-023 RA 4200: participant's secret recording
+- claj-024 amparo for a threatened witness
+- claj-025 habeas data against a private firm's false file
