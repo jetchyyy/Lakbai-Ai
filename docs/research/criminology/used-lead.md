@@ -119,3 +119,19 @@
 - lead-117: casket position
 - lead-118: flag on stage placement
 - lead-119: anthem at sporting event and recreation
+- lead-120: civilian supremacy analysis
+- lead-121: internal waters vs territorial sea analysis
+- lead-122: state immunity analysis
+- lead-123: religious instruction public school analysis
+- lead-124: school ownership evaluation
+- lead-125: war renunciation evaluation
+- lead-126: family and marriage evaluation
+- lead-127: Weber bureaucracy feature
+- lead-128: Taylor scientific management
+- lead-129: Fayol unity of direction case
+- lead-130: Herzberg hygiene case
+- lead-131: McGregor Theory Y case
+- lead-132: Maslow need level case
+- lead-133: expectancy theory case
+- lead-134: equity theory case
+- lead-135: Mayo Hawthorne case
