@@ -144,3 +144,10 @@ Open points on 2026-12-31 for `cora-a`. A licensed examiner should settle these.
 ### Least sure
 
 - cora-022 and cora-025 (BJMP sanctions; reproduction), cora-031 (BuCor classification "on sentence alone"), cora-052 (reading "more than six months and one day"), cora-078 (Indeterminate Sentence computation), cora-090 (scope of Guinto; DOJ/DILG rules after it not opened), cora-092 (immediate release with a lesser included offense is our application of Art. 29), cora-103 and cora-107 (TCMP manual wording).
+
+## Mock Board 2, Day 3 (b02-crim, b02-cora)
+
+- cora-b02-046: BuCor Manual 2024 says good conduct allowance lost for misconduct is restored after the penalty is served; check against the December 2024 IRR of RA 10592 (not opened).
+- cora-b02-019, 033, 068, 088, 095: rest on BuCor Manual 2024 alone.
+- cora-b02-026, 031, 061, 065, 071: BJMP TCMP Manual, from a reproduction.
+- crim-b02-006 (criminal by passion) and 036 (Mendelsohn's provoker): textbook categories that vary by reviewer.

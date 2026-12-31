@@ -40,7 +40,7 @@
 - cora-b02-038: violation hearing not bound by technical evidence rules
 - cora-b02-039: Board may recommend below minimum
 - cora-b02-040: director-ordered restraint: alert health staff, report
-- cora-b02-041: post-release referral and two-month monitoring
+- cora-b02-041: release of a PDL with a communicable disease: arrange follow-up care
 - cora-b02-042: complaint center acts in 72 hours
 - cora-b02-043: applying for probation waives appeal
 - cora-b02-044: mutiny participant gets no loyalty allowance
