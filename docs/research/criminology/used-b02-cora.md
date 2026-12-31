@@ -60,3 +60,23 @@
 - cora-b02-058: no separation center while under punishment
 - cora-b02-059: parole violation: arrest and recommitment
 - cora-b02-060: timing of amnesty versus pardon
+- cora-b02-061: big brother in orientation phase
+- cora-b02-062: teaching allowance versus loyalty allowance
+- cora-b02-063: intoxicated visitor refused
+- cora-b02-064: RA 9346 substitute penalty
+- cora-b02-065: affirmation in morning meeting
+- cora-b02-066: minor explained lapse: no arrest warrant
+- cora-b02-067: accessory penalties remain after final release
+- cora-b02-068: media interview denied without consent
+- cora-b02-069: MSEC task
+- cora-b02-070: aftercare lessens prejudice
+- cora-b02-071: dealt-with panel composition
+- cora-b02-072: no retaliation for complaints
+- cora-b02-073: volunteer project: minimum security only
+- cora-b02-074: water main break: supply drinking water
+- cora-b02-075: exit interview versus career guidance
+- cora-b02-076: no work for staff's private benefit
+- cora-b02-077: continuing part in the community
+- cora-b02-078: untried not required to work
+- cora-b02-079: Infraction Report
+- cora-b02-080: violator of conditional pardon: no parole
