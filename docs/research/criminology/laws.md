@@ -990,3 +990,14 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-DRUG-8** [C] Controlled precursors or lab equipment in a clandestine laboratory are prima facie proof of manufacture. RA 9165, Sec. 8.
 - **B3-DUI-DEPUTY** [C] The LTO may deputize PNP, MMDA, city and municipal traffic enforcers. RA 10586, Sec. 10.
 - **B3-CIRC** [C] Circumstantial evidence: more than one circumstance, facts proven, combination produces conviction beyond reasonable doubt; no inference on inference. Rule 133, Sec. 4.
+- **B3-HAZ-S14D** [C] Former officers, nonresident members and alumni who after the hazing act to hide or obstruct the investigation are penalized. Any person present, member or not, is prima facie a participant as principal unless the person prevented the acts or promptly reported them without peril. RA 8049, Sec. 14, as amended by RA 11053.
+- **B3-RA10883-15** [C] Identity transfer: registering or transferring the chassis, engine and plate numbers of a declared total wreck is unlawful. RA 10883, Sec. 15.
+- **B3-DRUG-21-6** [C] An accused who fails to name a representative for the destruction after written notice gets a PAO lawyer appointed by the Secretary of Justice. RA 9165, Sec. 21(6) (RA 10640 amended Sec. 21(1)-(3) only).
+- **B3-RPC-320** [C] Destructive arson includes burning a train, ship or airplane used for transport or public use. RPC, Art. 320, as amended by RA 7659 (lawphil).
+- **B3-DUI-TRAIN** [C] LTO and PNP hold yearly training on field sobriety and breath analyzer tests. RA 10586, Sec. 11.
+- **B3-FDS** [C] Fire detection systems are restored to normal operation as promptly as possible after each test or alarm. 29 CFR 1910.164(b)(2), law.cornell.edu.
+- **B3-ROC-126-9** [C] A search warrant is served in the daytime unless the affidavit asserts the property is on the person or place and the warrant directs any time. Rule 126, Sec. 9.
+- **B3-ENV-EXEC** [C] Judgments directing protection, preservation or rehabilitation are executory pending appeal unless restrained by the appellate court. A.M. 09-6-8-SC, Rule 5, Sec. 2.
+- **B3-ROC-113-9** [C] A private person arresting states intention and cause unless the person is committing the offense, pursued immediately after it, has escaped, flees or forcibly resists, or notice would imperil the arrest. Rule 113, Sec. 9.
+- **B3-RA9287-6** [C] A parent or one with moral ascendancy who induces a minor to commit an offense under the Act is penalized. RA 9287, Sec. 6.
+- **B3-RA4136-31** [C] Falsely representing a delinquent, revoked or suspended license or plate as valid is prohibited. RA 4136, Sec. 31.

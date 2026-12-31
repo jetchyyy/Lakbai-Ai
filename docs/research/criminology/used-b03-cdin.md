@@ -40,3 +40,23 @@
 - cdin-b03-038: requirements for conviction on circumstantial evidence
 - cdin-b03-039: source directing the investigation
 - cdin-b03-040: psychedelic effects from a plant product
+- cdin-b03-041: alumnus concealing hazing evidence afterwards
+- cdin-b03-042: protecting a CICL's identity in police reports
+- cdin-b03-043: carbon monoxide as the biggest killer because abundant
+- cdin-b03-044: yearly training on sobriety and breath tests
+- cdin-b03-045: restoring fire detectors after an alarm
+- cdin-b03-046: usual manner of death in hanging
+- cdin-b03-047: purpose of scene processing is reconstruction
+- cdin-b03-048: reusing a total wreck's identity numbers
+- cdin-b03-049: public attorney represents an accused at drug destruction
+- cdin-b03-050: initial contact defined by the start of force
+- cdin-b03-051: train versus station: which arson list
+- cdin-b03-052: delayed perception by a distracted driver
+- cdin-b03-053: protecting a source's identity
+- cdin-b03-054: parent inducing a child to collect jueteng bets
+- cdin-b03-055: testimony must be checked against other evidence
+- cdin-b03-056: presenting a revoked license as valid
+- cdin-b03-057: daytime service of a search warrant without a night direction
+- cdin-b03-058: environmental judgment executory pending appeal
+- cdin-b03-059: private person arrest without stating the cause
+- cdin-b03-060: non-member bystander presumption at hazing
