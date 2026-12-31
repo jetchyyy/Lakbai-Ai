@@ -100,3 +100,33 @@
 - crim-098: medical attention in custody
 - crim-099: confidentiality of police information
 - crim-100: refusing bribe and reporting
+- crim-101: family supervision influence
+- crim-102: peer influence mechanism
+- crim-103: school bonding protective
+- crim-104: Moffitt adolescence-limited
+- crim-105: gender figures critique
+- crim-106: drug-delinquency direction
+- crim-107: subculture vs strain
+- crim-108: adolescence and persistence
+- crim-109: RA 7610 child definition
+- crim-110: PD 603 right to family life
+- crim-111: parent exploiting child for begging
+- crim-112: child working in family business
+- crim-113: child performer permit
+- crim-114: hours for 15 to 17
+- crim-115: CICL definition
+- crim-116: 8-hour turnover
+- crim-117: search and no detention cell
+- crim-118: persons present at child's statement
+- crim-119: social worker sets program for 15 and below
+- crim-120: police-level diversion
+- crim-121: diversion above 6 years
+- crim-122: admission in diversion not used
+- crim-123: ordinance violation
+- crim-124: tertiary intervention level
+- crim-125: automatic suspended sentence
+- crim-126: objective of rehabilitation
+- crim-127: court order for facility
+- crim-128: female children in institution
+- crim-129: after-care six months
+- crim-130: options at 18 during suspension
