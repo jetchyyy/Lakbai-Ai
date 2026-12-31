@@ -1,0 +1,22 @@
+# FSCI practice items: one idea each
+
+- fsci-001: anthropometry as the pre-fingerprint identification system
+- fsci-002: primary value of a whorl in the right ring finger
+- fsci-003: which division shows index patterns as capitals
+- fsci-004: finger used for the final
+- fsci-005: meaning of a 1 over 1 primary
+- fsci-006: placement of a radial loop from the right middle finger
+- fsci-007: difference between key and final
+- fsci-008: definition of an outer tracing
+- fsci-009: telling identical twins apart
+- fsci-010: dental comparison for a burned body
+- fsci-011: source and position of the major division
+- fsci-012: order of primaries in the file
+- fsci-013: naming ending, bifurcation, short ridge from drawing
+- fsci-014: naming enclosure and bridge from drawing
+- fsci-015: right index loop type and secondary letter
+- fsci-016: double loop as a whorl in primary value
+- fsci-017: plain arch letter for index finger
+- fsci-018: which mark is the delta and its use
+- fsci-019: central pocket loop versus plain whorl
+- fsci-020: loop lacking a ridge count is a tented arch
