@@ -60,3 +60,22 @@
 - cora-058: probation period for short sentences
 - cora-059: violation: court warrant and hearing
 - cora-060: effect of final discharge
+- cora-061: reprieve defined
+- cora-062: commutation defined
+- cora-063: amnesty versus pardon: effect
+- cora-064: amnesty as public act
+- cora-065: pardon needs final judgment
+- cora-066: pardon does not restore office
+- cora-067: amnesty congressional concurrence
+- cora-068: parole eligibility: minimum served
+- cora-069: reclusion perpetua bars parole
+- cora-070: parole supervision period
+- cora-071: transfer of residence on parole
+- cora-072: failure to report within 45 days
+- cora-073: pending new case: progress report
+- cora-074: recommitted parolee serves unexpired maximum
+- cora-075: deferment for safety risk
+- cora-076: no parole action while appeal pending
+- cora-077: ISL for special laws
+- cora-078: ISL computation with prision mayor
+- cora-079: certificate of final release and discharge
