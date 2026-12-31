@@ -11,3 +11,7 @@
 - `fsci-115`: US Army guide requested repetitions for a disputed check signature — unsure between `About 25` and `About 10`. Picked `About 25`.
 - `fsci-131`: BSP 1000-piso paper note OVI + foil patch color shift — picked `Both features should change color, so the note is suspect`, will verify NGC/ENGC 1000-piso paper note security features.
 - `fsci-135`: Hydrosphygmograph — picked `Cesare Lombroso`, slight doubt with `Angelo Mosso`.
+
+## Batch 4 (fsci-151 to fsci-200)
+- `fsci-152`: Unsure between `Blocking` and `Apnea` for breathing flattening near the bottom of an exhalation. Picked `Blocking`.
+- `fsci-199`: Water in barrel of recovered pistol — picked `Run one dry patch through, note it, and send no other cleaning`, will check FBI/Army guidance on wet firearms.
