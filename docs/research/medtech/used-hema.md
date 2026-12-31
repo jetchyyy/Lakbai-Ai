@@ -220,3 +220,23 @@
 - hema-218: INR calculation with sub-1.0 ISI (PT 44.0, MNPT 11.0, ISI 0.80)
 - hema-219: Chart figure — heparin contamination (prolonged aPTT/TT, normal PT/Reptilase/fibrinogen)
 - hema-220: Chromogenic anti-Xa assay for monitoring LMWH or UFH with lupus anticoagulant
+- hema-221: Clauss fibrinogen assay with excess thrombin on diluted plasma
+- hema-222: Bethesda assay quantifying Factor VIII inhibitor titer (50% neutralization at 2h/37C)
+- hema-223: Double centrifugation for PPP (<10 x 10^9/L platelets) before freezing LA samples
+- hema-224: Avoiding refrigeration of uncentrifuged citrate blood (cold activation of Factor VII)
+- hema-225: Rosner index calculation for 1:1 mixing study
+- hema-226: CLSI H21-A5 citrate volume adjustment calculation for Hct 64%
+- hema-227: Chart figure — common pathway factor deficiency (X/V/II: prolonged PT/aPTT correcting, normal TT)
+- hema-228: Chart figure — lupus anticoagulant (prolonged aPTT/dRVVT, no mix correction, high-PL confirm)
+- hema-229: Chart figure — acute DIC (low plts, prolonged PT/aPTT, low fibrinogen, high D-dimer, schistocytes)
+- hema-230: Factor VIII normal/high in liver disease vs low in acute DIC
+- hema-231: Factor V normal in vitamin K deficiency vs decreased in hepatocellular failure
+- hema-232: Primary hyperfibrinolysis (high FDPs, normal platelets/D-dimer) vs DIC
+- hema-233: Hemophilia A/B (hemarthroses, isolated prolonged aPTT correcting on mix, normal vWF/RIPA)
+- hema-234: Acquired von Willebrand syndrome in aortic stenosis (Heyde syndrome shear cleavage)
+- hema-235: TTP severe ADAMTS13 deficiency (<10%) with normal PT/aPTT and schistocytes
+- hema-236: Dabigatran prolonging TT and aPTT while leaving Reptilase time normal
+- hema-237: Dysfibrinogenemia (low Clauss activity, normal immunologic antigen, prolonged TT/Reptilase)
+- hema-238: Massive transfusion dilutional coagulopathy and citrate-induced hypocalcemia
+- hema-239: Factor VIII inhibitor (bleeding, low FVIII, normal dRVVT) vs lupus anticoagulant (thrombosis, normalizes dRVVT)
+- hema-240: Selective vitamin K-dependent factor reduction (II, VII, IX, X) with normal Factor V

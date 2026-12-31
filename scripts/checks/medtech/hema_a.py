@@ -117,6 +117,17 @@ def hema_218():
     return (pt / mnpt) ** isi
 
 
+def hema_225():
+    pt_aptt, norm_aptt, mix_aptt = 70.0, 30.0, 51.0
+    return (mix_aptt - norm_aptt) / pt_aptt * 100
+
+
+def hema_226():
+    hct, v_blood = 64, 4.5
+    return 1.85e-3 * (100 - hct) * v_blood
+
+
+
 
 
 
