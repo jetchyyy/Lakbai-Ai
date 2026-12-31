@@ -40,3 +40,23 @@
 - bbsr-038: AABB 1-month deferral after finasteride (Proscar)
 - bbsr-039: RA 11166 donor deferral, notification, counseling, and referral for HIV-reactive blood
 - bbsr-040: Aspirin 48-hour deferral for apheresis platelets but eligible for whole blood RBCs
+- bbsr-041: Sample diversion pouch removes skin-plug bacteria during venipuncture
+- bbsr-042: Avoiding repalpation of disinfected venipuncture site without sterile gloves
+- bbsr-043: Immediate management of donor vasovagal reaction (stop phlebotomy, elevate legs)
+- bbsr-044: Apheresis citrate toxicity (perioral tingling -> slow rate and give oral calcium)
+- bbsr-045: Accidental arterial puncture (bright red pulsatile flow -> remove needle, 10+ min pressure)
+- bbsr-046: Donor hematoma management (cold compress/ice pack after direct pressure)
+- bbsr-047: Donor hyperventilation management (reassurance and slow breathing to restore CO2)
+- bbsr-048: Role of adenine in CPDA-1 (substrate for ATP synthesis, 35-day shelf life)
+- bbsr-049: RBC storage lesion (decreased 2,3-DPG/ATP/pH, increased plasma K+)
+- bbsr-050: AABB storage temperature and shelf life for additive-solution RBCs (1-6C, 42 days)
+- bbsr-051: AABB storage of platelets (20-24C with continuous gentle agitation, 5 days)
+- bbsr-052: AABB thawed FFP shelf life at 1-6C (24 hours)
+- bbsr-053: RA 7719 Sec. 12 48-hour disposal requirement for TTD-contaminated blood
+- bbsr-054: DOH HCWM4 (2020) yellow biohazard liner for infectious blood bags
+- bbsr-055: AABB RBC transport temperature range (1-10C)
+- bbsr-056: Platelet transport at 20-24C without ice to avoid cold damage
+- bbsr-057: Cryoprecipitate indication for severe hypofibrinogenemia
+- bbsr-058: Washed RBCs for IgA-deficient patients with anti-IgA anaphylaxis
+- bbsr-059: Gamma/X-ray irradiation (25 Gy) to prevent TA-GVHD in SCID
+- bbsr-060: Prestorage leukoreduction to prevent recurrent FNHTRs
