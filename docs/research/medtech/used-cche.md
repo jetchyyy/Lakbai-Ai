@@ -26,7 +26,7 @@
 - cche-024: Lyophilized QC reconstitution with Class A pipette and gentle swirling
 - cche-025: Lot-to-lot reagent verification with QC and parallel patient samples
 - cche-026: Light-sensitive reagent storage in amber/opaque containers
-- cche-027: High 340 nm reagent blank from premature NADH oxidation
+- cche-027: Low 340 nm reagent blank from premature NADH oxidation
 - cche-028: Prohibition on topping off old reagent bottles with fresh reagent
 - cche-029: Dilution factor calculation (0.25 mL serum + 0.75 mL saline)
 - cche-030: Molarity mass calculation (500 mL of 0.150 M NaCl)
@@ -37,7 +37,7 @@
 - cche-035: Three-step serial dilution factor calculation
 - cche-036: Ionized calcium mmol/L to mEq/L conversion
 - cche-037: Percent (v/v) ethanol dilution calculation
-- cche-038: Logarithmic decrease of %T with increasing concentration
+- cche-038: Exponential decrease of %T with increasing concentration
 - cche-039: Analytical precision vs accuracy (trueness)
 - cche-040: Diagnostic specificity definition (true negatives among disease-free)
 - cche-041: Recovery study detecting proportional systematic error
@@ -63,11 +63,11 @@
 - cche-061: PDSA Study phase analyzing turnaround-time data against baseline
 - cche-062: Middleware delta check flagging acute K+ jump (mislabeling/hemolysis)
 - cche-063: Critical-value (K+ >= 6.5 mmol/L) immediate phone notification and read-back
-- cche-064: DOH HCWM 4th ed. (2020) brown container for chemical/pharmaceutical waste
+- cche-064: DOH HCWM 4th ed. (2020) green container for biodegradable general waste
 - cche-065: DOH HCWM 4th ed. (2020) orange liner in lead-lined container for radioactive waste
 - cche-066: 16-section Safety Data Sheet (SDS) for chemical hazard & spill info
-- cche-067: DOH HCWM 4th ed. (2020) no re-sorting of poorly segregated waste
-- cche-068: DOH HCWM 4th ed. (2020) no pouring liquid chemical waste down drain
+- cche-067: DOH HCWM 4th ed. (2020) point-of-generation disinfection of highly infectious lab waste
+- cche-068: Chemical spill kit inert absorbent cleanup for chloroform-methanol fume hood spill
 - cche-069: NFPA 704 red quadrant rating 4 extreme flammability
 - cche-070: Compressed gas cylinder upright securing with safety cap
 - cche-071: Class C fire extinguisher for energized electrical analyzer fire
