@@ -1,0 +1,22 @@
+# Mock Board 2 CORA ideas used (one line per item)
+
+- cora-b02-001: habitual delinquent barred from parole
+- cora-b02-002: accommodation for disability is not discrimination
+- cora-b02-003: BPP recommends clemency
+- cora-b02-004: no probation without prior investigation
+- cora-b02-005: Health and Welfare directorate
+- cora-b02-006: probation order effective on issuance
+- cora-b02-007: oral agreement without counsel: no full credit
+- cora-b02-008: BuCor Internal Affairs Service
+- cora-b02-009: blue alert level
+- cora-b02-010: failed to surrender when summoned: no credit
+- cora-b02-011: first-time minor drug offender: probation or community service
+- cora-b02-012: clemency: names published for objections
+- cora-b02-013: PDL ignoring alarm order
+- cora-b02-014: BuCor applicant age 21-40
+- cora-b02-015: RDC may refuse incomplete papers
+- cora-b02-016: Justice Secretary chairs BPP
+- cora-b02-017: undeclared money is contraband
+- cora-b02-018: community service only once
+- cora-b02-019: viewing remains beyond 30 km
+- cora-b02-020: custodial death reported to independent authority
