@@ -60,3 +60,23 @@
 - crim-b02-058: disposition objectives met: dismiss and discharge
 - crim-b02-059: RA 10121 mitigation
 - crim-b02-060: serving both sides of one case
+- crim-b02-061: bomb search with persons familiar with premises
+- crim-b02-062: urging mob action breaches respect for law
+- crim-b02-063: backdating a report
+- crim-b02-064: retreatism versus rebellion
+- crim-b02-065: city committee first (lowest jurisdiction)
+- crim-b02-066: restorative measure for broken window
+- crim-b02-067: birth certificate first for age
+- crim-b02-068: UNCC duty to prevent and report abuse
+- crim-b02-069: bounded rationality
+- crim-b02-070: hostage scene witnesses recorded and moved
+- crim-b02-071: bomb evacuation assembly area
+- crim-b02-072: competency and life skills for CICL
+- crim-b02-073: release on reform: positivist
+- crim-b02-074: condemnation of condemners
+- crim-b02-075: who qualifies for witness protection
+- crim-b02-076: disclosure before participation
+- crim-b02-077: quasi-experiment
+- crim-b02-078: EO 82 Health for public health threats
+- crim-b02-079: administrative liability separate from criminal
+- crim-b02-080: identity theft loan advice
