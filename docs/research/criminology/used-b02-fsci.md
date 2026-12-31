@@ -40,3 +40,23 @@
 - fsci-b02-038: white balance for orange cast
 - fsci-b02-039: why non-offense questions are asked
 - fsci-b02-040: applicant told use of results
+- fsci-b02-041: drawing: comparison and relevant alike is inconclusive
+- fsci-b02-042: drawing: sacrifice relevant not scored
+- fsci-b02-043: general rifling characteristics set
+- fsci-b02-044: blood pressure cuff on upper arm
+- fsci-b02-045: bullets without a gun: intercompare and database
+- fsci-b02-046: wall writing samples on taped paper
+- fsci-b02-047: no sheet-feeder copying
+- fsci-b02-048: AFTE unsuitable
+- fsci-b02-049: will is not public though notarized
+- fsci-b02-050: writing across evidence tape
+- fsci-b02-051: choke versus sawed-off spread
+- fsci-b02-052: tripod and cable release
+- fsci-b02-053: opposite amputated fingers: meeting whorls
+- fsci-b02-054: botulism antitoxin
+- fsci-b02-055: snow impression spray
+- fsci-b02-056: between charts: deflate and ask
+- fsci-b02-057: Presumptive Dead file
+- fsci-b02-058: 100 mm lens for impression
+- fsci-b02-059: JPEG not accepted
+- fsci-b02-060: ejection step
