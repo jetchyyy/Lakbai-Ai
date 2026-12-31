@@ -78,7 +78,7 @@ Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
 5. **Father of victimology:** Mendelsohn (UNAFEI). Some reviewers give von Hentig.
 6. **Father or originator of CPTED:** Jeffery coined the term, Newman wrote of defensible space. No item asks who "founded" it.
 7. **Erikson's age bands** differ between books. Items avoid ages.
-8. **PNP crisis stages.** The 2021 manual uses pre-disaster, disaster response and post-disaster "stages in disaster management" and 5 Ps; older reviewers quote proactive, reactive and post-action phases from the earlier CIMOP. Alert levels and escalation follow the 2021 manual, whose copy is marked "Restricted" although posted on a PNP district site. Confirm whether PNP MC 2020-081 (revised CIMOP, not opened) changed them.
+8. **PNP Operational Procedures 2021 is not used** (its pages are marked Restricted). crim-141 to 150 now rest on the 2010 edition (public copy), RA 9262 and UN principles, and crim-151 to 160 on EO 82, RA 10121 and FEMA ICS. The 2013 edition could not be fetched (expired certificate; pnp.gov.ph refused). An examiner should confirm the 2010 points are unchanged, and note that reviewers may still quote alert levels and stages from the PNP manuals. The replaced items were not re-solved blind.
 9. **PD 603** defines a child as below 21 (Art. 2). Items use RA 7610 and RA 9344 (below 18) and avoid PD 603 ages and the abandonment period.
 10. **RA 7658** is named by the blueprint but was superseded on child labor by RA 9231 (2003). Items state the current rule.
 11. **RA 11131, Sec. 22(e)** says six years of non-renewal; the IRR adds "or two consecutive renewal periods". No item tests it.
@@ -93,8 +93,7 @@ Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
 
 - crim-050 (limit-setting advice for personality disorder is standard practice, not read in a named manual).
 - crim-059 (categories from an abstract), crim-081 and 082 (old oath form).
-- crim-149 (the manual says one Incident Commander and negotiators under them; "orders pass through" is our wording).
-- crim-154 (escalation table), crim-160 (ICS function descriptions are standard ICS, the manual only names them).
+- crim-141, 149, 150 (2010 manual, superseded); crim-153 (EO 82 officer list may predate later reorganizations).
 - crim-196 (recusal is good practice; no rule opened).
 
 ## LEAD
@@ -123,3 +122,25 @@ Open points on 2026-12-31 for `lead-a`. A licensed examiner should settle these.
 ### Least sure
 
 - lead-048 to 055 (superseded 2013 manual), lead-040 (strategy map order, from a training deck), lead-140 (model version), lead-034 (FM's badge systems; reviewers may not use the term), lead-176 and lead-180 (judgment-type decision items).
+
+## CORA
+
+Open points on 2026-12-31 for `cora-a`. A licensed examiner should settle these.
+
+### Law changes that differ from older reviewers
+
+1. **Probation (RA 10707, 2015):** apply within the appeal period; may apply after a penalty is lowered on appeal; prior-conviction bar is more than six months and one day and/or a fine above ₱1,000; national security (not "security of the State"); discharge totally extinguishes liability; VPAs replace probation aides.
+2. **GCTA:** 20/23/25/30 days (RA 10592), retroactive (De Lima, 2019); convicted PDL including recidivists and heinous-crime convicts may earn it (Guinto, 2024). The December 2024 amended IRR was not opened; its text on study allowance and loyalty for excluded classes is unconfirmed, so no item gives TASTM or loyalty allowance to a heinous-crime convict.
+3. **Parole:** BPP Resolution 24-4-10 (2010) adds reclusion perpetua, terrorism, plunder and transnational crimes to the disqualifications. Older reviewers quote only Act 4103, Sec. 2.
+
+### Weak or secondary sources
+
+- BJMP Comprehensive Operations Manual 2015 and the BJMP TCMP Manual were read from reproductions (bjmp.gov.ph refused). A newer edition may exist.
+- BPP Revised Rules (2002) read from a reproduction; the BPP's 2006 manual and any resolution after 2010 (elderly thresholds of 65 or 70 appear in news) were not opened.
+- PPA pages and the 2016 IRR of PD 968 refused; PPA programs rest on UNAFEI papers. IRR of RA 10575 not opened.
+- Penology history: an open textbook (Wymore and Raber, LibreTexts) and Wikipedia pages (Howard, Panopticon, Maconochie, Crofton, Sykes, Goffman). Clemmer's book was not opened.
+- BuCor Manual 2024 allows a disciplinary cell up to two months, which conflicts with the Mandela Rules' 15-day limit. No item tests a BuCor cell duration.
+
+### Least sure
+
+- cora-022 and cora-025 (BJMP sanctions; reproduction), cora-031 (BuCor classification "on sentence alone"), cora-052 (reading "more than six months and one day"), cora-078 (Indeterminate Sentence computation), cora-090 (scope of Guinto; DOJ/DILG rules after it not opened), cora-092 (immediate release with a lesser included offense is our application of Art. 29), cora-103 and cora-107 (TCMP manual wording).

@@ -1,0 +1,122 @@
+# CORA practice items: one idea each
+
+- cora-001: retribution defined by desert and proportion
+- cora-002: John Howard and The State of the Prisons
+- cora-003: Auburn congregate silent system
+- cora-004: Bentham's Panopticon
+- cora-005: constitutional ban: physical or degrading punishment of prisoners
+- cora-006: general deterrence: example to the town
+- cora-007: specific deterrence: same offender
+- cora-008: rehabilitation through treatment and trade
+- cora-009: restorative justice meeting
+- cora-010: Pennsylvania versus Auburn contrast
+- cora-011: Sykes pains of imprisonment
+- cora-012: prisonization
+- cora-013: Mandela Rule 4 purposes
+- cora-014: Bangkok Rules: no segregation of pregnant women
+- cora-015: five-year sentence goes to BuCor
+- cora-016: provincial jail control
+- cora-017: district jail for clustered municipalities
+- cora-018: jail custody of certified violent mentally ill pending transfer
+- cora-019: BJMP head and rank
+- cora-020: therapeutic community within BuCor behavior modification
+- cora-021: BuCor reception and diagnostics classifies
+- cora-022: BJMP close confinement limit
+- cora-023: disciplinary board chair
+- cora-024: warden review of board decision
+- cora-025: dark cell prohibited
+- cora-026: BJMP entry age and degree
+- cora-027: admission: medical certificate within 24 hours
+- cora-028: admission: injury not on certificate
+- cora-029: detainee's written manifestation at reception
+- cora-030: women received only at CIW
+- cora-031: BuCor medium security by sentence
+- cora-032: no release on telephoned order
+- cora-033: release: check other pending cases
+- cora-034: count does not tally
+- cora-035: legal mail opened in inmate's presence
+- cora-036: leaving jail needs written court order
+- cora-037: counsel's right to visit
+- cora-038: women visitors searched by female officer
+- cora-039: noise barrage response
+- cora-040: hostage: first officer contains verbally
+- cora-041: incident commander: highest-ranking officer present
+- cora-042: suspected contagious disease: isolate and report
+- cora-043: contingency plans and dry runs
+- cora-044: riot plan: contain, evacuate, negotiate
+- cora-045: no total deprivation of food and water
+- cora-046: after riot: no collective punishment
+- cora-047: suicidal disclosure: immediate care
+- cora-048: after force: aid, report, review
+- cora-049: probation deadline: appeal period
+- cora-050: probation after penalty lowered on appeal
+- cora-051: maximum more than six years disqualifies
+- cora-052: prior conviction bar
+- cora-053: drug pushing: no probation
+- cora-054: investigation report periods
+- cora-055: ground to deny: needs institutional treatment
+- cora-056: mandatory conditions
+- cora-057: modification of conditions
+- cora-058: probation period for short sentences
+- cora-059: violation: court warrant and hearing
+- cora-060: effect of final discharge
+- cora-061: reprieve defined
+- cora-062: commutation defined
+- cora-063: amnesty versus pardon: effect
+- cora-064: amnesty as public act
+- cora-065: pardon needs final judgment
+- cora-066: pardon does not restore office
+- cora-067: amnesty congressional concurrence
+- cora-068: parole eligibility: minimum served
+- cora-069: reclusion perpetua bars parole
+- cora-070: parole supervision period
+- cora-071: transfer of residence on parole
+- cora-072: failure to report within 45 days
+- cora-073: pending new case: progress report
+- cora-074: recommitted parolee serves unexpired maximum
+- cora-075: deferment for safety risk
+- cora-076: no parole action while appeal pending
+- cora-077: ISL for special laws
+- cora-078: ISL computation with prision mayor
+- cora-079: certificate of final release and discharge
+- cora-080: GCTA first two years: 20 days
+- cora-081: loyalty allowance for staying
+- cora-082: granted allowances are not revoked
+- cora-083: full versus four fifths credit
+- cora-084: partial versus total extinction: conditional pardon
+- cora-085: release when detention equals maximum
+- cora-086: prescription of arresto mayor penalty
+- cora-087: computation: four fifths of 300 days
+- cora-088: computation: first-year GCTA plus study
+- cora-089: computation: loyalty one fifth versus two fifths
+- cora-090: recidivist convict may earn GCTA after Guinto
+- cora-091: retroactivity of RA 10592
+- cora-092: heinous charge: no immediate release
+- cora-093: revoking granted allowances
+- cora-094: served sentence but pending case
+- cora-095: bracket method for GCTA
+- cora-096: month-by-month grant
+- cora-097: Morning Meeting identified
+- cora-098: TC cardinal rule
+- cora-099: community as method
+- cora-100: static group identified
+- cora-101: encounter group purpose
+- cora-102: talk to versus pull-up
+- cora-103: purpose of TC hierarchy
+- cora-104: talk to applied
+- cora-105: dealt with for second offense
+- cora-106: general meeting for repeated cardinal breach
+- cora-107: learning experience limits
+- cora-108: orientation phase
+- cora-109: PPA ladderized TC phases
+- cora-110: PPA restorative dialogue
+- cora-111: volunteer probation assistant
+- cora-112: BuCor mandatory program
+- cora-113: monthly certificate for study allowance
+- cora-114: no ban on child visits as discipline
+- cora-115: voluntary submission: six months minimum
+- cora-116: exemption barred by prior offense
+- cora-117: pre-release versus post-release
+- cora-118: absolute pardon silent on suffrage
+- cora-119: release plan under Mandela Rules
+- cora-120: parole treatment plan
