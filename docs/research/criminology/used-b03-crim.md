@@ -20,3 +20,23 @@
 - crim-b03-018: ethics review before data collection
 - crim-b03-019: police help victim remove belongings
 - crim-b03-020: protection order: use of car regardless of ownership
+- crim-b03-021: field versus laboratory experiment
+- crim-b03-022: content analysis of news reports
+- crim-b03-023: Board composition: chairperson and four members
+- crim-b03-024: static versus dynamic risk factors
+- crim-b03-025: double-barrelled survey item
+- crim-b03-026: malpractice definition applied
+- crim-b03-027: arbitral award within thirty days
+- crim-b03-028: hypothesizing after results is unethical
+- crim-b03-029: booster shoplifter
+- crim-b03-030: debriefing after withheld purpose
+- crim-b03-031: peer selection versus socialization
+- crim-b03-032: low self-control from ineffective parenting
+- crim-b03-033: Board investigations follow PRC administrative rules
+- crim-b03-034: situational prevention: remove excuses
+- crim-b03-035: just-world belief and victim blaming
+- crim-b03-036: panel study of same students
+- crim-b03-037: bond to keep the peace under RA 9262
+- crim-b03-038: must report domestic call even after reconciliation
+- crim-b03-039: collective efficacy explains neighborhood difference
+- crim-b03-040: EO 82: Energy Secretary for energy supply threats
