@@ -15,3 +15,6 @@
 - **lead-112**: Chose North for blue field when hung across an east-west street; need to verify RA 8491 Sec 10/11.
 - **lead-117**: Chose blue side on casket's right; need to verify RA 8491 Sec 24.
 - **lead-118**: Chose left of stage as one faces it (speaker's right); need to verify RA 8491 Sec 10/17.
+
+## Batch 4 (lead-136 to lead-180)
+- **lead-140**: Chose Selling (1977 Hersey & Blanchard R2 = unable but willing); note that SLII (1985 Blanchard) maps high commitment / low competence (D1) to Directing/S1, so the model version matters.
