@@ -17,6 +17,8 @@ Go to the primary text. Fix the item (stem, option, key, explanation together) o
 
 ## 4. Read every item as an examiner
 Searches and scripts do not count as reading. Write one line per item to `<scratch>/notes-<file>.md`: id | strongest wrong option | why it fails, from the stem | verdict (`ok`, `fixed`, `doubt`).
+- Figure items: work the answer out from the figure data in the item (`figure`), not from the text; for loops redo hand and side; the stem, caption and labels do not give the answer away.
+- Cases are cited by their exact title and G.R. number.
 - One best answer, even for a lawyer who argues the other side. The case states every element and rules out the runner-up.
 - The cited law and section really say it, and the explanation is right about each wrong option.
 - The Bloom level is honest. Difficulty is real: no straw men, no length, shape or word tells.

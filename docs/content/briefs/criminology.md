@@ -37,6 +37,15 @@ A definition question is never `applying` or higher. Difficult means more reason
 - **`reference`:** the law and section, or author and topic: `RPC, Art. 248`, `RA 9165, Sec. 21 (as amended by RA 10640)`, `Henry system: ridge patterns`. No internal ids or page numbers.
 - **No repeats by idea** across the bank and boards. Keep a one-line-per-item list in `docs/research/criminology/used-<code>.md`.
 
+## Drawings (`fsci` mostly; `cdin` traffic items may use `road` and `picture` signs)
+The `forensic` figure in `src/types/figure.ts` draws fingerprints, ridge details, a cut-open cartridge, a rifled barrel, a fired bullet and a polygraph chart; samples are in `src/components/figures/samples.ts`. At least 12% of `fsci` practice items and 10% of each `fsci` board use one, and only when the item cannot be answered without reading it.
+- The drawing shows givens only. Never put the answer in the stem, caption or a label; labels are single capital letters that the stem names.
+- **Loops:** the drawing shows the side the ridges enter and leave by, seen on the page. Whether that is radial or ulnar depends on the hand, so the stem states the hand and that the picture shows a plain inked impression. Work it out twice.
+- **Patterns:** do not ask students to count ridges or trace whorls on a drawing; it is a diagram, not a real print.
+- **Barrel and bullet:** caliber is measured between opposite lands. The bullet is drawn nose up, and its marks lean to the side of the twist.
+- **Polygraph:** say what each tracing records only if the item does not ask it. Never claim a chart proves a lie.
+Check: `npx vitest run src/lib/figures.test.ts --testTimeout=60000`.
+
 ## Study files
 Counts and ids: `scripts/criminology-bank/plan.json`. At least 3 flashcards, 2 glossary words (one word, 3-10 capitals, unique) and 2 true/false per topic.
 
@@ -47,6 +56,8 @@ python3 scripts/check-straw-options.py <file> --list
 python3 scripts/build-eng-bank.py --check <part>                                                # must print PART OK
 python3 scripts/validate-eng-board-slice.py <CODE> src/data/mockBoards/crim/parts/<slice>.json  # must print OK
 ```
+When you shorten an option to fix a flag, read the whole item again: it must still be good English and still tempting. Cite cases by their exact title and G.R. number from the decision itself.
+
 Then read every item again as an examiner: could a lawyer or criminologist argue for another option? If yes, rewrite it.
 
 Write by hand in batches of 15 to 25; never generate items from a template script. Commit each batch: `content(criminology): <part> ...` ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`. Only your own files. Don't push. No subagents. Nothing about the project or its owner in web requests.

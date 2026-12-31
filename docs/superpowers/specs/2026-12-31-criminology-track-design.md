@@ -111,3 +111,14 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 - Deploy the waitlist page as soon as it is ready.
 - No license holder's review for now; handle it like the other licenses. **One writer and one fact-checker**, with Opus orchestrating. This replaces the agent split in section 6.
 - The flag stays off until the owner opens it. Pushing and the migration still need the owner's word.
+
+## 9. Progress
+
+| Part | Written | Checked |
+|---|---|---|
+| Waitlist page | live 2026-12-31 | yes |
+| App side, migration `20270102000000` | 2026-12-31 | tested on a local Postgres; not run on the live database |
+| Forensic drawings | 2026-12-31 | by eye, light and dark |
+| `CLAJ` practice, 250 + study files | 2026-12-31 | blind check: 249 of 250 agreed, 25 items changed |
+| `CDIN` | being written | |
+| `LEAD`, `FSCI`, `CRIM`, `CORA`, boards 1-3 | | |

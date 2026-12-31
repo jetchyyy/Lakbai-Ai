@@ -42,7 +42,7 @@ SUBJECTS = {
     'CLAJ': dict(field='criminology', track='crim', size=100, least=(250, 65, 35, 35), problems=0.0, figures=0.0),
     'LEAD': dict(field='criminology', track='crim', size=100, least=(180, 45, 20, 20), problems=0.0, figures=0.0),
     'CDIN': dict(field='criminology', track='crim', size=100, least=(250, 65, 30, 30), problems=0.0, figures=0.0),
-    'FSCI': dict(field='criminology', track='crim', size=100, least=(200, 55, 30, 30), problems=0.0, figures=0.0),
+    'FSCI': dict(field='criminology', track='crim', size=100, least=(200, 55, 30, 30), problems=0.0, figures=0.12),
     'CRIM': dict(field='criminology', track='crim', size=100, least=(200, 40, 25, 25), problems=0.0, figures=0.0),
     'CORA': dict(field='criminology', track='crim', size=100, least=(120, 30, 20, 20), problems=0.0, figures=0.0),
 }
