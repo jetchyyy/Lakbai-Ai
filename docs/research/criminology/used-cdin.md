@@ -51,3 +51,28 @@
 - cdin-049 analyzing: gunshot entry vs exit
 - cdin-050 analyzing: laceration vs incised in scalp
 - cdin-051 analyzing: missing person/death: manner of death cannot be assumed
+- cdin-052 manner of death categories
+- cdin-053 algor/livor/rigor identification: cooling
+- cdin-054 abrasion defined / pattern
+- cdin-055 contusion age cannot be dated precisely
+- cdin-056 incised vs stab
+- cdin-057 hesitation wounds context
+- cdin-058 drowning froth sign alive on entry
+- cdin-059 contact wound stellate over skull
+- cdin-060 chop wound features
+- cdin-061 decomposition: warm water speed, floating
+- cdin-062 analyzing rigor inconsistent posture
+- cdin-063 analyzing homicidal vs suicidal cuts
+- cdin-064 interview vs interrogation concept
+- cdin-065 admission vs confession definition
+- cdin-066 independently relevant statement concept
+- cdin-067 open-ended question first
+- cdin-068 rapport first
+- cdin-069 suspect invited: counsel before questioning
+- cdin-070 no lawyer available: no custodial investigation
+- cdin-071 assisting counsel disqualification
+- cdin-072 extrajudicial confession with waiver witnesses
+- cdin-073 visits right under 7438
+- cdin-074 torture: prolonged interrogation and sleep denial
+- cdin-075 analyzing: dying declaration elements vs other statement
+- cdin-076 analyzing: admission by silence in custody
