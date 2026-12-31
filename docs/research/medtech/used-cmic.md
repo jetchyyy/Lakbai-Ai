@@ -20,3 +20,23 @@
 - cmic-018: Glucose reagent strip pad principle (glucose oxidase-peroxidase double sequential reaction)
 - cmic-019: Ketone nitroprusside pad failing to detect beta-hydroxybutyric acid
 - cmic-020: Negative nitrite pad with Gram-positive cystitis lacking nitrate reductase
+- cmic-021: Speckled blood pad pattern from intact RBCs lysing on pad
+- cmic-022: Prehepatic hemolytic jaundice (negative urine bilirubin, markedly elevated urobilinogen)
+- cmic-023: Chart — Neonatal galactosemia (negative glucose oxidase, positive Clinitest copper reduction)
+- cmic-024: Chart — Bence Jones proteinuria (trace strip protein vs 3+ SSA precipitation)
+- cmic-025: Ascorbic acid causing false-negative blood and glucose on reagent strip
+- cmic-026: Highly alkaline urine pH 9.0 causing false-positive strip protein with negative SSA
+- cmic-027: Ictotest confirmatory tablet when phenazopyridine masks reagent strip bilirubin pad
+- cmic-028: Fresh light-protected urine required after room-temp light exposure oxidizes bilirubin/urobilinogen
+- cmic-029: Microscopy — Cystine hexagonal crystal in acidic urine (cystinuria)
+- cmic-030: Microscopy — Triple phosphate coffin-lid crystal in alkaline urine soluble in acetic acid
+- cmic-031: Microscopy — Leucine yellow-brown radial spheroid crystal in hepatic failure
+- cmic-032: Microscopy — Waxy cast (high refractive index, blunt ends, cracks, extreme stasis)
+- cmic-033: Microscopy — RBC cast in post-streptococcal glomerulonephritis
+- cmic-034: Microscopy — Fatty cast in nephrotic syndrome (Maltese cross, 4+ proteinuria)
+- cmic-035: Starch granules polarizing as Maltese cross without Sudan III lipid staining
+- cmic-036: Diaper/cotton fibers (flat, dark edges, birefringent) vs waxy casts
+- cmic-037: Sternheimer-Malbin supravital stain (crystal violet + safranin O) for urine sediment
+- cmic-038: Prussian blue stain confirming hemosiderin granules in renal tubular epithelial cells
+- cmic-039: Positive leukocyte esterase with 0-1 WBCs/hpf due to lysis in hypotonic alkaline urine
+- cmic-040: Yeast cells mimicking RBCs (blood negative, insoluble in 2% acetic acid, budding)
