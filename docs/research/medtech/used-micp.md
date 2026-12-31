@@ -1,0 +1,22 @@
+# Used ideas: MICP (Microbiology and Parasitology)
+
+- micp-001: SPS (0.025%-0.05%) as preferred blood culture anticoagulant
+- micp-002: Buffered glycerol saline (BGS) transport medium for Shigella/Salmonella stool
+- micp-003: Urine culture refrigeration (2-8C) or boric acid when plating delayed >2 h
+- micp-004: Cotton/wooden swabs toxic to Neisseria gonorrhoeae and Bordetella pertussis
+- micp-005: CSF held at room temp or 35C (never refrigerated) for cold-sensitive meningitidis/pneumococcus
+- micp-006: Sputum Gram stain rejection (>25 SEC, <10 PMN/LPF) under Murray-Washington/Bartlett
+- micp-007: Single blood culture bottle positive for S. epidermidis indicates skin contamination
+- micp-008: Foley catheter tip rejection due to urethral/perineal colonization on removal
+- micp-009: Excess SPS toxicity to Neisseria gonorrhoeae mitigated by gelatin
+- micp-010: Stool in formalin kills bacteria; 35C holding in Cary-Blair overgrows commensals
+- micp-011: Urine colony count table (0.001 mL loop) showing 3 morphotypes = contamination
+- micp-012: Dry aerobic swab kills obligate anaerobes in deep abscess specimen
+- micp-013: Standard autoclave sterilization cycle 121C at 15 psi for 15 min
+- micp-014: Cooling basal agar to 45-50C before adding defibrinated sheep blood
+- micp-015: 0.22 um membrane filtration for heat-labile media supplements (urea, antibiotics)
+- micp-016: TCBS agar boiled rather than autoclaved to prevent sucrose caramelization
+- micp-017: Low pH (6.2) in MacConkey agar turns neutral red pink at baseline
+- micp-018: Chocolate agar heating releases X (hemin) and V (NAD) factors
+- micp-019: Bile salts and crystal violet in MacConkey agar inhibit Gram-positive bacteria
+- micp-020: Sheep blood preferred over banked human blood (citrate/antibodies/dextrose)
