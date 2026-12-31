@@ -1033,3 +1033,7 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-EV-52** [C] Expert opinion may be received from a witness shown to possess the needed knowledge, skill, experience, training or education. Rule 130, Sec. 52.
 - **B3-EV-26** [C] A public record with admissible official copy is not removed from its office except on court order when inspection is essential. Rule 132, Sec. 26.
 - **B3-EV-28** [C] A custodian's certified statement that diligent search found no record is admissible to show the office has no such record. Rule 132, Sec. 28.
+- **B3-LOCALAPP** [C] Local application system: nozzles discharge agent directly on the burning material. 29 CFR 1910.155(c).
+- **B3-CIVPRO-7-4** [C] Verification attests allegations true from personal knowledge or authentic documents, no harassment or delay, evidentiary support. 2019 Rules of Civil Procedure, Rule 7, Sec. 4.
+- **B3-ROC-130-29** [C] A party's rights are not prejudiced by another's act, declaration or omission, save as the Rules provide. Rule 130, Sec. 29.
+- **B3-EV-22b** [C] Standards for comparison: admitted or treated as genuine by the party against whom offered, or proved genuine to the judge. Rule 132, Sec. 22.

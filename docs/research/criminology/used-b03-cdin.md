@@ -20,7 +20,7 @@
 - cdin-b03-018: fake prescription by an unlicensed person
 - cdin-b03-019: late application to hold initiation rites
 - cdin-b03-020: depression on stopping anabolic steroids
-- cdin-b03-021: dry powder versus dry chemical for metal fires
+- cdin-b03-021: nozzles aimed at the burning material: local application
 - cdin-b03-022: planning an emergency administrative rule
 - cdin-b03-023: demand for money before a fire as prima facie evidence
 - cdin-b03-024: suspending registration of an unsafe vehicle
@@ -62,7 +62,7 @@
 - cdin-b03-060: non-member bystander presumption at hazing
 - cdin-b03-061: meaning of an extinguisher's numerical rating
 - cdin-b03-062: ignition without flame contact
-- cdin-b03-063: untrained worker when a fire passes the incipient stage
+- cdin-b03-063: fire drawn toward a new opening
 - cdin-b03-064: harm specific to snorting cocaine
 - cdin-b03-065: distracted driving within 50 meters of a school
 - cdin-b03-066: cyber-squatting versus other data offenses
@@ -80,7 +80,7 @@
 - cdin-b03-078: products of complete combustion
 - cdin-b03-079: officer liability when a corporation is the fence
 - cdin-b03-080: fabric weave impression on a lead bullet
-- cdin-b03-081: third-party complaint for indemnity
+- cdin-b03-081: what a verification attests
 - cdin-b03-082: naming an accused by nickname when the true name is unknown
 - cdin-b03-083: officer who fails to testify in a drug case
 - cdin-b03-084: trafficked person not punished for acts caused by trafficking
@@ -91,7 +91,7 @@
 - cdin-b03-089: contents of a sufficient complaint
 - cdin-b03-090: observed facts versus hearsay inside an official report
 - cdin-b03-091: summoned bystander must help with a lawful arrest
-- cdin-b03-092: rapport reduces false confessions
+- cdin-b03-092: another person's statement does not bind an absent party
 - cdin-b03-093: debriefing a willing source
 - cdin-b03-094: documenting resuscitation marks
 - cdin-b03-095: offer to pay medical expenses is not proof of liability
