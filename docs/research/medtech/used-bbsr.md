@@ -180,3 +180,23 @@
 - bbsr-178: Weil-Felix OX-K agglutination in scrub typhus (Orientia tsutsugamushi)
 - bbsr-179: RPR prozone in secondary syphilis resolved by 1:16 dilution
 - bbsr-180: Biological false-positive RPR (1:2) with negative TP-PA and positive ANA in SLE
+- bbsr-181: H. pylori serum IgG persists after eradication (use stool Ag or urea breath test)
+- bbsr-182: CDC two-tier Lyme Western blot (2 of 3 IgM bands within 30 days)
+- bbsr-183: Fourfold rise in Leptospira MAT titer (1:50 to 1:400) confirms acute leptospirosis
+- bbsr-184: Congenital syphilis confirmed by infant RPR >=4-fold higher than maternal RPR
+- bbsr-185: 4th-gen HIV Ag/Ab combo detects p24 antigen + HIV-1/2 antibodies earlier
+- bbsr-186: Dengue NS1 antigen optimal on day 1-5 of acute fever
+- bbsr-187: RA 11166 Sec. 29 allows 15 to <18-year-old minor to consent to voluntary HIV test
+- bbsr-188: Davidsohn differential absorption (beef RBC absorbs, guinea pig kidney does not = EBV)
+- bbsr-189: Negative Monospot in young children does not rule out acute EBV
+- bbsr-190: Confirmed HIV-1 via reactive 4th-gen screen + HIV-1 differentiation assay
+- bbsr-191: Reactive anti-HCV + undetectable HCV RNA NAT = no current HCV infection
+- bbsr-192: Toxoplasma IgG avidity distinguishes recent vs past infection in pregnancy
+- bbsr-193: Acute HIV-1 (reactive 4th-gen, negative Ab differentiation, high HIV-1 RNA)
+- bbsr-194: Acute primary EBV profile (VCA-IgM+, VCA-IgG+, EBNA-1 IgG-)
+- bbsr-195: Acute HBV high infectivity (HBsAg+, HBeAg+, anti-HBc IgM+, anti-HBs-)
+- bbsr-196: HBV core window period (HBsAg-, anti-HBs-, anti-HBc IgM+)
+- bbsr-197: Resolved natural HBV immunity (HBsAg-, total anti-HBc+, anti-HBs+)
+- bbsr-198: Chronic HBV low infectivity (HBsAg+, HBeAg-, anti-HBe+, anti-HBc IgG+)
+- bbsr-199: Hepatitis D (delta agent) requires HBsAg to assemble its viral envelope
+- bbsr-200: Pronase/heat pretreatment in serum CrAg latex agglutination removes RF interference
