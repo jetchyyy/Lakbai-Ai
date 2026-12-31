@@ -40,3 +40,23 @@
 - cmic-038: Prussian blue stain confirming hemosiderin granules in renal tubular epithelial cells
 - cmic-039: Positive leukocyte esterase with 0-1 WBCs/hpf due to lysis in hypotonic alkaline urine
 - cmic-040: Yeast cells mimicking RBCs (blood negative, insoluble in 2% acetic acid, budding)
+- cmic-041: Positive nitrite + bacteria with negative LE from room-temp bacterial overgrowth
+- cmic-042: Post-marathon hyaline/finely granular casts -> repeat rested first-morning specimen
+- cmic-043: Chart — pH 8.5, nitrite+, LE 2+, triple phosphate/ammonium biurate (Proteus urease)
+- cmic-044: 12-hour Addis cast count calculation
+- cmic-045: Calcium oxalate/phosphate as ~75% of renal calculi (radio-opaque)
+- cmic-046: Staghorn calculi (struvite/triple phosphate) from urease-producing UTI
+- cmic-047: WBC casts localizing UTI to renal parenchyma (acute pyelonephritis vs cystitis)
+- cmic-048: Aminoglycoside-induced acute tubular necrosis (RTE cells, RTE casts, muddy brown casts)
+- cmic-049: Ferric chloride test for PKU (permanent blue-green color)
+- cmic-050: Brand's cyanide-nitroprusside test for cystinuria (red-purple color)
+- cmic-051: Pale, bulky, greasy, floating stools indicating steatorrhea/malabsorption
+- cmic-052: Melena from upper GI bleeding (gastric acid/bacteria converting Hb to hematin)
+- cmic-053: gFOBT dietary restriction (red meat myoglobin and plant peroxidases cause false positives)
+- cmic-054: Apt test (1% NaOH turns maternal HbA yellow-brown; fetal HbF stays pink)
+- cmic-055: Heated acetic acid + Sudan III showing split fats (intestinal malabsorption vs pancreatic)
+- cmic-056: Methylene blue fecal leukocytes indicating invasive bacterial diarrhea
+- cmic-057: CSF uniform blood, no clot, xanthochromic supernatant indicating subarachnoid hemorrhage
+- cmic-058: CSF web-like pellicle after 4C refrigeration in tuberculous meningitis
+- cmic-059: Paired blood glucose 30-60 min before LP for slow CSF glucose equilibration
+- cmic-060: CSF oligoclonal IgG bands absent from serum in multiple sclerosis

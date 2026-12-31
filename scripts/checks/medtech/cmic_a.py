@@ -15,3 +15,8 @@ def cmic_006():
 def cmic_013():
     reading, water_bias = 1.021, 0.003
     return reading - water_bias
+
+
+def cmic_044():
+    count, chamber_vol, res_vol, aliquot_vol, total_vol = 27, 0.0009, 1.0, 10, 600
+    return (count / chamber_vol) * (res_vol / aliquot_vol) * total_vol
