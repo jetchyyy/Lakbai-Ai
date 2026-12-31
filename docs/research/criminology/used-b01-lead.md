@@ -1,0 +1,102 @@
+# Mock Board 1 LEAD ideas used (one line per item)
+
+- lead-b01-001: three acts in Mintzberg role groups
+- lead-b01-002: PCG investigates maritime accident
+- lead-b01-003: satisficing radio supplier
+- lead-b01-004: information resource weak
+- lead-b01-005: anthem title, language, arrangement
+- lead-b01-006: custody visits by family and priest
+- lead-b01-007: vertical wall flag: blue on observer left
+- lead-b01-008: goal-setting theory case
+- lead-b01-009: permanently hoisted: Rizal Monument (distractors schools)
+- lead-b01-010: meaning of national motto
+- lead-b01-011: yellow notice for missing elderly
+- lead-b01-012: BFP fire safety evaluation clearance before building permit
+- lead-b01-013: control needs a standard first
+- lead-b01-014: new country name needs referendum
+- lead-b01-015: efficiency distinct from effectiveness
+- lead-b01-016: BFP files arson complaint
+- lead-b01-017: LTO vs LESP
+- lead-b01-018: 2,000 professionals cap
+- lead-b01-019: POSDCORB coordinating
+- lead-b01-020: Top Secret class
+- lead-b01-021: PATROL core values
+- lead-b01-022: BFP HAZMAT response
+- lead-b01-023: graduated symbol map
+- lead-b01-024: first-line: technical skill
+- lead-b01-025: authority matches responsibility
+- lead-b01-026: POSDCORB reporting
+- lead-b01-027: nonprogrammed decision
+- lead-b01-028: single-use plan: fiesta
+- lead-b01-029: democratic vs laissez-faire sergeants
+- lead-b01-030: McClelland need for achievement
+- lead-b01-031: 2013 spot check: reasonable suspicion
+- lead-b01-032: flag in parade with non-national flags
+- lead-b01-033: Hersey-Blanchard delegating
+- lead-b01-034: Peel: police are the public
+- lead-b01-035: transformational after scandal
+- lead-b01-036: PDEA custody of drugs no longer needed as evidence
+- lead-b01-037: critical patriotism vs blind loyalty
+- lead-b01-038: bayanihan vs mob punishment
+- lead-b01-039: Theory X assumption
+- lead-b01-040: unidentified visitor: courteous verification
+- lead-b01-041: Mintzberg leader role: coaching
+- lead-b01-042: full public disclosure policy
+- lead-b01-043: top managers: long-range
+- lead-b01-044: rational model: evaluate after implementing
+- lead-b01-045: active soldier appointed to civilian post
+- lead-b01-046: warrantless arrest: inform authority and cause
+- lead-b01-047: rule as standing plan
+- lead-b01-048: Herzberg motivators
+- lead-b01-049: distance decay
+- lead-b01-050: solid wall: access gained, surveillance lost
+- lead-b01-051: search: detailed receipt
+- lead-b01-052: NBI: threat against Senate President
+- lead-b01-053: overlay street lights with robbery points
+- lead-b01-054: confirmation bias
+- lead-b01-055: trim hedges: natural surveillance
+- lead-b01-056: civil service may be required (Art II Sec 4)
+- lead-b01-057: BI enforces alien laws
+- lead-b01-058: Michigan employee-centered
+- lead-b01-059: deployment vs employment
+- lead-b01-060: SARA analysis step
+- lead-b01-061: traditional reactive model
+- lead-b01-062: anchoring
+- lead-b01-063: hot spot meaning
+- lead-b01-064: POSDCORB budgeting
+- lead-b01-065: alley gate access control
+- lead-b01-066: custodial report read by counsel
+- lead-b01-067: PNP issues firearm license
+- lead-b01-068: vehicles stop at anthem
+- lead-b01-069: grid 9,9 vs 5,5
+- lead-b01-070: esprit de corps
+- lead-b01-071: casket flag folded to heirs
+- lead-b01-072: effective but not efficient
+- lead-b01-073: pre-licensing training before LESP
+- lead-b01-074: 2013 checkpoint needs commissioned officer
+- lead-b01-075: youth patriotism Art II Sec 13
+- lead-b01-076: freedom park vs street assembly
+- lead-b01-077: secret detention under RA 9745
+- lead-b01-078: utang na loob vs public duty
+- lead-b01-079: BOC decides deportation
+- lead-b01-080: no dipping of flag
+- lead-b01-081: conceptual skill for higher post
+- lead-b01-082: provisional arrest: release after 20 days
+- lead-b01-083: need to know over rank
+- lead-b01-084: scalar chain
+- lead-b01-085: PATROL mission done with community support
+- lead-b01-086: escalation vs evidence-based persistence
+- lead-b01-087: Delphi vs nominal group
+- lead-b01-088: tactical plan
+- lead-b01-089: kernel density smooths over barrier
+- lead-b01-090: pledge: stand at attention
+- lead-b01-091: repeat victimization: harden store
+- lead-b01-092: Philippine anthem played first
+- lead-b01-093: red field up: war
+- lead-b01-094: NHCP implements Flag Code
+- lead-b01-095: territorial reinforcement
+- lead-b01-096: threshold capacity
+- lead-b01-097: program as single-use plan
+- lead-b01-098: framing effect
+- lead-b01-099: path-goal theory
+- lead-b01-100: interpreters for language barrier

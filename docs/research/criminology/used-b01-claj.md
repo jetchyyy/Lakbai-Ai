@@ -1,0 +1,102 @@
+# Mock Board 1 CLAJ ideas used (one line per item)
+
+- claj-b01-001: grave coercion: landlord forces tenant back
+- claj-b01-002: certified copy of civil registry entry
+- claj-b01-003: live-in partner killed asleep: murder not parricide
+- claj-b01-004: lupon excluded by fine over 5,000
+- claj-b01-005: escapee arrested months later
+- claj-b01-006: bail application does not waive arrest/PI objections before plea
+- claj-b01-007: custodial statement vs private remark to neighbor
+- claj-b01-008: motion to quash after plea: defect of form waived
+- claj-b01-009: same degree: accomplice frustrated = principal attempted
+- claj-b01-010: anonymous note fails prima facie quantum
+- claj-b01-011: caregiver fails to return child: Art 270
+- claj-b01-012: brigandage punishes forming the band
+- claj-b01-013: loss of hearing = serious physical injuries
+- claj-b01-014: indirect bribery: gift by reason of office
+- claj-b01-015: NBI identification of disaster dead
+- claj-b01-016: offer of compromise: negligence exception vs intentional
+- claj-b01-017: over 70 mitigating
+- claj-b01-018: police officer helps friend escape: accessory
+- claj-b01-019: defense of stranger with resentment
+- claj-b01-020: SSA online harassment imprescriptible
+- claj-b01-021: court may stop cumulative evidence
+- claj-b01-022: Art 332 son takes from mother: civil only
+- claj-b01-023: light felony unfinished: property vs public order
+- claj-b01-024: x-ray film is documentary
+- claj-b01-025: motion to strike answer given before objection
+- claj-b01-026: hazing: house owner with knowledge
+- claj-b01-027: reiteracion definition
+- claj-b01-028: fine-only 30,000: light felony
+- claj-b01-029: amparo: substantial evidence
+- claj-b01-030: arrest by submission
+- claj-b01-031: premature marriage repealed
+- claj-b01-032: disguise by mask
+- claj-b01-033: one warrant for three offenses void
+- claj-b01-034: RA 3019 low salary grade: RTC
+- claj-b01-035: plain view fails: notebook must be opened
+- claj-b01-036: prosecution cannot call accused
+- claj-b01-037: libel by printed leaflets
+- claj-b01-038: duplicate admissible like original
+- claj-b01-039: statement offered not for truth: not hearsay
+- claj-b01-040: night service without direction: wait
+- claj-b01-041: classification limited to existing conditions
+- claj-b01-042: preliminary investigation is executive function
+- claj-b01-043: outraging the corpse qualifies murder
+- claj-b01-044: bad post-dated check estafa
+- claj-b01-045: who goes to BuCor: over 3 years
+- claj-b01-046: refreshing memory: writing shown to adverse party
+- claj-b01-047: arbitrary detention: officer jails vendor
+- claj-b01-048: physician privilege civil only
+- claj-b01-049: ATA proscription by Court of Appeals
+- claj-b01-050: simple imprudence definition
+- claj-b01-051: chartered city: file with prosecutor
+- claj-b01-052: ordinary witness: looked drunk
+- claj-b01-053: conspiracy of four: killing outside common design
+- claj-b01-054: barangay settlement after six months: court action
+- claj-b01-055: judicial admission needs no proof
+- claj-b01-056: private slap without injury: slight physical injuries
+- claj-b01-057: live-link child account is testimony
+- claj-b01-058: provincial director bribery above 1M: Sandiganbayan
+- claj-b01-059: business record hearsay exception
+- claj-b01-060: principal by direct force
+- claj-b01-061: medical report corroborates eyewitness
+- claj-b01-062: locked chest inside house: robbery with force
+- claj-b01-063: death pending appeal extinguishes fine
+- claj-b01-064: who gets lower penalty for infanticide
+- claj-b01-065: concubinage: mistress in conjugal dwelling
+- claj-b01-066: habeas corpus fails vs final judgment
+- claj-b01-067: RTC residual jurisdiction
+- claj-b01-068: burden of evidence definition
+- claj-b01-069: accomplice lends knife
+- claj-b01-070: evasion of service: convict escapes
+- claj-b01-071: ignominy vs cruelty
+- claj-b01-072: private custodian: one degree lower
+- claj-b01-073: Act 3326 period for 4-year offense
+- claj-b01-074: oral defamation shouted in market
+- claj-b01-075: PNP supervises security agencies and private detectives
+- claj-b01-076: witness may refuse question vs accused may refuse stand
+- claj-b01-077: best facts for valid consent
+- claj-b01-078: killing by fire is murder
+- claj-b01-079: co-accused follow to Sandiganbayan
+- claj-b01-080: oral waiver of counsel invalid
+- claj-b01-081: no inference upon inference
+- claj-b01-082: qualified seduction by house helper
+- claj-b01-083: exclusion of witnesses
+- claj-b01-084: adultery: man unaware she is married
+- claj-b01-085: amnesty needs Congress concurrence
+- claj-b01-086: affidavit of absent witness: confrontation
+- claj-b01-087: demurrer to evidence meaning
+- claj-b01-088: Art 2 extraterritorial: officer functions
+- claj-b01-089: affray with identified killer: homicide
+- claj-b01-090: object orally right after offer
+- claj-b01-091: calamity evasion surrender: deduction
+- claj-b01-092: state witness motion too late after prosecution rests
+- claj-b01-093: SSA workplace: subordinate or peers
+- claj-b01-094: post-conviction bail denied: offense while on probation
+- claj-b01-095: passion or obfuscation
+- claj-b01-096: no extradition treaty interrupts penalty prescription
+- claj-b01-097: ATA repealed Human Security Act
+- claj-b01-098: parricide of grandmother
+- claj-b01-099: fulfillment of duty in arrest
+- claj-b01-100: arraignment personal vs waivable presence
