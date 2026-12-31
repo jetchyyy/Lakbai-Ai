@@ -20,3 +20,23 @@
 - lead-b02-018: Confidential classification: administrative embarrassment or injury to individual
 - lead-b02-019: PCG attached to DOTr / aids to navigation
 - lead-b02-020: problem-oriented policing is Herman Goldstein's
+- lead-b02-021: human skill definition
+- lead-b02-022: representativeness bias
+- lead-b02-023: hindsight bias
+- lead-b02-024: Maslow: satisfied need no longer motivates
+- lead-b02-025: flag not used as tablecloth/covering
+- lead-b02-026: training agency letter of authority from SOSIA
+- lead-b02-027: close family ties vs public duty: nepotism
+- lead-b02-028: policy vs procedure distinction
+- lead-b02-029: DILG Secretary ex officio chair of NAPOLCOM
+- lead-b02-030: National Flag Day May 28
+- lead-b02-031: permitted rally: isolate violators, no dispersal
+- lead-b02-032: second generation CPTED connectivity
+- lead-b02-033: weighted decision matrix
+- lead-b02-034: crab mentality
+- lead-b02-035: concurrent control
+- lead-b02-036: BI enforces alien registration laws under DOJ
+- lead-b02-037: body-worn camera failure in search warrant makes evidence inadmissible
+- lead-b02-038: AFP member campaigning: partisan politics except voting
+- lead-b02-039: PDEA coordination: PNP and Customs keep close coordination
+- lead-b02-040: transactional leadership: contingent reward
