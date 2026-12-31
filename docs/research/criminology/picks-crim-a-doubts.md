@@ -8,3 +8,8 @@
 - `crim-066`: Chose "He cannot be admitted, but his immediate family may be given protection" under RA 6981 Sec. 4, want to verify exact statutory wording for law enforcement officers.
 - `crim-081`, `crim-082`: Answered based on PRC Oath of Professionals, will verify current wording on prc.gov.ph after blind solving.
 - `crim-092`: Chose "A grave offense, with two years' suspension or revocation of license" under Chapter V of the 2024 Code.
+
+## Batch 3 (crim-101 to crim-150)
+- `crim-124`: Chose "Tertiary" intervention for a youth who has already offended to prevent re-offending; will verify RA 9344 IRR definitions of primary/secondary/tertiary.
+- `crim-147`: Chose "Barangay officials and social welfare personnel" for domestic disturbance response under PNP POP; will verify 2021 PNP POP.
+- `crim-149`: Chose "Place one Incident Commander in charge, through whom orders pass"; will find and cite source.
