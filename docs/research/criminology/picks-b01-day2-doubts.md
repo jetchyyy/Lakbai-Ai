@@ -7,3 +7,8 @@
 - `cdin-b01-025`: Chose "They are prima facie evidence of arson"; verify PD 1613 Sec. 6 exact threshold for prior fires under same policy.
 - `cdin-b01-026`: Chose "It is perpetually revoked" for professional license 1st DUI conviction under RA 10586; verify Sec. 12.
 - `cdin-b01-028`: Chose "By saying that a final report will follow"; verify PNP Criminal Investigation Manual progress report closing rule.
+
+## Batch 2: cdin-b01-051 to cdin-b01-100
+- `cdin-b01-055`: Chose "They are inadmissible for the offense named in the warrant" under A.M. No. 21-06-08-SC; verify exact scope of inadmissibility.
+- `cdin-b01-087`: Chose "Dealing in second-hand parts from a carnapped vehicle"; verify exact provision in RA 10883 vs Anti-Fencing Law.
+- `cdin-b01-095`: Chose "Qualified theft" (cashier has only material possession, not juridical possession); verify against estafa.
