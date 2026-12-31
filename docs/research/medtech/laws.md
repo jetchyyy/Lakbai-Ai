@@ -23,7 +23,7 @@ Read 2027-01-01. `[C]` = the official or primary text was opened and read on 202
 | RA10912 | Continuing Professional Development Act of 2016 (21 Jul 2016) | LP/statutes/repacts/ra2016/ra_10912_2016.html |
 | RA10968 | Philippine Qualifications Framework (PQF) Act (16 Jan 2018) | LP/statutes/repacts/ra2018/ra_10968_2018.html |
 | PRB72 | Code of Ethics of the Medical Technology Profession, PRB Res. No. 72, s. 2022 (eff. 2 Oct 2022) | https://www.prc.gov.ph/sites/default/files/2022-72%20published.pdf |
-| HCWM4 | DOH Health Care Waste Management Manual, 4th Edition (2020) | https://www.washinhcf.org/wp-content/uploads/2020/04/DOH-Health-Care-Waste-Management-Manual_4th-Edition_FINAL.pdf |
+| HCWM4 | DOH Health Care Waste Management Manual, 4th Edition (2020) | https://medbox.org/index.php/dl/6110e504321b6908df0163e4 |
 | AO2021-0037 | New Rules and Regulations Governing the Regulation of Clinical Laboratories (replaces AO 2007-0027) | Not opened (`doh.gov.ph` refused / `hfsrb.doh.gov.ph` behind Cloudflare) `[?]` |
 | AO2008-0008 | Rules and Regulations Governing the Regulation of Blood Service Facilities (and AO 2008-0008-A) | Not opened (`doh.gov.ph` refused / `hfsrb.doh.gov.ph` behind Cloudflare) `[?]` |
 

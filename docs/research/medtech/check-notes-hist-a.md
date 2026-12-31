@@ -24,7 +24,7 @@ Blind solve: `docs/research/medtech/picks-hist-a.json` committed before opening 
 - **RA 10912 Sec. 10** — `https://lawphil.net/statutes/repacts/ra2016/ra_10912_2016.html` — *"mandatory requirement in the renewal of the PICs of all registered and licensed professionals"*
 - **RA 10968 Sec. 3** — `https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html` — *"standards of knowledge, skills and values acquired in different ways and methods"*
 - **PRB Res. No. 72, s. 2022** — `https://www.prc.gov.ph/sites/default/files/2022-72%20published.pdf` — *"preserve independent decision-making and uphold public confidence"* / *"duty-bound to report to the proper authorities illegal acts"* / *"reprimand, suspend, or revoke the Certificate of Registration"* / *"more than one employer only when there is no conflict of interest"*
-- **DOH HCWM Manual (4th ed., 2020)** — `https://www.washinhcf.org/wp-content/uploads/2020/04/DOH-Health-Care-Waste-Management-Manual_4th-Edition_FINAL.pdf` (confirmed via search snippets; direct URL returned 404) — *"Waste that has been poorly segregated should never be re-sorted"* / *"Liquid chemical wastes should never be mixed or disposed of down the drain"*
+- **DOH HCWM Manual (4th ed., 2020)** — `https://medbox.org/index.php/dl/6110e504321b6908df0163e4` (opened by the lead 2027-01-01: PDF pp. 90, 91, 95) — *"Waste that has been poorly segregated should never be re-sorted"* / *"Liquid chemical wastes should never be mixed or disposed of down the drain"*
 
 ## Examiner Item-by-Item Notes (120 items)
 
