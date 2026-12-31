@@ -80,3 +80,23 @@
 - lead-b01-078: utang na loob vs public duty
 - lead-b01-079: BOC decides deportation
 - lead-b01-080: no dipping of flag
+- lead-b01-081: conceptual skill for higher post
+- lead-b01-082: provisional arrest: release after 20 days
+- lead-b01-083: need to know over rank
+- lead-b01-084: scalar chain
+- lead-b01-085: PATROL mission done with community support
+- lead-b01-086: escalation vs evidence-based persistence
+- lead-b01-087: Delphi vs nominal group
+- lead-b01-088: tactical plan
+- lead-b01-089: kernel density smooths over barrier
+- lead-b01-090: pledge: stand at attention
+- lead-b01-091: repeat victimization: harden store
+- lead-b01-092: Philippine anthem played first
+- lead-b01-093: red field up: war
+- lead-b01-094: NHCP implements Flag Code
+- lead-b01-095: territorial reinforcement
+- lead-b01-096: threshold capacity
+- lead-b01-097: program as single-use plan
+- lead-b01-098: framing effect
+- lead-b01-099: path-goal theory
+- lead-b01-100: interpreters for language barrier
