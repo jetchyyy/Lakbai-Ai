@@ -60,3 +60,23 @@
 - lead-b02-058: half-mast for governor three days
 - lead-b02-059: BP 880: no action within two working days means granted
 - lead-b02-060: problem-oriented model case
+- lead-b02-061: BP 880: police contingent 100 meters
+- lead-b02-062: departmentation by territory
+- lead-b02-063: impersonality of bureaucracy
+- lead-b02-064: marauder vs commuter
+- lead-b02-065: no lawyer available: no custodial investigation
+- lead-b02-066: project definition single-use
+- lead-b02-067: Balanced scorecard perspective order learning and growth to process excellence
+- lead-b02-068: second generation CPTED community culture
+- lead-b02-069: renounce nuclear weapons: evaluate proposal
+- lead-b02-070: private security agency: Filipino citizens or wholly Filipino-owned
+- lead-b02-071: PLEB handles complaints with penalty over 30 days
+- lead-b02-072: BP 880: if police asked to assist, no firearms
+- lead-b02-073: departmentation by function
+- lead-b02-074: flag sheet: ceremonial lowering catches, no touch beneath
+- lead-b02-075: sangguniang member half-mast day of interment
+- lead-b02-076: middle manager role: link top and first-line
+- lead-b02-077: Blake and Mouton 1,1 impoverished
+- lead-b02-078: feedforward control
+- lead-b02-079: outcome bias: good decision bad outcome
+- lead-b02-080: modifiable areal unit problem
