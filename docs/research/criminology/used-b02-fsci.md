@@ -60,3 +60,23 @@
 - fsci-b02-058: 100 mm lens for impression
 - fsci-b02-059: JPEG not accepted
 - fsci-b02-060: ejection step
+- fsci-b02-061: drawing: whorl on right thumb and left little: 2 over 17
+- fsci-b02-062: drawing: left index ulnar loop with right arch: A over U
+- fsci-b02-063: aerial photographs
+- fsci-b02-064: Faulds 1880
+- fsci-b02-065: UV protection
+- fsci-b02-066: drawing: symptomatic question reaction
+- fsci-b02-067: see-through mark incomplete
+- fsci-b02-068: DNA profile release
+- fsci-b02-069: wad in shotshell
+- fsci-b02-070: tape zoom lens barrel
+- fsci-b02-071: photograph from witness position
+- fsci-b02-072: fixed-focus camera too close
+- fsci-b02-073: Duquenois-Levine result
+- fsci-b02-074: dried blood on immovable wall
+- fsci-b02-075: toner sticks to plastic sleeve
+- fsci-b02-076: irrelevant private topics in screening
+- fsci-b02-077: property receipt without value
+- fsci-b02-078: Mosso's scientific cradle
+- fsci-b02-079: deceased body to room temperature
+- fsci-b02-080: drawing: spur
