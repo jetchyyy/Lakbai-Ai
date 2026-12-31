@@ -9,8 +9,8 @@
 - claj-b02-007: bail filed in another court when arrested elsewhere
 - claj-b02-008: ruling on objection must be immediate
 - claj-b02-009: accessory by helping murderer escape (private person)
-- claj-b02-010: good conduct allowances partial extinction
-- claj-b02-011: release when detention reaches 30 days for destierro
+- claj-b02-010: ten-year prescription for crimes with correctional penalty
+- claj-b02-011: bail effective until RTC judgment promulgated
 - claj-b02-012: plea of guilty with exculpatory evidence is withdrawn
 - claj-b02-013: impossible crime by inadequate means vs attempted
 - claj-b02-014: verbal insult is not unlawful aggression
@@ -61,7 +61,7 @@
 - claj-b02-059: kidnapping for ransom regardless of short detention
 - claj-b02-060: unjust vexation
 - claj-b02-061: right to independent physical exam before and after interrogation
-- claj-b02-062: adultery complaint when paramour already dead
+- claj-b02-062: adultery needs proof of intercourse; affectionate messages insufficient
 - claj-b02-063: separated spouses: parricide still
 - claj-b02-064: mutiny / piracy by crew: mutiny on high seas
 - claj-b02-065: killing with aid of armed men is murder
@@ -77,7 +77,7 @@
 - claj-b02-075: person under inquest may apply for bail
 - claj-b02-076: suppressed evidence presumption
 - claj-b02-077: attempted: two degrees lower from reclusion temporal
-- claj-b02-078: libel committed via radio
+- claj-b02-078: adultery cannot be prosecuted on a neighbor's complaint
 - claj-b02-079: preparatory act is not attempt
 - claj-b02-080: deformity from lost teeth: serious physical injuries
 - claj-b02-081: nullum crimen / no penalty not prescribed by law before commission
@@ -90,7 +90,7 @@
 - claj-b02-088: liability for wrong different from that intended (praeter intentionem)
 - claj-b02-089: forcible abduction applies to female victim only
 - claj-b02-090: warrant issued without judge's personal examination invalid
-- claj-b02-091: Family Court for minor victim even for small penalty
+- claj-b02-091: cybercrime violations tried by RTC regardless of low penalty
 - claj-b02-092: SSA qualified: uniformed member in uniform
 - claj-b02-093: officer need not possess warrant at arrest
 - claj-b02-094: wound/scar shown to court is object evidence
