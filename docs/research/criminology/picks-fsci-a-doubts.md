@@ -6,3 +6,8 @@
 
 ## Batch 2 (fsci-051 to fsci-100)
 - `fsci-076`: Army guidance on surveillance in fading light — picked `Open the lens wide to gain a fast shutter speed`, though will verify against the exact Army manual wording.
+
+## Batch 3 (fsci-101 to fsci-150)
+- `fsci-115`: US Army guide requested repetitions for a disputed check signature — unsure between `About 25` and `About 10`. Picked `About 25`.
+- `fsci-131`: BSP 1000-piso paper note OVI + foil patch color shift — picked `Both features should change color, so the note is suspect`, will verify NGC/ENGC 1000-piso paper note security features.
+- `fsci-135`: Hydrosphygmograph — picked `Cesare Lombroso`, slight doubt with `Angelo Mosso`.
