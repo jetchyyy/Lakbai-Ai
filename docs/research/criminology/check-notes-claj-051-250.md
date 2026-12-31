@@ -1,0 +1,256 @@
+# Independent fact-check notes: claj-051 to claj-250
+
+## 1. Law lines checked (id | URL opened | deciding quote under 20 words | status)
+
+- `RPC-11` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "First. Unlawful aggression; Second. Reasonable necessity of the means employed to prevent or repel it" | `[C]`
+- `RPC-12` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "imbecile or an insane person, unless the latter has acted during a lucid interval" | `[C]`
+- `JJ-S6` | https://lawphil.net/statutes/repacts/ra2006/ra_9344_2006.html | "fifteen (15) years of age or under ... exempt from criminal liability" | `[C]`
+- `BWS` | https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html | "Battered Woman Syndrome ... do not incur any criminal and civil liability" | `[C]`
+- `RPC-13` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "voluntarily surrendered himself ... or had voluntarily confessed his guilt before the court prior to presentation of the evidence" | `[C]`
+- `RPC-14` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "committed in the dwelling of the offended party, if the latter has not given provocation" | `[C]`
+- `RPC-15` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Intoxication of the offender shall be taken into consideration as a mitigating circumstances when the offender has committed a felony" | `[C]`
+- `RPC-23` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "A pardon of the offended party does not extinguish criminal action except as provided in Article 344" | `[C]`
+- `RPC-89` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "By the death of the convict, as to the personal penalties; and as to pecuniary penalties, liability therefor is extinguished" | `[C]`
+- `RPC-90` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "The crime of oral defamation and slander by deed shall prescribe in six months." | `[C]`
+- `RPC-91` | https://lawphil.net/judjuris/juri2025/apr2025/gr_258563_2025.html | "filing of the criminal complaint before the DOJ ... shall toll the running of the prescriptive period." | `[C]`
+- `RPC-92-93` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "prescription of penalties shall commence to run from the date when the culprit should evade the service of his sentence" | `[C]`
+- `RPC-94` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Criminal liability is extinguished partially: 1. By conditional pardon; 2. By commutation of the sentence" | `[C]`
+- `RPC-246` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Any person who shall kill his father, mother, or child, whether legitimate or illegitimate" | `[C]`
+- `RPC-247` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Any legally married person who having surprised his spouse in the act of committing sexual intercourse ... shall suffer destierro" | `[C]`
+- `RPC-248` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "1. With treachery ... 2. In consideration of a price, reward, or promise. 3. By means of ... poison" | `[C]`
+- `RPC-251` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "cannot be ascertained who actually killed the deceased, the person or persons who inflicted serious physical injuries" | `[C]`
+- `RPC-253` / `RPC-255` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Any person who shall assist another to commit suicide"; "murder of any child less than three days of age" | `[C]`
+- `RPC-254` / `RPC-155` | https://lawphil.net/statutes/repacts/ra2022/ra_11926_2022.html | "Any person who shall wilfully and indiscriminately discharge any firearm ... shall suffer the penalty of arresto mayor" | `[C]`
+- `RPC-262-266` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "illness or incapacity for labor for more than 30 days"; "incapacitate ... for ten days or more" | `[C]`
+- `RPC-266A` | https://lawphil.net/statutes/repacts/ra2022/ra_11648_2022.html | "By a person who shall have carnal knowledge of another person ... under sixteen (16) years of age" | `[C]`
+- `RPC-267` / `RPC-268` / `RPC-269` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "If the person kidnapped or detained shall be a minor, female or a public officer." | `[C]`
+- `RPC-282-283` / `RPC-286-287` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "by means of violence, shall seize anything belonging to his debtor for the purpose of applying the same" | `[C]`
+- `ART-299` / `ART-305` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "Through an opening not intended for entrance or egress"; "genuine keys stolen from the owner" | `[C]`
+- `RPC-308` / `RPC-310` / `ART-312` / `RPC-327` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "having found lost property, shall fail to deliver the same"; "committed by a domestic servant" | `[C]`
+- `THEFT-POSSESSION` | https://lawphil.net/judjuris/juri2011/oct2011/gr_193479_2011.html | "employee who receives money for the employer acquires only physical or material possession, not juridical possession" | `[C]`
+- `RPC-315` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "misappropriating or converting ... money, goods, or any other personal property received by the offender in trust or on commission" | `[C]`
+- `PD532` / `RPC-122` / `RPC-123` | https://lawphil.net/statutes/presdecs/pd1974/pd_532_1974.html | "Highway Robbery/Brigandage. The seizure of any person ... or taking of property ... on any Philippine Highway" | `[C]`
+- `RPC-125` / `RPC-128` / `RPC-130` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "not being authorized by judicial order, shall enter any dwelling against the will of the owner" | `[C]`
+- `RPC-148` / `RPC-149` / `RPC-156` / `RPC-200` / `RPC-210` / `RPC-211A` / `RPC-224` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "force or intimidation upon any person coming to the aid of the authorities" | `[C]`
+- `RPC-333` / `RPC-334` / `RPC-337` / `RPC-338` / `RPC-342` / `RPC-344` / `RPC-349` | https://lawphil.net/statutes/repacts/ra2022/ra_11648_2022.html | "The seduction of a minor, sixteen and over but under eighteen years of age" | `[C]`
+- `RPC-353` / `RPC-355` / `RPC-359` / `RPC-364` | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "any intrigue which has for its principal purpose to blemish the honor or reputation of a person" | `[C]`
+- `TIP-S4` / `TIP-S6` | https://lawphil.net/statutes/repacts/ra2022/ra_11862_2022.html | "debt bondage"; "when the offense is committed during a crisis, public health concern, disaster" | `[C]`
+- `ATA-S4` / `ATA-S16` / `ATA-S29` | https://lawphil.net/statutes/repacts/ra2020/ra_11479_2020.html | "advocacy, protest, dissent ... are not terrorism"; "fourteen (14) calendar days" | `[C]`
+- `HAZ-S2` / `HAZ-S3` / `HAZ-S14` | https://lawphil.net/statutes/repacts/ra2018/ra_11053_2018.html ; https://lawphil.net/judjuris/juri2020/jan2020/gr_208162_2020.html | "presence during hazing is prima facie evidence of participation as principal" (upheld in Fuertes) | `[C]`
+- `SSA` | https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html | "Catcalling refers to unwanted remarks ... wolf-whistling"; "PNP Anti-Cybercrime Group" | `[C]`
+- `EV-128` to `EV-133` | https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html | "printout or other output ... shown to reflect the data accurately, is an 'original'"; "moral certainty" | `[C]`
+- `EV-EQUIPOISE` | https://lawphil.net/judjuris/juri2016/apr2016/gr_207662_2016.html | "where the evidence in a criminal case is evenly balanced, the constitutional, presumption of innocence tilts" | `[C]`
+- `HR-4200` | https://lawphil.net/statutes/repacts/ra1965/ra_4200_1965.html | "not being authorized by all the parties to any private communication ... to tap any wire or cable" | `[C]`
+- `COURT-MTC` / `COURT-RTC` / `COURT-SB` / `COURT-FAM` | https://lawphil.net/statutes/repacts/ra1994/ra_7691_1994.html ; https://lawphil.net/statutes/repacts/ra2015/ra_10660_2015.html ; https://lawphil.net/statutes/repacts/ra1997/ra_8369_1997.html | "not exceeding six (6) years irrespective of the amount of fine"; "does not exceed One million pesos" | `[C]`
+- `PI-DC28` / `PI-QUANTUM` | https://lawphil.net/judjuris/juri2025/apr2025/gr_258563_2025.html ; https://lawphil.net/judjuris/juri2025/nov2025/gr_280455_2025.html | "penalty prescribed by the law is imprisonment of one day to six years ... summary investigation ... one day to one year" | `[C]`
+- `ROC-110` to `ROC-126` | https://lawphil.net/courts/rules/rc_110-127_crim.html | "plead guilty to a lesser offense which is necessarily included in the offense charged" | `[C]`
+- `SEARCH-*` | https://lawphil.net/judjuris/juri1999/jan1999/gr_125299_1999.html ; https://lawphil.net/judjuris/juri2020/jun2020/gr_244045_2020.html | "an unverified anonymous tip alone does not give probable cause" (Sapla) | `[C]`
+- `BWC-SEARCH-EFFECT` | https://lawphil.net/judjuris/juri2023/jan2023/gr_244842_2023.html | "Rule 3, Section 7 of the Body Camera Resolution excludes evidence procured through search warrants that fail" | `[C]`
+- `BWC-ARREST-EFFECT` / `CT-SCHEDULE` | sc.judiciary.gov.ph (403), elibrary.judiciary.gov.ph (maintenance), web.archive.org (429) | Official copies not opened; downgraded and resting items (`claj-213`, `claj-244`) replaced | `[?]`
+- `KP-408` / `KP-410` / `KP-416-418` | https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html | "punishable by imprisonment exceeding one (1) year or a fine exceeding Five thousand pesos"; "not exceed sixty (60) days" | `[C]`
+- `CHILD-WITNESS` | https://lawphil.net/courts/supreme/am/am_004_07_sc_2000.html | "Every child is presumed qualified to be a witness." | `[C]`
+
+## 2. Item-by-item review (`claj-051` to `claj-250`)
+
+Format: `id | strongest wrong option | why it fails, from the stem | verdict`
+
+- claj-051 | It succeeds in part, because the pipe was an excessive means | Nardo had already turned and walked away, so unlawful aggression had ceased and no defense (complete or incomplete) applies. | ok
+- claj-052 | Incomplete defense, since his brother gave the provocation | Under RPC Art. 11(2), Arnel took no part in Joel's insult, so defense of a relative is complete; removed straw "only". | fixed
+- claj-053 | Accident, an exempting circumstance for the driver | The driver deliberately swerved into the stall to avoid hitting the child, which is state of necessity (Art. 11(4)), not accident. | ok
+- claj-054 | The defense mitigates, because the chief held the criminal intent | Beating a detainee to extract a confession has no lawful purpose (Art. 11(6); RA 9745); removed straw "only" in two distractors. | fixed
+- claj-055 | He is exempt from penalty but must be confined in a hospital | The court found Domingo acted in a lucid interval, making him liable under Art. 12(1); removed straw "all of his acts". | fixed
+- claj-056 | Lack of intention to commit so grave a wrong, which mitigates | Lorna was chopping carefully with a checked axe and had no intent to commit any wrong, so accident (Art. 12(4)) exempts her. | ok
+- claj-057 | Impulse of an uncontrollable fear | Pedro's hand was physically seized and swung by two men, making him a mere instrument under irresistible force (Art. 12(5)). | ok
+- claj-058 | State of necessity to avoid an evil to property | A loaded gun at the clerk's head overpowers the will by uncontrollable fear of equal or greater injury (Art. 12(6)). | ok
+- claj-059 | Liable, but the penalty is lowered for his minority | Kiko is 16 and no discernment is shown, so RA 9344 Sec. 6 exempts him subject to intervention. | ok
+- claj-060 | Voluntary plea of guilty before the prosecution's evidence | Walking into a police station to give himself up before a warrant is voluntary surrender (Art. 13(7)), not a court plea. | ok
+- claj-061 | Mitigation if the offended party agrees to the change | Arnold changed his plea after two prosecution witnesses testified, so Art. 13(7) no longer mitigates; removed straw "only" and "any". | fixed
+- claj-062 | Unlawful entry | Waiting behind the door to stab Ben in the back with no chance to defend is treachery (Art. 14(16), Art. 248). | ok
+- claj-063 | Abuse of confidence | Punching Mang Tino in his own living room without provocation is the aggravating circumstance of dwelling (Art. 14(3)). | ok
+- claj-064 | As aggravating, since drunkenness led to the offense | Ferdinand rarely drinks and had no prior plan, so non-habitual, non-intentional intoxication mitigates (Art. 15). | ok
+- claj-065 | She is exempt from penalty but must pay civil damages | Under RA 9262 Sec. 26, a court finding of battered woman syndrome removes both criminal and civil liability. | ok
+- claj-066 | Both the personal and the pecuniary penalties are wiped out | Bert died after final judgment, so personal penalties are extinguished while pecuniary penalties remain (Art. 89(1)). | ok
+- claj-067 | By prescription of the penalty | Manny completed his sentence, extinguishing liability by service of sentence (Art. 89(2)), not by evading and prescription. | ok
+- claj-068 | The penalty is extinguished but its effects remain | Amnesty (proclamation with Congressional concurrence) extinguishes both the penalty and all its effects (Art. 89(3)). | ok
+- claj-069 | It is extinguished, since the victim no longer complains | Theft is a public crime, so the offended party's pardon does not extinguish the criminal action (Art. 23). | ok
+- claj-070 | Conditional pardon, a total extinction | Changing reclusion temporal to prision mayor without forgiving the offense is commutation, a partial extinction (Art. 94). | ok
+- claj-071 | The offense had already prescribed after two months | Oral defamation prescribes in six months (Art. 90), not two months (light offenses), and 2 Jan to 1 Sep is eight months. | ok
+- claj-072 | It had no effect, since a court filing is needed to interrupt | Under Art. 91 and Consebido, filing with the prosecutor interrupts prescription; removed straw "only" in three distractors. | fixed
+- claj-073 | It has prescribed, as more than ten years have passed | Under Art. 91, prescription does not run while the offender is absent from the Philippines (12 years abroad). | ok
+- claj-074 | From the date the judgment became final | Prescription of penalty runs from the date the convict evades service of sentence (Art. 93). | ok
+- claj-075 | It abolishes the offense itself, as an amnesty would do | Absolute pardon totally extinguishes criminal liability (Art. 89(4)), whereas amnesty abolishes the offense and its effects. | ok
+- claj-076 | Homicide, since the son was born outside marriage | Art. 246 covers killing one's child whether legitimate or illegitimate, so it is parricide. | ok
+- claj-077 | Homicide, aggravated by price or reward | Price or reward qualifies the killing to murder under Art. 248(2), rather than merely aggravating homicide. | ok
+- claj-078 | Homicide, since there was no physical struggle | Killing by means of poison is murder under Art. 248(3). | ok
+- claj-079 | Everyone present in the crowd at the time of death | Under Art. 251, when the killer in a tumultuous affray is unknown, those who inflicted serious injuries answer; removed straw "Only"/"Every". | fixed
+- claj-080 | Alarm and scandal in a public place | In 2026, RA 11926 (2022) governs and places willful indiscriminate firearm discharge under Art. 254 (illegal discharge). | ok
+- claj-081 | He is liable for homicide with no special rule | Surprising a spouse in sexual intercourse and immediately killing the paramour without consent carries destierro under Art. 247. | ok
+- claj-082 | Less serious physical injuries | Incapacity and medical attendance for 40 days (> 30 days) is serious physical injuries under Art. 263(4). | ok
+- claj-083 | Serious physical injuries | Medical attendance for 15 days (10-30 days) with no lasting effect is less serious physical injuries (Art. 265). | ok
+- claj-084 | Qualified seduction of a minor | Under RA 11648, carnal knowledge by a 25-year-old of a 14-year-old (under 16) is statutory rape regardless of consent. | ok
+- claj-085 | No crime for lack of force | Carnal knowledge of an unconscious adult is rape under Art. 266-A(1)(b). | ok
+- claj-086 | Murder, with relationship only as an aggravating matter | Killing a valid spouse is parricide (Art. 246); treachery is absorbed only as a generic aggravating circumstance. | ok
+- claj-087 | Parricide, since she killed her own child | Killing a child less than three days old is infanticide (Art. 255), even by the mother without concealing dishonor. | ok
+- claj-088 | Murder, since a knife against him shows treachery | Both armed themselves in a heated face-to-face argument and Rudy tried to parry, ruling out treachery. | ok
+- claj-089 | Homicide, since no weapon was used | Deliberately using a motor vehicle to kill is murder under Art. 248(3). | ok
+- claj-090 | Liable, as any act with a person under 16 is rape | A 17-year-old and 15-year-old in a consensual, non-abusive act fall within RA 11648's close-in-age exception (<=3 years, >=13). | ok
+- claj-091 | Less serious physical injuries | A single slap with no medical attendance or missed work and no intent to kill is slight physical injuries by ill-treatment (Art. 266). | ok
+- claj-092 | Homicide as a principal | Supplying the means while the victim performs the final act is giving assistance to suicide (Art. 253). | ok
+- claj-093 | Frustrated homicide | Deliberately cutting off an arm with no intent to kill is mutilation (Art. 262). | ok
+- claj-094 | Attempted homicide | Firing toward a neighbor to frighten him with no intent to kill is illegal discharge of a firearm (Art. 254(a)). | ok
+- claj-095 | No rape, since a man alone can commit carnal knowledge | RA 11648 amended Art. 266-A(1) to be gender-neutral ("a person ... of another person"); removed straw "only" in two distractors. | fixed
+- claj-096 | Estafa, committed by abusing the trust of the owner | Keeping a lost wallet found on a bus without returning it is theft under Art. 308 par. 2(1), not estafa. | ok
+- claj-097 | The owner was asleep and did not notice the taking | Threatening the owner with harm adds intimidation, turning theft into robbery (Art. 293). | ok
+- claj-098 | As estafa, since the jewelry was entrusted to her care | A household helper stealing and pawning jewelry from a drawer commits qualified theft by a domestic servant (Art. 310). | ok
+- claj-099 | Robbery with intimidation of the family | Seizing real property (a farm lot) by threats is usurpation of real property (Art. 312), not robbery. | ok
+- claj-100 | Unjust vexation | Deliberately scratching and denting a car without taking anything is malicious mischief (Art. 327). | ok
+- claj-101 | The law on robbery in an inhabited house | Armed men stopping a bus on a highway as part of their practice of preying on travelers fall under PD 532. | ok
+- claj-102 | Simple theft of the appliance | Climbing through a small ventilation window into an occupied home to steal a TV is robbery by force upon things (Art. 299(a)(1)). | ok
+- claj-103 | As a genuine key, so the taking is only theft | Under Art. 305, a genuine key stolen from the owner is deemed a false key, making the entry and taking robbery. | ok
+- claj-104 | Qualified theft of the rings | Rings received on commission pass juridical possession, so pawning them is estafa with abuse of confidence (Art. 315(1)(b)). | ok
+- claj-105 | Estafa through misappropriation | Under Mirto, a store cashier holds only material possession of customer payments, so pocketing them is qualified theft. | ok
+- claj-106 | Slight illegal detention | Locking a woman in a storeroom for a day is serious illegal detention under Art. 267 because the victim is female. | ok
+- claj-107 | Serious illegal detention, with no reduction | Detaining an adult male without threats/injuries and releasing him voluntarily the next day before proceedings is slight illegal detention with reduced penalty (Art. 268). | ok
+- claj-108 | Arbitrary detention | A private security aide arresting without legal ground to deliver to police commits unlawful arrest (Art. 269), not arbitrary detention. | ok
+- claj-109 | Attempted robbery | Threatening in writing to burn a house unless paid is grave threats (Art. 282), not an on-the-spot robbery attempt. | ok
+- claj-110 | Robbery | Seizing a debtor's bicycle by force to apply to an unpaid loan is light coercion under Art. 287. | ok
+- claj-111 | Only for robbery, since a passenger cannot commit piracy | PD 532 covers piracy in Philippine waters committed by any person, including a passenger. | ok
+- claj-112 | Using more than one boat to approach the fishing vessel | Abandoning victims without means of saving themselves is a statutory ground for qualified piracy (Art. 123). | ok
+- claj-113 | Within eighteen hours | Afflictive penalties carry a 36-hour delivery limit under Art. 125 (18 hours is for correctional penalties). | ok
+- claj-114 | Qualified trespass | A police officer without a judicial order who enters secretly and refuses to leave commits violation of domicile (Art. 128). | ok
+- claj-115 | Violation of domicile by forcible entry | Searching under a valid warrant while the family is away with no neighborhood witnesses is searching domicile without witnesses (Art. 130). | ok
+- claj-116 | Resistance to authority | Punching a judge hearing cases in open court is direct assault upon a person in authority (Art. 148). | ok
+- claj-117 | Direct assault | Knocking down a bystander who came to aid a judge under attack is indirect assault (Art. 149). | ok
+- claj-118 | Grave scandal | Setting off large firecrackers at midnight in a residential street to alarm neighbors is alarm and scandal (Art. 155). | ok
+- claj-119 | Alarm and scandal | Deliberately bathing naked in a public plaza fountain, with no other article covering it, is grave scandal (Art. 200). | ok
+- claj-120 | Infidelity in custody by conniving or consenting | Falling asleep on watch without agreement with the prisoner is infidelity through negligence (Art. 224). | ok
+- claj-121 | Infidelity in custody of prisoners | A non-custodian friend who bribes a guard to help a detainee escape commits delivering prisoners from jail (Art. 156). | ok
+- claj-122 | Indirect bribery | Agreeing for a cash gift to refrain from reporting violations he is duty bound to report is direct bribery (Art. 210). | ok
+- claj-123 | Indirect bribery | Law officer taking money not to arrest a suspect for an offense punishable by reclusion perpetua is qualified bribery (Art. 211-A). | ok
+- claj-124 | Oral defamation | Emptying dirty water over a neighbor's head at an assembly to humiliate her is slander by deed (Art. 359). | ok
+- claj-125 | Libel in writing | Whispering rumors without claiming them as her own assertion or writing them is intriguing against honor (Art. 364). | ok
+- claj-126 | Slander by deed, an act of dishonor | Printing and posting a malicious written accusation on a public bulletin board is libel (Arts. 353, 355). | ok
+- claj-127 | Adultery for her, concubinage for him | Under Art. 333, both the married woman and the man who knows she is married commit adultery. | ok
+- claj-128 | Adultery | A married man cohabiting with another woman in an apartment elsewhere commits concubinage (Art. 334). | ok
+- claj-129 | Liable, because any act of infidelity by him counts | One private hotel encounter without scandal, cohabitation, or keeping in the conjugal home fits none of Art. 334's three modes. | ok
+- claj-130 | Only the public prosecutor may file such a complaint | Under Art. 344, the offended spouse must charge both guilty parties if both are alive. | ok
+- claj-131 | The pardon has no effect before an information | Express pardon of both offenders before filing bars the spouse from instituting concubinage (Art. 344). | ok
+- claj-132 | Simple seduction | A teacher having consensual intercourse with a 17-year-old student entrusted to instruction commits qualified seduction (Art. 337, RA 11648). | ok
+- claj-133 | Qualified seduction | Deceiving a 17-year-old without authority or custody by a false promise is simple seduction (Art. 338, RA 11648). | ok
+- claj-134 | No crime applies because she is over 18 | Art. 337 par. 2 covers seduction of a sister or descendant regardless of whether she is over 18. | ok
+- claj-135 | Slight illegal detention | Forcing an adult woman into a car against her will with lewd designs is forcible abduction (Art. 342). | ok
+- claj-136 | Concubinage | Contracting a second wedding while validly married to a living spouse is bigamy (Art. 349). | ok
+- claj-137 | No crime, since she honestly believed he had died | Remarrying after 8 years' absence without a judicial declaration of presumptive death is bigamy (Art. 349; Family Code Art. 41). | ok
+- claj-138 | The barangay captain of her residence | Under Art. 344 and Rule 110 Sec. 5, only the offended party, parents, grandparents, or guardian may file. | ok
+- claj-139 | The purpose of exploiting the person who was taken | Under RA 9208 as amended by RA 11862, the means (force, fraud, threat) need not be proved when the victim is a child. | ok
+- claj-140 | Illegal logging | Debt bondage is expressly listed as a form of exploitation under RA 9208/11862. | ok
+- claj-141 | The recruitment happened in a private residence | Commission during a crisis or disaster qualifies trafficking under RA 11862 Sec. 6. | ok
+- claj-142 | Damage to critical infrastructure | RA 11479 Sec. 4 expressly excludes advocacy, protest, and dissent from terrorism. | ok
+- claj-143 | Ten days | RA 11479 Sec. 29 allows 14 calendar days initial detention before delivery (10 days is the extension). | ok
+- claj-144 | The Regional Trial Court | RA 11479 Sec. 16 vests authority to issue surveillance/interception orders in the Court of Appeals. | ok
+- claj-145 | It lowers the penalty of the officers by a degree | Under RA 11053 Sec. 12, any consent or waiver by a neophyte is void and no defense. | ok
+- claj-146 | Conclusive proof of liability as an accomplice | Under RA 11053 Sec. 14 (upheld in Fuertes, G.R. No. 208162), presence is prima facie evidence of participation as principal; added Fuertes to ref. | fixed
+- claj-147 | Initiation rites of a community-based organization | RA 11053 excludes approved physical fitness training of the AFP or PNP from hazing. | ok
+- claj-148 | Shouting profanities during a traffic argument | Catcalling and wolf-whistling are listed under RA 11313 Sec. 11; strengthened too-easy traffic/vending distractors. | fixed
+- claj-149 | The PNP Highway Patrol Group | RA 11313 designates the PNP Anti-Cybercrime Group to receive online gender-based sexual harassment complaints. | ok
+- claj-150 | A pedestrian commits it against another during daytime hours | A PUV driver committing harassment against a passenger raises the penalty by one degree under RA 11313. | ok
+- claj-151 | Absolute certainty | Rule 133 Sec. 2 defines proof beyond reasonable doubt as moral certainty, not absolute certainty. | ok
+- claj-152 | Substantial evidence | Ordinary civil cases are governed by preponderance of evidence (Rule 133 Sec. 1). | ok
+- claj-153 | Clear and convincing evidence | Substantial evidence is relevant evidence a reasonable mind might accept as adequate (Rule 133 Sec. 6). | ok
+- claj-154 | A new trial, so that either side may add more proof | Under the equipoise rule (Urzais), evenly balanced evidence requires acquittal via presumption of innocence. | ok
+- claj-155 | Preponderance | Equiponderance means equal weight on both sides; fixed reference from Urzais (which uses "equipoise") to general evidence doctrine. | fixed
+- claj-156 | Documentary evidence | A bloodstained shirt shown to the court's senses is object evidence (Rule 130 Sec. 1). | ok
+- claj-157 | Object evidence, being a physical storage disk | Under amended Rule 130 Sec. 2, videos offered for their contents are documentary evidence; removed straw "only". | fixed
+- claj-158 | Documentary evidence | Sworn oral narration by an eyewitness on the stand is testimonial evidence (Rule 132 Sec. 1). | ok
+- claj-159 | Documentary evidence | Offered solely for its physical tear pattern and not its text, the note is object evidence (Rule 130 Sec. 1). | ok
+- claj-160 | Secondary evidence | Under amended Rule 130 Sec. 4(b), an accurate computer printout is an original document; removed straw "only" in two distractors. | fixed
+- claj-161 | Direct evidence | Running with a pistol and ballistics matching require inference, making them circumstantial evidence (Rule 133 Sec. 4). | ok
+- claj-162 | Cumulative evidence | A fingerprint is a different kind of evidence confirming the eyewitness, making it corroborative rather than cumulative. | ok
+- claj-163 | Admit it, as courts may not limit witnesses | Under Rule 133 Sec. 7, the court may stop cumulative testimony on a point already sufficiently proved. | ok
+- claj-164 | Direct evidence, against object evidence | Witness affirming the strike gives positive evidence against one saying he did not notice it (negative evidence). | ok
+- claj-165 | Primary evidence | After proving execution and non-bad-faith loss of the original, a photocopy is secondary evidence (Rule 130 Sec. 5). | ok
+- claj-166 | Admissible, but with less weight | Under Rule 128 Sec. 3, evidence excluded by the Constitution is inadmissible even if relevant. | ok
+- claj-167 | Not allowed, even if they help show a fact in issue | Under Rule 128 Sec. 4, collateral matters are barred unless they tend reasonably to show probability of a fact in issue. | ok
+- claj-168 | Disputable presumption of a regular course of events | The sun setting in the west is a law of nature subject to mandatory judicial notice (Rule 129 Sec. 1). | ok
+- claj-169 | It is opinion, as witnesses may not give views | Reporting what a neighbor told the witness to prove truth is hearsay lacking personal knowledge (Rule 130 Secs. 22, 37). | ok
+- claj-170 | Yes, unless the husband gives his express consent | Marital disqualification (Rule 130 Sec. 23) does not apply in a criminal case for a crime by one spouse against the other. | ok
+- claj-171 | He cannot testify even if he wishes to do so | Under Rule 130 Sec. 25, the son cannot be compelled to testify against his father (filial privilege) when not the victim. | ok
+- claj-172 | It may be received to fix the amount of civil damages | In homicide, an offer of compromise is an implied admission of guilt (Rule 130 Sec. 28); removed straw "only"/"never". | fixed
+- claj-173 | Inadmissible, as earlier acts are barred in evidence | Prior similar unusual methods are admissible to show identity, plan, or scheme (Rule 130 Sec. 35); removed straw "never". | fixed
+- claj-174 | Inadmissible hearsay, as the man cannot testify | Made under consciousness of impending death regarding its cause, the statement is an admissible dying declaration (Rule 130 Sec. 38). | ok
+- claj-175 | It is a dying declaration, made before death | Spoken seconds after the holdup under startling excitement, it is part of the res gestae (Rule 130 Sec. 44). | ok
+- claj-176 | A confession, since he was at the place of the crime | Admitting presence and an argument while denying the assault is an admission of fact, not a confession of guilt (Rule 130 Secs. 27, 34). | ok
+- claj-177 | Admissible against Ben, since a plotter's words bind the group | Under Rule 130 Sec. 31, a conspirator's declaration is inadmissible against a co-conspirator until conspiracy is shown by other evidence. | ok
+- claj-178 | Sustain, as opinions on writing need an expert | An ordinary witness familiar with a person's handwriting may give an opinion on it (Rule 130 Sec. 53, Rule 132 Sec. 22). | ok
+- claj-179 | Admit it, as one party to the call made the recording | RA 4200 requires authorization of all parties and excludes unlawful recordings in any judicial proceeding, including civil cases. | ok
+- claj-180 | Overrule, since violence is pertinent to the charge | Under Rule 130 Sec. 54, the prosecution may prove bad character only in rebuttal after the accused opens character. | ok
+- claj-181 | It is considered, since a witness identified it | Under Rule 132 Sec. 34, the court considers no evidence not formally offered. | ok
+- claj-182 | After the witness finishes all of the questions | Under amended Rule 132 Sec. 35, testimony is offered orally at the time the witness is called to testify. | ok
+- claj-183 | After the witness has completely answered the question | Under Rule 132 Sec. 36, objection to a question must be made as soon as grounds appear; removed straw "Only". | fixed
+- claj-184 | Remain silent, since the first ruling ends the matter | Under Rule 132 Sec. 37, counsel records a continuing objection to the same class of questions. | ok
+- claj-185 | Offer it again during the rebuttal of the prosecution | Under Rule 132 Sec. 40, excluded documents are preserved for review by asking that they be attached to the record. | ok
+- claj-186 | It needs identification by a witness who saw it signed | Notarized deeds are public documents admitted without further proof of execution (Rule 132 Sec. 30); adjusted wording. | fixed
+- claj-187 | One over 10 years old, kept in a safe and unused since then | Ancient documents require over 30 years, proper custody, and unblemished condition (Rule 132 Sec. 21). | ok
+- claj-188 | A copy of the same letter in typed form | Documents in an unofficial language require a translation into English or Filipino (Rule 132 Sec. 33). | ok
+- claj-189 | Ask the court to presume that the change was honest | Under Rule 132 Sec. 31, the party producing a materially altered document must account for the alteration. | ok
+- claj-190 | The letter is written on the sender's own letterhead | Under Rule 132 Sec. 20, a private document is authenticated by a witness who saw it executed/signed. | ok
+- claj-191 | A single strong circumstance that points toward the accused | Under Rule 133 Sec. 4, circumstantial evidence requires more than one proven circumstance leaving no reasonable doubt. | ok
+- claj-192 | A second confession repeated before the judge | Under Rule 133 Sec. 3, an extrajudicial confession requires corroboration by evidence of corpus delicti. | ok
+- claj-193 | The number of years since the expert took the oath | Under Rule 133 Sec. 5, expert weight considers sufficient data and reliable methods reliably applied. | ok
+- claj-194 | Preponderance of evidence | Administrative disciplinary proceedings require substantial evidence (Rule 133 Sec. 6). | ok
+- claj-195 | Burden of evidence never shifts, while burden of proof may | Under Rule 131 Sec. 1, burden of proof never shifts, while burden of evidence may shift during trial. | ok
+- claj-196 | The Municipal Trial Court | Prision mayor exceeds 6 years, placing it in the Regional Trial Court's original jurisdiction (BP 129 Sec. 20). | ok
+- claj-197 | The Regional Trial Court, since the fine is large | Under BP 129 Sec. 32 as amended by RA 7691, first-level courts try damage to property by criminal negligence regardless of fine. | ok
+- claj-198 | The Regional Trial Court | Salary grade 28 with alleged damage of ₱5,000,000 (> ₱1,000,000) falls under Sandiganbayan jurisdiction (RA 10660). | ok
+- claj-199 | The Municipal Circuit Trial Court | Offenses against a 12-year-old under RA 8369 Sec. 5(a) belong exclusively to Family Courts. | ok
+- claj-200 | Only in the town where the bus company is based | Under Rule 110 Sec. 15(b), an offense on a vehicle in transit may be filed in any place passed during the trip. | ok
+- claj-201 | Both go to the RTC, because each may carry a fine | Under BP 129 Sec. 32, the 6-year imprisonment ceiling governs regardless of fine, putting A in MTC and B in RTC. | ok
+- claj-202 | Sandiganbayan, since the officer holds a listed rank | Under RA 10660, when alleged bribery does not exceed ₱1,000,000 (here ₱200,000), the RTC has jurisdiction despite rank. | ok
+- claj-203 | A civil action deemed instituted with the criminal one | A prior pending civil case deciding ownership that determines guilt is a prejudicial question suspending the criminal case (Rule 111 Sec. 7). | ok
+- claj-204 | The complaint | An accusation subscribed by the prosecutor and filed in court is an information (Rule 110 Sec. 4). | ok
+- claj-205 | The prosecutor, the clerk of court or the trial judge alone | Under Rule 110 Sec. 3, a complaint is subscribed by the offended party, any peace officer, or law-enforcing officer. | ok
+- claj-206 | It must always be filed separately after a conviction | Under Rule 111 Sec. 1, civil liability from the offense is deemed instituted unless waived, reserved, or filed first. | ok
+- claj-207 | The offended party | Under Rule 110 Sec. 5, criminal actions are prosecuted under the direction and control of the public prosecutor. | ok
+- claj-208 | It needs a motion, notice and leave | Before plea, an information may be amended without leave of court unless downgrading or excluding an accused (Rule 110 Sec. 14). | ok
+- claj-209 | Hot pursuit, which requires that others first name the culprit | PO Cruz personally watched the snatching happen, making it an in flagrante delicto arrest (Rule 113 Sec. 5(a)). | ok
+- claj-210 | Valid as hot pursuit, since the case is still under investigation | Three days later on a neighbor's report lacks both immediacy ("just been committed") and personal knowledge (Rule 113 Sec. 5(b)). | ok
+- claj-211 | Yes, because the officers were lawfully inside the house | Opening a closed opaque box goes beyond plain view (Doria, Caballes); removed straw "only"/"always". | fixed
+- claj-212 | A search incident to a prior lawful arrest | Patting outer clothing for a weapon on genuine suspicion before arrest is a stop and frisk (Malacat, Cogaed). | ok
+- claj-213 | It is admissible if the officers testify in court to what they saw | Replaced prior item resting on unconfirmed Rule 2 Sec. 5 with Rule 3 Sec. 7 search-warrant exclusion confirmed in Alagaban (G.R. No. 244842). | fixed
+- claj-214 | Valid consent, since the man did not object to it | Standing silent when surrounded by armed officers announcing a search is submission, not valid consent (Caballes, Cogaed). | ok
+- claj-215 | Proper, since a checkpoint authorizes full searches | Routine checkpoints allow visual inspection only; ordering passengers out to frisk and open luggage needs probable cause (Valmonte, Sapla). | ok
+- claj-216 | Valid, because the tip described him accurately | Under People v. Sapla, an unverified anonymous tip alone does not supply probable cause for an intrusive bus search. | ok
+- claj-217 | The officer could search but not seize any money | Under Malacat and Rule 126 Sec. 13, a lawful arrest must precede a search incident to arrest. | ok
+- claj-218 | Serve it after asking the prosecutor to extend it | A search warrant is valid for 10 days from its date (Rule 126 Sec. 10); by 15 March it has expired. | ok
+- claj-219 | By filing the information at once with the court | Where preliminary investigation is required, the action is instituted by filing the complaint for that investigation (Rule 110 Sec. 1). | ok
+- claj-220 | Summary investigation by the prosecutor | Under DOJ DC 028 (quoted in Consebido), summary investigation is 1 day to 1 year, and expedited preliminary investigation is >1 to 6 years (blind pick differed; key is right). | ok
+- claj-221 | Post bail first, or the request will be refused | Under Rule 112 Sec. 7 and RA 7438 Sec. 2(e), an arrested person must sign an Art. 125 waiver with counsel present. | ok
+- claj-222 | Both, because the parties are neighbors in one barangay | Under RA 7160 Sec. 408, lupon covers offenses up to 1 year or ₱5,000 fine, excluding the 2-year offense. | ok
+- claj-223 | Neither, since the lupon hears every local dispute | Under RA 7160 Sec. 408(a), disputes where the government is a party are excluded from lupon authority. | ok
+- claj-224 | Yes, in the barangay where the dispute arose | Under RA 7160 Sec. 408(f), parties residing in non-adjoining cities need not go through barangay conciliation. | ok
+- claj-225 | Ignore it, as settlements are never binding until a court order | Under RA 7160 Sec. 418, a party intimidated into settling may repudiate it under oath before the punong barangay within 10 days. | ok
+- claj-226 | Suspended until the lupon issues its decision | Under RA 7160 Sec. 410(c), barangay filing suspends prescription for not more than 60 days. | ok
+- claj-227 | Inquest is proper, since the witness gave a statement | An arrest a week after an offense on a witness's word is unlawful, making inquest improper (Rule 112 Sec. 7, Rule 113 Sec. 5). | ok
+- claj-228 | Return it to the police for inquest | Under Rule 112 Sec. 6, if probable cause is clearly absent from the record, the judge may dismiss the case. | ok
+- claj-229 | He may always waive presence at any hearing | Under Rule 115 Sec. 1(c), the accused's presence is required when ordered for identification. | ok
+- claj-230 | No, the trial is stayed until he is arrested | After arraignment, notified unjustified absence allows trial in absentia (Const. Art. III Sec. 14(2)); removed straw "only". | fixed
+- claj-231 | Agree, unless counsel gives a reason for silence | Under Rule 115 Sec. 1(e), an accused's silence may not be used against him regardless of offense. | ok
+- claj-232 | The right to confront the witnesses of the State | Securing unwilling witnesses uses the right to compulsory process (Const. Art. III Sec. 14(2), Rule 115 Sec. 1(g)). | ok
+- claj-233 | The right to a speedy disposition of cases | Direct testimony untested by cross-examination implicates the right to confront and cross-examine (Rule 115 Sec. 1(f)). | ok
+- claj-234 | He may refuse, but his direct testimony then stands | Under Rule 115 Sec. 1(d), testifying waives silence on matters covered on direct; removed straw "only". | fixed
+- claj-235 | Yes, since the evidence presented proved it | Under Rule 110 Secs. 8-9 and Const. Art. III Sec. 14(2), an unalleged qualifying circumstance cannot elevate homicide to murder. | ok
+- claj-236 | Judicial affidavit | Recognizance is one of the four forms of bail under Rule 114 Sec. 1. | ok
+- claj-237 | Postpone until the accused chooses to plead | Under Rule 116 Sec. 1(c), refusal to plead requires entering a plea of not guilty. | ok
+- claj-238 | It suspends the case against the person for some years | Under Rule 119 Sec. 18, discharge as state witness who testifies as agreed operates as an acquittal. | ok
+- claj-239 | Bail is discretionary once any conviction occurs | Under Rule 114 Sec. 4, bail is a matter of right before and after conviction by a first-level court (MTC). | ok
+- claj-240 | The prosecution must prove guilt beyond reasonable doubt | At a bail hearing for reclusion perpetua, the prosecution must show evidence of guilt is strong (Rule 114 Sec. 8); removed straw "at all". | fixed
+- claj-241 | Release only after posting a cash bond in the full amount | Under Rule 114 Sec. 16, custody equal to the maximum possible penalty requires immediate release without prejudice to trial/appeal. | ok
+- claj-242 | Grant it if the penalty does not exceed six years | Under Rule 114 Sec. 24, bail is not allowed after final judgment or service begins; removed straw "only"/"for all". | fixed
+- claj-243 | Reject the plea and enter a plea of not guilty | Clarified stem to specify capital offense now punishable by reclusion perpetua under RA 9346, triggering Rule 116 Sec. 3 searching inquiry. | fixed
+- claj-244 | The prosecutor and the arresting officer | Replaced prior item resting on unconfirmed A.M. No. 15-06-10-SC with Rule 116 Sec. 2 plea to lesser offense consents. | fixed
+- claj-245 | Yes, since it was made before the judge in court | Under Rule 118 Sec. 2, pre-trial admissions cannot be used against the accused unless reduced to writing and signed by accused and counsel. | ok
+- claj-246 | Re-cross examination | After direct and cross, the proponent conducts re-direct examination to explain matters raised on cross (Rule 132 Secs. 4-6). | ok
+- claj-247 | Ask misleading questions of the witness | A hostile witness may be asked leading questions (Rule 132 Secs. 10, 13), never misleading ones. | ok
+- claj-248 | Raise the matter after the witness has been excused from court | Under Rule 132 Sec. 14, laying the predicate requires stating time, place, and persons and letting the witness explain. | ok
+- claj-249 | Sustain, since a child below ten cannot testify | Under Child Witness Rule Sec. 6, every child is presumed qualified regardless of age alone. | ok
+- claj-250 | Accepting the child's police statement in place of testimony | Under Child Witness Rule Sec. 25, live-link television protects a distressed child witness while preserving cross-examination. | ok
