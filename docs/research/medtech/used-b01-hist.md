@@ -20,3 +20,23 @@
 - hist-b01-018: RA 5527 Sec. 21 mandatory workplace display of Certificate of Registration (COR)
 - hist-b01-019: 1% acid alcohol differentiation in regressive Harris hematoxylin staining
 - hist-b01-020: Perls' Prussian blue reaction for ferric iron (Fe3+) in hemosiderin
+- hist-b01-021: DOH AO 2021-0037 limited clinical laboratory (1-2 specialized tests)
+- hist-b01-022: RA 5527 Sec. 19 passing rule (76% avg, >=50% floor, <60% weight failed = pass)
+- hist-b01-023: Anaplasia (lack of differentiation, pleomorphism, hyperchromatism in malignancy)
+- hist-b01-024: RA 10912 Sec. 7 CPD Council composition (PRB chair, AIPO/APO officer, academe officer)
+- hist-b01-025: Carnoy's fixative overnight overfixation causing shrinkage, hardening, RBC lysis
+- hist-b01-026: GMS chromic acid oxidation of fungal cell-wall polysaccharides to aldehydes
+- hist-b01-027: Alcoholic picric acid removal of acid hematin (formalin pigment) on slides
+- hist-b01-028: Static electricity ribbon clinging resolved by local humidity or anti-static device
+- hist-b01-029: Letulle en masse autopsy evisceration preserving vascular/anatomic continuity
+- hist-b01-030: Ultimate managerial accountability remaining with chief MT despite delegation
+- hist-b01-031: Weigert's iron hematoxylin resisting acidic solutions in Masson's trichrome
+- hist-b01-032: Open carousel processor reagent evaporation and power-loss drying risk
+- hist-b01-033: Alveolar macrophages (dust cells) confirming lower-respiratory sputum adequacy
+- hist-b01-034: Unique accession number on container, cassette, and slide preventing mix-ups
+- hist-b01-035: LBC rinsing/detaching cervical brush directly into preservative vial for full yield
+- hist-b01-036: Ventilated hoods and periodic vapor badge monitoring for formalin/xylene exposure
+- hist-b01-037: RA 5527 Secs. 7-8 MT Board composition (pathologist Chair + 2 RMTs, 10-yr practice)
+- hist-b01-038: Grossing tissue slices <= 3-5 mm thick for complete 10% NBF penetration
+- hist-b01-039: RA 5527 Sec. 24 30-day COR surrender deadline after final revocation
+- hist-b01-040: Vacuum during paraffin infiltration removing air bubbles/solvent in spongy lung
