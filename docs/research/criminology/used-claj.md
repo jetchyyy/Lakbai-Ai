@@ -75,3 +75,23 @@
 - claj-073 period does not run while offender abroad
 - claj-074 prescription of penalty starts from evasion of service
 - claj-075 absolute pardon vs amnesty distinction / pardon needs final conviction
+- claj-076 parricide: illegitimate child
+- claj-077 murder by price or reward
+- claj-078 murder by poison
+- claj-079 death in tumultuous affray
+- claj-080 illegal discharge vs alarms after RA 11926
+- claj-081 Art 247 death under exceptional circumstances
+- claj-082 serious physical injuries: illness over 30 days
+- claj-083 less serious physical injuries: 15 days
+- claj-084 rape: victim under 16, ages only
+- claj-085 rape: victim deprived of consciousness
+- claj-086 parricide vs murder: relationship governs even with treachery
+- claj-087 infanticide vs parricide: child 2 days old
+- claj-088 treachery absent: chance encounter frontal fight
+- claj-089 motor vehicle as means of murder
+- claj-090 attempted vs consummated rape not tested; instead close-in-age exception
+- claj-091 physical injuries vs attempted homicide: no intent to kill
+- claj-092 giving assistance to suicide
+- claj-093 mutilation vs serious physical injuries
+- claj-094 illegal discharge (shooting at another) vs attempted homicide
+- claj-095 rape: gender-neutral
