@@ -53,3 +53,6 @@ python3 scripts/build-eng-bank.py --check <part>
 python3 scripts/validate-eng-board-slice.py <CODE> src/data/mockBoards/mtle/parts/<slice>.json
 ```
 Write by hand in **batches of 20 items** and commit each batch (`content(medtech): <part> ...` ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`) so nothing is lost if quota runs out. Only touch your own files. Don't push. No subagents. Nothing about the project or its owner in web requests.
+
+## Length balance, both ways
+The key must not stand out as the longest **or** the shortest option. In the check output keep `longest` between 15% and 30% and `shortest` between 15% and 30%. Do not shorten a key into shorthand to pass; lengthen or trim the wrong options instead.

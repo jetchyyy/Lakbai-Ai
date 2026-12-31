@@ -28,3 +28,6 @@ Write one line per item to `<scratch>/notes-<file>.md`: `id | strongest wrong op
 Fix in place; keep ids, slots, and counts. All writer-brief checks (`check-straw-options.py`, `build-eng-bank.py --check`, `validate-eng-board-slice.py`, `figures.test.ts`, `RichText.test.ts`) must pass.
 Commit `fix(medtech): <part> independent check` ending with `Co-Authored-By: Claude Code <noreply@anthropic.com>`; don't push. No subagents. Nothing about the project or its owner in web requests.
 Final reply under 15 lines: SHA; law/source issues found; how many answers differed and who was right; ids changed and why; verdict counts.
+
+## Length balance, both ways
+The key must not stand out as the longest **or** the shortest option. In the check output keep `longest` between 15% and 30% and `shortest` between 15% and 30%. Do not shorten a key into shorthand to pass; lengthen or trim the wrong options instead.
