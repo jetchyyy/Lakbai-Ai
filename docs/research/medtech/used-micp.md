@@ -20,3 +20,23 @@
 - micp-018: Chocolate agar heating releases X (hemin) and V (NAD) factors
 - micp-019: Bile salts and crystal violet in MacConkey agar inhibit Gram-positive bacteria
 - micp-020: Sheep blood preferred over banked human blood (citrate/antibodies/dextrose)
+- micp-021: 7.5% NaCl in Mannitol Salt Agar inhibits non-halophilic bacteria
+- micp-022: Sodium thiosulfate + ferric ammonium citrate detect H2S in HE agar
+- micp-023: Water bacteriology MPN 3-stage table (presumptive, confirmed, completed)
+- micp-024: Positive milk alkaline phosphatase indicates inadequate pasteurization or raw milk contamination
+- micp-025: Gram's iodine acts as mordant forming insoluble CV-I complex
+- micp-026: Streptococcus pneumoniae as Gram-positive lancet-shaped diplococci
+- micp-027: Intracellular Gram-negative diplococci in male urethral PMNs = Neisseria gonorrhoeae
+- micp-028: Corynebacterium diphtheriae Chinese-letter palisades and metachromatic granules
+- micp-029: Listeria monocytogenes tumbling motility at 25C
+- micp-030: Bacillus anthracis boxcar Gram-positive rods with central non-swelling spores
+- micp-031: Nocardia branching beaded Gram-positive filaments, partially acid-fast (1% H2SO4)
+- micp-032: Old (>24h) Bacillus cereus culture appearing Gram-variable due to cell wall loss
+- micp-033: Acridine Orange fluorochrome detects faint H. influenzae in mucoid sputum
+- micp-034: Yersinia pestis bipolar staining and growth on MacConkey vs Pasteurella
+- micp-035: Bacterial vaginosis clue cells and loss of Lactobacillus on Nugent Gram stain
+- micp-036: Under-decolorization causes E. coli QC slide to stain purple
+- micp-037: Pseudomonas aeruginosa flat spreading metallic-sheen colonies with grape odor
+- micp-038: Haemophilus influenzae satellitism around S. aureus on sheep blood agar
+- micp-039: Vibrio cholerae yellow sucrose-fermenting colonies on TCBS agar
+- micp-040: Proteus swarming on sheep blood agar with burnt-chocolate odor
