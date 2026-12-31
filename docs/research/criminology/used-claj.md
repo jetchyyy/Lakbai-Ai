@@ -150,3 +150,13 @@
 - claj-148 SSA: forms of street harassment
 - claj-149 SSA: unit that receives online complaints
 - claj-150 SSA: qualified by PUV driver against passenger
+- claj-151 proof beyond reasonable doubt = moral certainty
+- claj-152 preponderance for civil
+- claj-153 substantial evidence in administrative cases
+- claj-154 equipoise rule
+- claj-155 equiponderance = even weight term
+- claj-156 object evidence classification
+- claj-157 documentary: video offered to prove contents
+- claj-158 testimonial: witness narrates personal knowledge
+- claj-159 knife shown vs letter: same writing as object when offered for physical condition
+- claj-160 electronic printout accurate = original
