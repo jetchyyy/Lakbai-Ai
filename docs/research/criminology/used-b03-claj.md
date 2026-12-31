@@ -1,0 +1,102 @@
+# Mock Board 3 CLAJ ideas used (one line per item)
+
+- claj-b03-001: privileged private communication: complaint to a principal, malice not presumed
+- claj-b03-002: single indivisible penalty unaffected by two ordinary mitigating circumstances
+- claj-b03-003: withdrawn plea of guilty not admissible against the accused
+- claj-b03-004: variance rule: charge frustrated, proof attempted, convict of included offense
+- claj-b03-005: extensive vehicle search on officer's own sight and smell at a checkpoint
+- claj-b03-006: amparo after criminal action is filed: relief by motion, no separate petition
+- claj-b03-007: quantum for bail of a potential extraditee: clear and convincing
+- claj-b03-008: death of the offended party does not extinguish criminal liability
+- claj-b03-009: murder by means to weaken the defense: victim deliberately made drunk
+- claj-b03-010: delaying release of a detention prisoner despite court order
+- claj-b03-011: insuperable cause exempts failure to deliver a suspect on time
+- claj-b03-012: factor in fixing bail: probability of appearing
+- claj-b03-013: light offense of slight physical injuries prescribes in two months
+- claj-b03-014: admissibility versus weight of testimony
+- claj-b03-015: serious disobedience without force is not direct assault
+- claj-b03-016: DOJ quantum also requires admissible, credible, preservable evidence
+- claj-b03-017: co-accused confession after arrest not admissible against the other
+- claj-b03-018: general warrant: all records relating to illegal activities
+- claj-b03-019: conspirators answer for wounding done in furtherance of robbery
+- claj-b03-020: recall of witness needs leave of court
+- claj-b03-021: priest-penitent privilege requires the penitent's consent
+- claj-b03-022: offended party's violent character in self-defense claim
+- claj-b03-023: qualified trespass exception for entering to prevent serious harm
+- claj-b03-024: rape of a detainee through grave abuse of authority
+- claj-b03-025: penalty of the concubine is destierro
+- claj-b03-026: which complaint needs conciliation: penalty within one year and 5,000 limit
+- claj-b03-027: private guard's in flagrante arrest and turnover as best action
+- claj-b03-028: conclusive presumption: tenant cannot deny landlord's title
+- claj-b03-029: illness diminishing will-power is mitigating, not exempting
+- claj-b03-030: unlawful entry through a window aggravates
+- claj-b03-031: penalty prescription interrupted by committing another crime
+- claj-b03-032: uncontradicted disputable presumption is satisfactory
+- claj-b03-033: judicial affidavit is testimonial, though in writing
+- claj-b03-034: written libel is filed with the RTC despite a penalty within six years
+- claj-b03-035: definition of a search warrant
+- claj-b03-036: demurrer without leave waives the defense's evidence
+- claj-b03-037: serious physical injuries on a parent: higher penalty, not parricide
+- claj-b03-038: arresto mayor offense is less grave
+- claj-b03-039: penalty for a complex crime
+- claj-b03-040: consenting spouse loses the benefit of Art. 247
+- claj-b03-041: helper unaware of the criminal design has no liability
+- claj-b03-042: vindication of grave offense to mother after an interval
+- claj-b03-043: deadline to reserve a separate civil action
+- claj-b03-044: organized opposing groups: not a tumultuous affray
+- claj-b03-045: Art. 247 needs surprise in the act, not suspicion and later encounter
+- claj-b03-046: exclusion of public for offensive evidence on court's own motion
+- claj-b03-047: venue for kidnapping crossing from one city to a province
+- claj-b03-048: supplementary application of the Code to special laws
+- claj-b03-049: rebuttal evidence against an alibi witness
+- claj-b03-050: go directly to court when the action may prescribe
+- claj-b03-051: torture statement admissible against the alleged torturers
+- claj-b03-052: hazing may not be a condition of employment
+- claj-b03-053: accused may defend in person if able to protect own rights
+- claj-b03-054: PNP function: help prosecute offenders
+- claj-b03-055: theft of coconuts from a plantation is qualified
+- claj-b03-056: fake police detaining one day is serious illegal detention
+- claj-b03-057: privileged incomplete self-defense applied first, then surrender to period
+- claj-b03-058: forcible fondling without intent of intercourse is acts of lasciviousness
+- claj-b03-059: family Bible entry as evidence of pedigree
+- claj-b03-060: oral offer of documentary evidence after testimonial evidence
+- claj-b03-061: cannot impeach by a particular wrongful act like an unpaid loan
+- claj-b03-062: downgrading amendment before plea needs motion, notice, leave
+- claj-b03-063: no agreement: each attacker liable only for own acts
+- claj-b03-064: Dangerous Drugs Board as policy-making body
+- claj-b03-065: RTC takes criminal cases not assigned to another court
+- claj-b03-066: definition of prima facie evidence
+- claj-b03-067: later declaration of nullity of first marriage does not erase bigamy
+- claj-b03-068: act on 15th birthday: exempt, intervention
+- claj-b03-069: suspension of arraignment for unsound mind
+- claj-b03-070: mercy killing at victim's request: Art. 253 heavier form
+- claj-b03-071: private courier search not covered by constitutional exclusion (Marti)
+- claj-b03-072: learned treatise foundation
+- claj-b03-073: notarized will is not a public document
+- claj-b03-074: violent insanity as legal ground: no arbitrary detention
+- claj-b03-075: stranger who joins theft against relative not exempt
+- claj-b03-076: summary of voluminous records
+- claj-b03-077: aggravating: crime in a place of worship
+- claj-b03-078: school authorities who allow hazing liable as accomplices
+- claj-b03-079: fugitives from justice held in city or district jails
+- claj-b03-080: BP 22: no reservation of separate civil action
+- claj-b03-081: reprieve postpones execution, no extinction
+- claj-b03-082: extraterritorial application: Philippine airship
+- claj-b03-083: unnecessary severity in executing a valid search warrant
+- claj-b03-084: notification duty after ATC-authorized custody
+- claj-b03-085: evidence considered only for the offered purpose
+- claj-b03-086: conditional examination of a sick defense witness
+- claj-b03-087: trafficked person not penalized for acts ordered by trafficker
+- claj-b03-088: demonstration by gestures while testifying is testimonial
+- claj-b03-089: continuing offense of rebellion justifies warrantless arrest
+- claj-b03-090: truth as defense for imputation about public employee's duties
+- claj-b03-091: trafficking prescription period for ordinary case
+- claj-b03-092: equal protection: higher fine for non-residents not substantial distinction
+- claj-b03-093: private harborer of a known habitual offender is accessory
+- claj-b03-094: forced signing of public deed is robbery
+- claj-b03-095: waiver of illegal arrest does not waive exclusion of seized evidence
+- claj-b03-096: impersonating the husband: rape by fraudulent machination
+- claj-b03-097: conditional grave threat: degree depends on attaining the purpose
+- claj-b03-098: searching papers after being invited in: violation of domicile
+- claj-b03-099: editor's liability for defamatory article
+- claj-b03-100: appeal from RTC original jurisdiction to CA by notice of appeal

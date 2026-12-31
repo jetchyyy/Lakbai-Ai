@@ -151,3 +151,11 @@ Open points on 2026-12-31 for `cora-a`. A licensed examiner should settle these.
 - cora-b02-019, 033, 068, 088, 095: rest on BuCor Manual 2024 alone.
 - cora-b02-026, 031, 061, 065, 071: BJMP TCMP Manual, from a reproduction.
 - crim-b02-006 (criminal by passion) and 036 (Mendelsohn's provoker): textbook categories that vary by reviewer.
+
+## Mock Board 3, Day 1 (b03-claj, b03-lead)
+
+- claj-b03-055: Art. 310 coconut wording read from the lawphil copy of the Code as enacted.
+- claj-b03-091: trafficking prescription from RA 10364; RA 11862 was not found to change Sec. 12.
+- claj-b03-019: wounding done in furtherance of a robbery, treated under the Peralta conspiracy rule.
+- lead-b03-035, 012, 016 rest on Wikipedia or general GIS practice (broken windows, viewshed, network distance).
+- lead-b03-004, 005, 025, 041, 082, 090, 097: settled management or judgment points with no single primary text.

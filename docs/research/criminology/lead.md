@@ -64,3 +64,24 @@ Read 2026-12-31. Legal facts come from `laws.md` (section LEAD). Non-law facts c
 - Levels of managers and their skills (technical, human, conceptual) (OSX 1).
 - Decisions: programmed and nonprogrammed, bounded rationality and satisficing, intuition vs reasoned, biases, escalation of commitment, groupthink, brainstorming, nominal group, Delphi, devil's advocate (OSX 2).
 - MBO (OSX 17.7).
+
+## Added for Mock Board 3 (opened 2026-12-31)
+
+| Key | Source | URL |
+|---|---|---|
+| UNTOC | UN Convention against Transnational Organized Crime, arts. 2-3 | https://www.unodc.org/documents/treaties/UNTOC/Publications/TOC%20Convention/TOCebook-e.pdf |
+| TRI | POP Center, The Problem Analysis Triangle | https://popcenter.asu.edu/content/problem-analysis-triangle-0 |
+| RA8491 | RA 8491, Secs. 2, 8, 20, 30, 33 | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html |
+| WIKI3 | Wikipedia, settled points only: French and Raven's bases of power; Henri Fayol's principles; McClelland need theory; Interpol notice; OODA loop; analysis paralysis; servant leadership; centralisation; matrix management; SWOT; decision tree; Frank Gilbreth motion study; flat organization | https://en.wikipedia.org |
+
+- UNTOC: an organized criminal group is a structured group of three or more persons, existing for a period of time and acting together to commit serious crimes (maximum of at least four years) or Convention offenses for a financial or other material benefit. An offense is transnational if committed in more than one State; in one State with a substantial part of preparation, planning, direction or control in another; in one State but by a group active in more than one; or in one State with substantial effects in another.
+- TRI: crime results when likely offenders and suitable targets meet in time and place without capable guardians; offenders may be controlled by handlers, targets protected by guardians, places controlled by managers.
+- FM330 ch. 7: restricted areas are controlled (buffer, entry by need), limited (close to the interest; escorts and internal restrictions prevent access) or exclusion (uncontrolled movement gives direct access). Ch. 2-3: barriers delay, detection must come early enough for a response; fences give very little delay.
+- RA 8491: Sec. 2 reverence and respect for flag, anthem and symbols as expressing sovereignty and solidarity; Sec. 8 government agencies and LGUs enjoined to observe flag day with ceremonies; Sec. 20 ceremony simple and dignified, anthem in original Filipino lyrics and march tempo; Sec. 33 agencies and LGUs, including barangays, budget for flags.
+| SMART | Wikipedia, SMART criteria (settled: specific, measurable, achievable, relevant, time-bound) | https://en.wikipedia.org/wiki/SMART_criteria |
+| BP880-S6 | BP 880, Sec. 6: written action on a permit within two working days; applicant heard before denial or change; may contest in court | https://lawphil.net/statutes/bataspam/bp1985/bp_880_1985.html |
+| RA9745-S4 | RA 9745, Sec. 4(b): mental torture includes public humiliation of a detainee and parading him or her in public places | https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html |
+- RA 8491 and WIKI3 points used in items 041-060: group decisions bring more information but take longer; charismatic leadership; pre-mortem (imagine failure before acting) vs post-mortem.
+- FM330 paras. 9-19 to 9-26 (guard training): needs differ by person; newly assigned guards get special post instructions, ideally first working with an experienced person; duties in emergencies are part of basic training.
+- Settled management points used in items 081-100: expected value of an option is probability times payoff summed (decision under risk); consensus means all can accept and support, majority vote only needs more than half.
+| WIKI3b | Wikipedia: Viewshed analysis, Viewshed (area visible from a location, line of sight); Broken windows theory (Wilson and Kelling, 1982: policing minor disorder) | https://en.wikipedia.org |

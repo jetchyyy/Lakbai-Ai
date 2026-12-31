@@ -1,0 +1,102 @@
+# Mock Board 3 LEAD ideas used (one line per item)
+
+- lead-b03-001: proportionate recruitment of soldiers from provinces and cities
+- lead-b03-002: deportation arrest on the Commissioner's warrant
+- lead-b03-003: directing element: daily instructions to team
+- lead-b03-004: comparing measured response time against the target
+- lead-b03-005: unrealistic standard: revise it rather than punish
+- lead-b03-006: analysis paralysis in a committee
+- lead-b03-007: policy: symbols express sovereignty and solidarity
+- lead-b03-008: anthem at ceremonies in original lyrics and march tempo
+- lead-b03-009: PCG inspects merchant ships
+- lead-b03-010: delay shorter than response time
+- lead-b03-011: problem triangle: weak place manager at repeat bar
+- lead-b03-012: viewshed analysis for visibility from windows
+- lead-b03-013: flag may not be displayed under a picture
+- lead-b03-014: flag as vehicle pennant prohibited
+- lead-b03-015: elongated standard deviational ellipse: direction of spread
+- lead-b03-016: network distance rather than straight line for walking access
+- lead-b03-017: coercive compliance fades without surveillance: use expert and referent power
+- lead-b03-018: before-after evaluation with a control footbridge
+- lead-b03-019: lawyer visit to arrested person at any hour
+- lead-b03-020: SMART objectives criteria
+- lead-b03-021: Fayol stability of tenure against frequent reassignment
+- lead-b03-022: PCG issues salvage permits
+- lead-b03-023: compare fear-of-crime layer with recorded crime layer
+- lead-b03-024: isoline map of equal crime density
+- lead-b03-025: respectful search of a religious headscarf by same-sex officer in private
+- lead-b03-026: decision tree with probabilities and payoffs
+- lead-b03-027: symbolic versus civic patriotism (tax evasion, flag display)
+- lead-b03-028: training belongs to the learning and growth perspective
+- lead-b03-029: redraw patrol beats by call workload
+- lead-b03-030: NAPOLCOM regular commissioners: at least one woman
+- lead-b03-031: servant leadership puts followers' needs first
+- lead-b03-032: flag may not be printed on handkerchiefs for sale
+- lead-b03-033: critical path in project scheduling
+- lead-b03-034: referent versus expert power pair
+- lead-b03-035: order-maintenance policing against minor disorder
+- lead-b03-036: mayor must hear applicant before modifying a permit
+- lead-b03-037: parading a suspect in public is mental torture
+- lead-b03-038: destruction of Top Secret: burn or pulp with witness and certificate
+- lead-b03-039: OODA loop: stuck in interpreting what was observed
+- lead-b03-040: barangay annual budget must include flag purchases
+- lead-b03-041: advantage of group decisions: more information
+- lead-b03-042: charismatic leadership described
+- lead-b03-043: buy-local campaign versus harassment of foreign shops
+- lead-b03-044: green notice: warning about a repeat offender
+- lead-b03-045: Fayol initiative: rookie drafts own plan
+- lead-b03-046: NBI primary jurisdiction: trafficking in airports
+- lead-b03-047: Gilbreth motion study of file logging
+- lead-b03-048: highest PNP non-commissioned rank
+- lead-b03-049: artistic and historic wealth as cultural treasure
+- lead-b03-050: station chiefs given local decision authority
+- lead-b03-051: task force dual reporting: matrix and its conflict risk
+- lead-b03-052: SWOT: external harmful factors are threats
+- lead-b03-053: after defining problem: generate alternatives
+- lead-b03-054: McClelland need for power
+- lead-b03-055: pre-mortem versus post-mortem review
+- lead-b03-056: compulsory elementary education cannot be made optional
+- lead-b03-057: exclusion area: entry gives direct access to evidence
+- lead-b03-058: political dynasty ban needs implementing law
+- lead-b03-059: trait theory (selection) versus behavioral theory (training)
+- lead-b03-060: BFP fire prevention training for households
+- lead-b03-061: objective versus broad goal
+- lead-b03-062: K9 handler counts as private security professional
+- lead-b03-063: sports foster self-discipline and teamwork
+- lead-b03-064: PERT uses three time estimates
+- lead-b03-065: double criminality in extradition
+- lead-b03-066: counsel of own choice, not the station's lawyer
+- lead-b03-067: new guard: post instructions and pairing
+- lead-b03-068: removing layers: flatter structure, wider span
+- lead-b03-069: POSDCORB planning element defined
+- lead-b03-070: remedy against permit denial: contest in court
+- lead-b03-071: contingency approach: no one best way
+- lead-b03-072: flag not used as unveiling cloth
+- lead-b03-073: foreign-is-better attitude is colonial mentality
+- lead-b03-074: academic freedom against dictated research findings
+- lead-b03-075: Fayol's elements include commanding
+- lead-b03-076: complaint with 16-30 day penalty goes to mayor
+- lead-b03-077: BFP enforces the Fire Code at a theater
+- lead-b03-078: remove entrapment recesses along an alley
+- lead-b03-079: arrest restraint limited to what detention needs
+- lead-b03-080: operator of security agency at least 25
+- lead-b03-081: flag not displayed in places of frivolity
+- lead-b03-082: purpose of planning: direction, less uncertainty
+- lead-b03-083: expected value choice between two plans
+- lead-b03-084: NBI identifies disaster dead
+- lead-b03-085: Fayol fair remuneration
+- lead-b03-086: clustered similar barangay rates: positive spatial autocorrelation
+- lead-b03-087: pending complaint does not bar PNP promotion
+- lead-b03-088: flag not used on product labels
+- lead-b03-089: national emergency: PNP, BFP and BJMP assist armed forces
+- lead-b03-090: chief admits own error instead of blaming subordinate
+- lead-b03-091: government bodies observe flag day with ceremonies
+- lead-b03-092: UNTOC organized criminal group definition
+- lead-b03-093: private property with consent needs no rally permit
+- lead-b03-094: assess guards' needs before refresher training
+- lead-b03-095: consistent enforcement: equity principle
+- lead-b03-096: CCTV placement at clusters with clear sight lines
+- lead-b03-097: consensus versus majority voting
+- lead-b03-098: values schools must inculcate
+- lead-b03-099: dismissal by Chief PNP appealed to National Appellate Board
+- lead-b03-100: governor picks provincial director from three eligibles
