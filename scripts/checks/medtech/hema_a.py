@@ -45,3 +45,25 @@ def hema_040():
     retics_a, rbcs_b, ratio = 18, 90, 9
     return retics_a / (rbcs_b * ratio) * 100
 
+
+def hema_041():
+    wbc, nrbc = 18.0, 20
+    return wbc * 100 / (100 + nrbc)
+
+
+def hema_042():
+    retic, hct, norm_hct = 6.0, 25, 45
+    return retic * (hct / norm_hct)
+
+
+def hema_043():
+    retic, hct, norm_hct, mat = 6.0, 25, 45, 2.0
+    crc = retic * (hct / norm_hct)
+    return crc / mat
+
+
+def hema_044():
+    rbc_10_12, retic_pct = 3.50, 3.2
+    return rbc_10_12 * 1000 * (retic_pct / 100)
+
+

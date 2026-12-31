@@ -40,3 +40,23 @@
 - hema-038: Inadequate microhematocrit centrifugation causing trapped plasma and falsely high Hct
 - hema-039: Acidic buffer (<6.4) or over-washing causing pink RBCs and pale nuclei
 - hema-040: Manual reticulocyte count calculation using Miller ocular disc (9:1 ratio)
+- hema-041: Corrected WBC count for 20 nRBCs per 100 WBCs
+- hema-042: Corrected reticulocyte count (CRC) for Hct 25%
+- hema-043: Reticulocyte production index (RPI) with 2.0-day maturation factor
+- hema-044: Absolute reticulocyte count from RBC and reticulocyte percentage
+- hema-045: Microscopy figure — Howell-Jolly body post-splenectomy
+- hema-046: Microscopy figure — schistocyte in prosthetic heart valve hemolysis
+- hema-047: Increased osmotic fragility in hereditary spherocytosis
+- hema-048: Kleihauer-Betke acid elution test staining HbF bright pink
+- hema-049: Microscopy figure — teardrop cell (dacrocyte) in primary myelofibrosis
+- hema-050: nRBC resistance to 2% acetic acid inflating manual WBC count
+- hema-051: Daily analyzer background count before patient testing
+- hema-052: Partial aperture clog signs (prolonged count time, erratic pulses, low counts)
+- hema-053: Calibration (accuracy vs reference) vs internal QC (daily precision)
+- hema-054: Plot figure — Levey-Jennings 1_3s Westgard rule violation
+- hema-055: Plot figure — Levey-Jennings 4_1s Westgard rule violation
+- hema-056: Bull's moving average (XB) on 20-patient batches of RBC indices
+- hema-057: Rule of Three validity limited to normocytic, normochromic RBCs
+- hema-058: Hydrodynamic focusing with sheath fluid preventing coincidence
+- hema-059: Carryover check (high sample followed by three low/blank runs)
+- hema-060: Manual peripheral smear review required for Blasts/IG suspect flag
