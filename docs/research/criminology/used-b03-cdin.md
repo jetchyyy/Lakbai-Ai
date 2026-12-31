@@ -20,3 +20,23 @@
 - cdin-b03-018: fake prescription by an unlicensed person
 - cdin-b03-019: late application to hold initiation rites
 - cdin-b03-020: depression on stopping anabolic steroids
+- cdin-b03-021: dry powder versus dry chemical for metal fires
+- cdin-b03-022: planning an emergency administrative rule
+- cdin-b03-023: demand for money before a fire as prima facie evidence
+- cdin-b03-024: suspending registration of an unsafe vehicle
+- cdin-b03-025: deceit must precede or accompany the taking in estafa by false pretenses
+- cdin-b03-026: competent evidence of identity before a notary
+- cdin-b03-027: letting a house be used for jueteng
+- cdin-b03-028: restraining order under the Safe Spaces Act
+- cdin-b03-029: transferring computer data to the trial court
+- cdin-b03-030: reconnaissance before surveillance
+- cdin-b03-031: concentric versus one-sided margin shows angle of fire
+- cdin-b03-032: desk officer records the time of report first
+- cdin-b03-033: expired child seat use by a driver
+- cdin-b03-034: precursors and lab equipment as prima facie proof of manufacture
+- cdin-b03-035: pre-discharge alarm for gas flooding systems
+- cdin-b03-036: elevator shaft chimney effect
+- cdin-b03-037: LTO deputizing other enforcers for drunk driving law
+- cdin-b03-038: requirements for conviction on circumstantial evidence
+- cdin-b03-039: source directing the investigation
+- cdin-b03-040: psychedelic effects from a plant product

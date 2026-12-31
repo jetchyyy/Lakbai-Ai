@@ -978,3 +978,15 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-DRUG-19** [C] Unlawful prescription: unless authorized by law, making or issuing a prescription or writing purporting to be one for a dangerous drug (Sec. 18 covers practitioners' unnecessary prescriptions). RA 9165.
 - **B3-HAZ-S4** [C] School initiation rites: sworn written application not later than 7 days before; non-conforming applications are disapproved. RA 8049, Sec. 4, as amended by RA 11053.
 - **B3-RA4136-45** [C] Turning: right turn from the right-hand lane; left turn from the lane right of and nearest the center line, passing left of the intersection's center (different for laned and one-way highways). RA 4136, Sec. 45.
+- **B3-DRUGPOWDER** [C] "Dry powder": compound to extinguish or control Class D fires; "dry chemical": sodium/potassium bicarbonate and like agents. 29 CFR 1910.155(c), law.cornell.edu. CO2 total flooding above safe levels needs a distinctive pre-discharge alarm, 1910.162(b)(5).
+- **B3-ARSON-DEMAND** [C] A demand for money before the fire is prima facie evidence of arson. PD 1613, Sec. 6.
+- **B3-RA4136-16** [C] Unsafe or overloaded vehicles: registration may be refused, or plates surrendered and registration suspended on 72 hours' notice until corrected. RA 4136, Sec. 16.
+- **B3-RPC-315-2** [C] Estafa by false pretenses: the pretense or fraudulent act is prior to or simultaneous with the fraud. RPC, Art. 315(2).
+- **B3-NOTARY-ID** [C] Competent evidence of identity: a current official ID with photograph and signature, or oaths of credible witnesses under set conditions. 2004 Rules on Notarial Practice, Rule II, Sec. 12 (reproduction).
+- **B3-RA9287-3** [C] Penalties by role; allowing one's house, building, vehicle or land to be used is penalized as personnel/staff. RA 9287, Secs. 2-3 (lawphil).
+- **B3-SSA-27** [C] The court may issue a stay-away order before final decision. RA 11313, Sec. 27.
+- **B3-CW-72** [C] Once the criminal action is instituted, the prosecutor moves within 10 days for transmittal of the computer data to the trying court. A.M. 17-11-03-SC, Sec. 7.2.
+- **B3-CRS-EXPIRED** [C] Using substandard or expired child restraint systems is prohibited; a driver who allows it is fined. RA 11229, Secs. 7, 10(c).
+- **B3-DRUG-8** [C] Controlled precursors or lab equipment in a clandestine laboratory are prima facie proof of manufacture. RA 9165, Sec. 8.
+- **B3-DUI-DEPUTY** [C] The LTO may deputize PNP, MMDA, city and municipal traffic enforcers. RA 10586, Sec. 10.
+- **B3-CIRC** [C] Circumstantial evidence: more than one circumstance, facts proven, combination produces conviction beyond reasonable doubt; no inference on inference. Rule 133, Sec. 4.
