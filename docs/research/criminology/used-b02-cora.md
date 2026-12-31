@@ -30,7 +30,7 @@
 - cora-b02-028: spurious subpoena: return PDL
 - cora-b02-029: pardon must be pleaded and proved
 - cora-b02-030: death after final judgment: fine remains
-- cora-b02-031: DAYTOP trainers
+- cora-b02-031: encounter group rule: remain seated
 - cora-b02-032: refusal of convict rules still earns four fifths
 - cora-b02-033: overnight: turn over to nearest jail by court order
 - cora-b02-034: officer may not proselytize
