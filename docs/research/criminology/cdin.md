@@ -97,3 +97,18 @@ Good police reports are factual, clear, complete, concise, accurate and chronolo
 ## Digital evidence (NIJECS)
 
 Secure the scene; document and photograph the screen and connections; note power state; a computer that is off stays off; do not explore files on a running one; get trained help for volatile data; pulling the power cord may be right only in defined cases (e.g. destructive process running); isolate mobile phones from signals (Faraday bag); use antistatic packaging, not plastic; keep from magnets and heat. A warrant governs what may be searched (CYBERW).
+
+## Added for Mock Board 2 (read 2026-12-31)
+
+| Key | Source | Used for |
+|---|---|---|
+| FM319 (reread in full) | US Army FM 3-19.13, web.archive.org copy of irp.fas.org/doddir/army/fm3-19-13.pdf | strangulation, hanging, gunshot range, sources, surveillance, interviews |
+| CIM (reread) | PNP Criminal Investigation Manual 2011, archive.org full text | protocols, oversights, fire investigation |
+| CFR | 29 CFR 1910.155, law.cornell.edu/cfr/text/29/1910.155 | standpipe classes, foam, detectors, total flooding |
+
+- Manual strangulation is normally homicide: hands relax at loss of consciousness (FM319 ch. 12).
+- Class II standpipe: small hose for incipient stage fires; Class III: also for trained users at advanced stages (CFR).
+- Common investigation oversight "failure to prosecute": investigator absent at trial by retirement or transfer; remedy proper turnover before clearance (CIM 1.8).
+- Tactical interrogation report: interrogator's report on a subject's personal, educational, professional background, criminal activities and associates, armaments, plans (CIM definitions).
+- Arson preliminary report may conclude an accident case; final report includes weather, wind direction and strength (CIM).
+- Source motives: fear, revenge, mercenary, vanity, perverseness, repentance; fearful source may be told cooperation will be brought to attention of authority, no promises (FM319 ch. 28).

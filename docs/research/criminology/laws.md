@@ -457,6 +457,26 @@ Read 2026-12-31. `LP` = https://lawphil.net. Rows that give only a law are at `L
 - **ENV-PRECAUTION** [C] Precautionary principle: where full scientific certainty of a causal link is lacking, the court applies it; the right to a balanced and healthful ecology gets the benefit of the doubt. Rule 20.
 - **ENV-PHOTO** [C] Photographs and videos of wildlife, forest products or minerals are admissible when authenticated by the taker, one present, or another competent to testify on accuracy. Rule 21.
 
+## CDIN: added for Mock Board 2 (read 2026-12-31 on lawphil.net, same URL pattern)
+
+- **HAZ-S14-PEN** [C] Also liable under Sec. 14: the adviser present who fails to prevent the hazing or report it when this can be done without peril; parents of a member whose home is used, with actual knowledge and no action (same proviso). RA 11053.
+- **MC78-FILE** [C] The overall classification of a file or group of physically connected documents is at least as high as its highest classified document; parts may carry different classifications. MC 78 (1964), rules on marking.
+- **LTO-RECEIPT** [C] An officer designated to enforce the Code confiscates the license of an apprehended driver and issues a receipt that authorizes driving for not more than 72 hours, not extendible; failure to settle within 15 days causes suspension and revocation. RA 4136, Sec. 29.
+- **DPA-CONCEAL** [C] Concealing a security breach involving sensitive personal information, knowing of the duty to notify the Commission, is punished. RA 10173, Sec. 30.
+- **CY-INTERFERE** [C] Data interference: intentional or reckless alteration, damaging, deletion or deterioration of data without right, including by viruses (Sec. 4(a)(3)); system interference hinders the functioning of a computer or network (Sec. 4(a)(4)). RA 10175.
+- **CIV-REPLY** [C] All new matters alleged in the answer are deemed controverted; a reply may be filed only if the answer attaches an actionable document. 2019 amendments, Rule 6, Sec. 10.
+- **SH-7877-CODI** [C] The employer or head of office issues rules and creates a committee on decorum and investigation. RA 7877, Sec. 4.
+- **DISTRACT-EMERG** [C] Exempt: emergency calls (law enforcement, health, fire and other emergency services) and drivers of emergency vehicles on duty. RA 10913.
+- **NOTARY-PRESENT** [C] No notarial act if the signatory is not personally present or not identified. 2004 Rules on Notarial Practice (reproduction), Rule IV, Sec. 2(b).
+- **DRUG-21-4** [C] After filing, the court inspects seized drugs within 72 hours; PDEA destroys them within 24 hours after, keeping a representative sample. RA 9165, Sec. 21(4).
+- **CARNAP-TAMPER** [C] Defacing or tampering with engine or chassis serial numbers is punished. RA 10883, Sec. 14.
+- **TIP-S11** [C] Any person who buys or engages the services of a trafficked person for prostitution is penalized (higher when the victim is a child). RA 9208, Sec. 11, as amended by RA 10364.
+- **HAZ-VEX** [C] Forcing or vexing a person to join is punished; persistent invitation to one who twice refused is prima facie evidence of vexation. RA 8049, Sec. 14(e), as amended by RA 11053.
+- **LTO-PRO** [C] "Professional driver": every driver hired or paid for driving, whether for private use or for hire; one driving own vehicle for hire is also professional. RA 4136, Sec. 3(e).
+- **LTO-ROADS** [C] Provincial board, municipal board or city council classifies public highways and provides signs, subject to approval; overtaken driver gives way on signal and does not speed up (Sec. 40). RA 4136, Sec. 38.
+- **CIV-CROSS** [C] Cross-claim: a claim by one party against a co-party arising from the same transaction or occurrence. Rules of Civil Procedure (2019), Rule 6, Sec. 8.
+- **CW-RETURN** [C] Once a forensic image exists, the person may by motion seek return of the device; see CW-SEARCH.
+
 ## FSCI
 
 Read 2026-12-31. `LP` = https://lawphil.net. FSCI items also use these lines: EV-OBJECT, EV-DOC, EV-ORIGINAL, EV-DOCCLASS, EV-OPINION, EV-133, HR-SELF-SCOPE, DRUG-36, DRUG-38.

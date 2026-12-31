@@ -1,0 +1,102 @@
+# Mock Board 2 CDIN ideas used (one line per item)
+
+- cdin-b02-001: manual strangulation is normally homicide: grip relaxes
+- cdin-b02-002: cocaine is a stimulant
+- cdin-b02-003: hazing: faculty adviser present who fails to act
+- cdin-b02-004: comparing two flash points against room temperature
+- cdin-b02-005: gap skid
+- cdin-b02-006: guide or informative signs
+- cdin-b02-007: PDEA has custody of seized drugs
+- cdin-b02-008: custodian cannot account for seized drug (Sec 27)
+- cdin-b02-009: classification of a mixed file
+- cdin-b02-010: motion to return device after imaging
+- cdin-b02-011: Class II standpipe
+- cdin-b02-012: no overtaking at railway crossing
+- cdin-b02-013: motion to dismiss prohibited in environmental civil case
+- cdin-b02-014: fire wall as passive compartmentation
+- cdin-b02-015: covered transaction over P500,000
+- cdin-b02-016: foam for burning gasoline
+- cdin-b02-017: which cyber courts issue warrants enforceable abroad
+- cdin-b02-018: oversight: investigator absent at trial
+- cdin-b02-019: tipping off a client about an STR
+- cdin-b02-020: commission agent: estafa by juridical possession
+- cdin-b02-021: discoverer of fire to locate origin
+- cdin-b02-022: environmental seized items: 5 days
+- cdin-b02-023: fare overcharging goes to LTFRB
+- cdin-b02-024: injury crash: mandatory chemical tests
+- cdin-b02-025: farm tractor excluded from carnapping
+- cdin-b02-026: sale within 100 m of school
+- cdin-b02-027: know background before questioning suspect
+- cdin-b02-028: WDCD return within 48 hours
+- cdin-b02-029: blotter entry: officer-on-case and status
+- cdin-b02-030: perversely motivated source
+- cdin-b02-031: rights in a language understood
+- cdin-b02-032: cane mill: PD 1613 Sec 3
+- cdin-b02-033: note why the recorder was stopped
+- cdin-b02-034: aimed shot: attempt, not illegal discharge
+- cdin-b02-035: environmental criminal case: 10 months
+- cdin-b02-036: hanging groove inconsistent with knot
+- cdin-b02-037: student driver accompanied
+- cdin-b02-038: syndicate arson: maximum period
+- cdin-b02-039: inventory witnesses sign and get copies
+- cdin-b02-040: subscriber information
+- cdin-b02-041: multipurpose dry chemical for mixed hazards
+- cdin-b02-042: concealing a data breach
+- cdin-b02-043: den lookout is an employee
+- cdin-b02-044: tattooing contradicts pressed-muzzle account
+- cdin-b02-045: suspected drugged driver: station drug screening
+- cdin-b02-046: intoxicated member present at hazing
+- cdin-b02-047: motive not essential in arson
+- cdin-b02-048: spiral search
+- cdin-b02-049: incipient stage fire definition
+- cdin-b02-050: careless burning: reckless imprudence
+- cdin-b02-051: confiscation receipt valid 72 hours
+- cdin-b02-052: why know the elements of the offense
+- cdin-b02-053: repacking is manufacture
+- cdin-b02-054: data interference
+- cdin-b02-055: dying declarant who saw no one
+- cdin-b02-056: paid officer is protector/coddler
+- cdin-b02-057: mixing segregated recyclables
+- cdin-b02-058: reply to answer
+- cdin-b02-059: definition of fire
+- cdin-b02-060: controlled delivery
+- cdin-b02-061: where fixes venue
+- cdin-b02-062: release of private crime scene
+- cdin-b02-063: prosecution must justify missing witnesses
+- cdin-b02-064: emergency call exempt from distracted driving
+- cdin-b02-065: committee on decorum and investigation
+- cdin-b02-066: collection step of intelligence cycle
+- cdin-b02-067: cut ligature opposite the knot
+- cdin-b02-068: scattered shotgun holes mean longer range
+- cdin-b02-069: frisk on a driver's signal alone
+- cdin-b02-070: testing a source with police-only facts
+- cdin-b02-071: open fire is fuel-limited
+- cdin-b02-072: court inspection and destruction of seized drugs
+- cdin-b02-073: clandestine laboratory
+- cdin-b02-074: notary needs personal appearance
+- cdin-b02-075: accident fire closed with preliminary report
+- cdin-b02-076: order of battle does not justify secret detention
+- cdin-b02-077: case conferences for coordination
+- cdin-b02-078: tampering chassis number
+- cdin-b02-079: gouge fixes area of impact
+- cdin-b02-080: acceleration mark
+- cdin-b02-081: tactical interrogation report
+- cdin-b02-082: BFP investigates fire causes
+- cdin-b02-083: child left alone in vehicle
+- cdin-b02-084: paid family driver needs professional license
+- cdin-b02-085: administrative order
+- cdin-b02-086: cross-claim
+- cdin-b02-087: search the body area after the rest of the scene
+- cdin-b02-088: persistent invitation after refusals: vexation
+- cdin-b02-089: wind in arson final report
+- cdin-b02-090: heat flows hotter to cooler
+- cdin-b02-091: no promises to a fearful source
+- cdin-b02-092: overtaken driver gives way
+- cdin-b02-093: circumstantial identification
+- cdin-b02-094: local board classifies highways and signs
+- cdin-b02-095: after-operation report contents for a planned raid
+- cdin-b02-096: drug syndicate of three
+- cdin-b02-097: encargado role
+- cdin-b02-098: three-issuance package: proclamation, AO, special order
+- cdin-b02-099: prior identification is not hearsay
+- cdin-b02-100: buyer of trafficked person liable

@@ -1,0 +1,102 @@
+# Mock Board 2 FSCI ideas used (one line per item)
+
+- fsci-b02-001: drawing: whorl extension symbol for a double loop on a ring finger
+- fsci-b02-002: hospital cuts garment away from bullet holes
+- fsci-b02-003: drawing: bullet receives rifling marks
+- fsci-b02-004: drawing: rimless case recognized
+- fsci-b02-005: private document: a letter
+- fsci-b02-006: tell examinee of observation and recording
+- fsci-b02-007: handle document with tweezers or cloth gloves
+- fsci-b02-008: f/16 smaller than f/2.8
+- fsci-b02-009: send seized ammunition for test firing
+- fsci-b02-010: tire tread in overlapping segments
+- fsci-b02-011: one amputated finger takes opposite finger's class
+- fsci-b02-012: superglue then powder on immovable door
+- fsci-b02-013: drawing: tented arch adds nothing to primary
+- fsci-b02-014: substitute words in dictated writings
+- fsci-b02-015: impounded firearm not yet marked
+- fsci-b02-016: oxygen for carbon monoxide
+- fsci-b02-017: serial digits of one size on a paper note
+- fsci-b02-018: cigarette butts for DNA
+- fsci-b02-019: function testing for accidental discharge claim
+- fsci-b02-020: known writings of the purported signer
+- fsci-b02-021: drawing: nitrocellulose fills the powder space
+- fsci-b02-022: no residue pattern beyond about 2.5 feet
+- fsci-b02-023: typebar defects versus modern printer
+- fsci-b02-024: serial restoration belongs to the laboratory
+- fsci-b02-025: typewriter exemplar copies whole half page
+- fsci-b02-026: exposed areas darker on a negative
+- fsci-b02-027: drawing: bullet base faces the powder
+- fsci-b02-028: post-conviction DNA testing needs no order
+- fsci-b02-029: transparent tape for curved surface
+- fsci-b02-030: rubber lift is reversed
+- fsci-b02-031: sunscreen against ambient light on impression
+- fsci-b02-032: unreviewed new question mid-test
+- fsci-b02-033: drawing: twist not readable from muzzle view
+- fsci-b02-034: single-pass carbon ribbon can be read
+- fsci-b02-035: closer subject, shallower depth of field
+- fsci-b02-036: level 3 detail when minutiae are few
+- fsci-b02-037: subclass characteristic
+- fsci-b02-038: white balance for orange cast
+- fsci-b02-039: why non-offense questions are asked
+- fsci-b02-040: applicant told use of results
+- fsci-b02-041: drawing: comparison and relevant alike is inconclusive
+- fsci-b02-042: drawing: sacrifice relevant not scored
+- fsci-b02-043: general rifling characteristics set
+- fsci-b02-044: blood pressure cuff on upper arm
+- fsci-b02-045: bullets without a gun: intercompare and database
+- fsci-b02-046: wall writing samples on taped paper
+- fsci-b02-047: no sheet-feeder copying
+- fsci-b02-048: AFTE unsuitable
+- fsci-b02-049: will is not public though notarized
+- fsci-b02-050: writing across evidence tape
+- fsci-b02-051: choke versus sawed-off spread
+- fsci-b02-052: tripod and cable release
+- fsci-b02-053: opposite amputated fingers: meeting whorls
+- fsci-b02-054: botulism antitoxin
+- fsci-b02-055: snow impression spray
+- fsci-b02-056: between charts: deflate and ask
+- fsci-b02-057: Presumptive Dead file
+- fsci-b02-058: 100 mm lens for impression
+- fsci-b02-059: JPEG not accepted
+- fsci-b02-060: ejection step
+- fsci-b02-061: drawing: whorl on right thumb and left little: 2 over 17
+- fsci-b02-062: drawing: left index ulnar loop with right arch: A over U
+- fsci-b02-063: aerial photographs
+- fsci-b02-064: Faulds 1880
+- fsci-b02-065: UV protection
+- fsci-b02-066: drawing: symptomatic question reaction
+- fsci-b02-067: see-through mark incomplete
+- fsci-b02-068: DNA profile release
+- fsci-b02-069: wad in shotshell
+- fsci-b02-070: tape zoom lens barrel
+- fsci-b02-071: photograph from witness position
+- fsci-b02-072: fixed-focus camera too close
+- fsci-b02-073: Duquenois-Levine result
+- fsci-b02-074: dried blood on immovable wall
+- fsci-b02-075: toner sticks to plastic sleeve
+- fsci-b02-076: irrelevant private topics in screening
+- fsci-b02-077: property receipt without value
+- fsci-b02-078: Mosso's scientific cradle
+- fsci-b02-079: deceased body to room temperature
+- fsci-b02-080: drawing: spur
+- fsci-b02-081: hold superglue when trace exam needed
+- fsci-b02-082: note writing instructions on back of sample
+- fsci-b02-083: specific incident versus screening relevant questions
+- fsci-b02-084: primary divides the file first
+- fsci-b02-085: level 1 agreement cannot identify
+- fsci-b02-086: overlapping shots of long wall writing
+- fsci-b02-087: no slide film at crime scenes
+- fsci-b02-088: no field spray on a check
+- fsci-b02-089: Reid control questions
+- fsci-b02-090: pellet-to-shotgun match claim
+- fsci-b02-091: drawing: which details involve a fork
+- fsci-b02-092: typewriting of the same period
+- fsci-b02-093: overlapping room views
+- fsci-b02-094: keep original digital image
+- fsci-b02-095: SEM/EDS for primer residue
+- fsci-b02-096: unreactive relevant questions as comparison
+- fsci-b02-097: Vucetich and Rojas
+- fsci-b02-098: camera distance in photo log
+- fsci-b02-099: report with consumed and unexamined items
+- fsci-b02-100: footwear flash at 120 degrees
