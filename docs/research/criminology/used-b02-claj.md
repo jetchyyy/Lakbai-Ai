@@ -55,8 +55,48 @@
 - claj-b02-053: concubinage mode: sexual intercourse under scandalous circumstances
 - claj-b02-054: former testimony requisites: same parties, opportunity to cross-examine
 - claj-b02-055: seduction requires minor: adult of 19 none
-- claj-b02-056: ATA detention: extension by 10 days
+- claj-b02-056: ATA surveillance order effective up to 60 days
 - claj-b02-057: lupon proceedings: parties appear without counsel
 - claj-b02-058: robbery by pretended public authority
 - claj-b02-059: kidnapping for ransom regardless of short detention
 - claj-b02-060: unjust vexation
+- claj-b02-061: right to independent physical exam before and after interrogation
+- claj-b02-062: adultery complaint when paramour already dead
+- claj-b02-063: separated spouses: parricide still
+- claj-b02-064: mutiny / piracy by crew: mutiny on high seas
+- claj-b02-065: killing with aid of armed men is murder
+- claj-b02-066: maliciously obtained search warrant
+- claj-b02-067: altering boundary marks
+- claj-b02-068: probable cause is the standard for judicial warrant
+- claj-b02-069: corruption of public officials: giver
+- claj-b02-070: officer may break in after announcing authority and refusal
+- claj-b02-071: first-level court identification: MCTC
+- claj-b02-072: adverse party fails to produce original after notice
+- claj-b02-073: 15 days to prepare for trial after not guilty plea
+- claj-b02-074: attorney-client privilege covers secretary
+- claj-b02-075: person under inquest may apply for bail
+- claj-b02-076: suppressed evidence presumption
+- claj-b02-077: attempted: two degrees lower from reclusion temporal
+- claj-b02-078: libel committed via radio
+- claj-b02-079: preparatory act is not attempt
+- claj-b02-080: deformity from lost teeth: serious physical injuries
+- claj-b02-081: nullum crimen / no penalty not prescribed by law before commission
+- claj-b02-082: consent to search shown by clear and convincing evidence
+- claj-b02-083: re-direct purpose: explain answers on cross
+- claj-b02-084: mediation failure: pangkat must be formed before court
+- claj-b02-085: relevant but incompetent: confession taken without counsel
+- claj-b02-086: BFP files complaint for fire cause with prosecutor
+- claj-b02-087: dismissal before plea does not bar refiling
+- claj-b02-088: liability for wrong different from that intended (praeter intentionem)
+- claj-b02-089: forcible abduction applies to female victim only
+- claj-b02-090: warrant issued without judge's personal examination invalid
+- claj-b02-091: Family Court for minor victim even for small penalty
+- claj-b02-092: SSA qualified: uniformed member in uniform
+- claj-b02-093: officer need not possess warrant at arrest
+- claj-b02-094: wound/scar shown to court is object evidence
+- claj-b02-095: disturbance while intoxicated: alarms and scandals
+- claj-b02-096: taking advantage of public position aggravates
+- claj-b02-097: infanticide by babysitter (any person)
+- claj-b02-098: prosecutor as law officer with charge of prosecution
+- claj-b02-099: slight physical injuries 5 days incapacity
+- claj-b02-100: one offense per information
