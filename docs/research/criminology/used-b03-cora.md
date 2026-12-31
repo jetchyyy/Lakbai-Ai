@@ -20,3 +20,23 @@
 - cora-b03-018: former PDL reacquires vote five years after service (RA 8189)
 - cora-b03-019: GCTA computation across year 5 to 6: 576 days
 - cora-b03-020: absolute pardon petition needs affidavits of two community members
+- cora-b03-021: Bridewell as early house of correction
+- cora-b03-022: light violation (littering): three months no GCTA
+- cora-b03-023: parolee's death without certificate: affidavit of barangay chairman or relative
+- cora-b03-024: prisoner may refuse a religious visit (Mandela 65)
+- cora-b03-025: parole cancelled for concealed material information
+- cora-b03-026: definite-duration alert lapses automatically
+- cora-b03-027: arrival report within fifteen working days
+- cora-b03-028: preventive imprisonment credit plus GCTA for 24 months
+- cora-b03-029: correction agency may get PSI copy from court or Administration
+- cora-b03-030: local candidacy barred within two years after sentence
+- cora-b03-031: Board may act motu proprio on parole or commutation
+- cora-b03-032: social case summary report in reintegration diagnostics
+- cora-b03-033: post action phase steps after a riot
+- cora-b03-034: psychodrama developed by Moreno
+- cora-b03-035: penal transportation described
+- cora-b03-036: no body cavity search of visiting children
+- cora-b03-037: objection to parole does not by itself disqualify
+- cora-b03-038: regional director appoints jail officer I, CSC attests
+- cora-b03-039: malingering: less serious violation, six months
+- cora-b03-040: staff in direct contact should not be routinely armed
