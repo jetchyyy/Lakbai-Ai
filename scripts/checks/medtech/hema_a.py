@@ -107,6 +107,17 @@ def hema_164():
     return mcv / rbc
 
 
+def hema_209():
+    pt, mnpt, isi = 24.0, 12.0, 1.25
+    return (pt / mnpt) ** isi
+
+
+def hema_218():
+    pt, mnpt, isi = 44.0, 11.0, 0.80
+    return (pt / mnpt) ** isi
+
+
+
 
 
 

@@ -200,3 +200,23 @@
 - hema-198: Prothrombinase complex (Xa-Va-PL-Ca2+) cleaving prothrombin to thrombin
 - hema-199: Plasmin cleaving cross-linked fibrin into D-dimers
 - hema-200: Activated Protein C with Protein S inactivating Factors Va and VIIIa
+- hema-201: Heparin conformational activation of antithrombin (>1000-fold)
+- hema-202: TFPI forming quaternary complex with FXa to inhibit TF-FVIIa
+- hema-203: Why Factor XII deficiency prolongs aPTT without clinical bleeding
+- hema-204: Short half-life of Factor VII (4-6 h) causing early PT/INR prolongation
+- hema-205: Chart figure — intrinsic factor deficiency (immediate & incubated mix correct)
+- hema-206: Chart figure — time/temp-dependent FVIII inhibitor (immediate corrects, 2h mix prolongs)
+- hema-207: Factor XIII deficiency detected by 5M urea clot solubility test
+- hema-208: Isolated prolonged PT correcting on 1:1 mix indicating Factor VII deficiency
+- hema-209: INR calculation (PT 24.0, MNPT 12.0, ISI 1.25)
+- hema-210: ISTH criteria for lupus anticoagulant (prolonged PL test, no mix correction, high-PL correction)
+- hema-211: Factor V Leiden (R506Q) causing APC resistance
+- hema-212: Avoiding Protein C/S testing during warfarin therapy
+- hema-213: Prothrombin G20210A mutation diagnosed by PCR (normal PT/aPTT)
+- hema-214: Negative D-dimer excluding acute VTE in low pretest probability
+- hema-215: Prothrombin time (PT) evaluating extrinsic (VII) and common pathways
+- hema-216: aPTT evaluating intrinsic (XII, XI, IX, VIII) and common pathways
+- hema-217: Reptilase time unaffected by unfractionated heparin unlike thrombin time
+- hema-218: INR calculation with sub-1.0 ISI (PT 44.0, MNPT 11.0, ISI 0.80)
+- hema-219: Chart figure — heparin contamination (prolonged aPTT/TT, normal PT/Reptilase/fibrinogen)
+- hema-220: Chromogenic anti-Xa assay for monitoring LMWH or UFH with lupus anticoagulant
