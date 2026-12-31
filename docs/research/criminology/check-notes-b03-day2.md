@@ -207,3 +207,8 @@
 - `fsci-b03-098` | Leave it unmarked and unrecorded so that nothing is altered | FM 3-19.13 ch. 21 advises care in marking engraved antique firearms to protect value (not opened); closest: `fsci-196` | ok
 - `fsci-b03-099` | Its primary value, entered as the figure 16 | Figure shows right thumb plain whorl; FBI major division uses whorl tracing (I, M, or O) when thumbs are whorls (`https://www.gutenberg.org/cache/epub/19022/pg19022.txt`: "classification and the major division"); closest: `fsci-b01-049` | ok
 - `fsci-b03-100` | Print the blister and leave the box unclassified | FBI Science of Fingerprints directs waiting until a temporary injury heals when possible (`https://www.gutenberg.org/cache/epub/19022/pg19022.txt`: "injury is temporary, and if possible, these prints should not be taken until after healing"); closest: `fsci-038` | ok
+
+## Orchestrator review after the check (2026-12-31)
+- 122 of 133 linked quotes were found word for word by script; the other 11 are in PDFs and were found by hand search in the extracted text.
+- The 62 items marked "not opened" were checked by the orchestrator against saved text of FM 3-19.13, FM 2-22.3, the PNP Criminal Investigation Manual (2011) and the APA terminology reference. All agree with the keys. Not re-read: traffic sequence terms, the BSP note features and the Paracelsus maxim, which are general knowledge points.
+- Blind misses: `cdin-b03-007` (RA 4136 Sec. 45(b): pass to the left of the center) and `cdin-b03-049` (RA 9165 Sec. 21(6): a public attorney is appointed). The keys are right.
