@@ -1,4 +1,4 @@
-import type { ForensicFigure, RidgeDetail, ChartFigure, RoadArm, RoadFigure, SignalFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart } from '../types/figure.ts';
+import type { BloodBankCell, BloodBankGridFigure, ForensicFigure, MicroscopyFigure, ParasiteEggKind, RbcInclusion, RbcShape, RidgeDetail, ChartFigure, RoadArm, RoadFigure, SignalFigure, CircuitFigure, CycleFigure, Figure, GridPoint, LadderPart, MachineFigure, MechanismFigure, PatternCell, PatternShape, PlantPart, UrineCastKind, UrineCrystalKind } from '../types/figure.ts';
 
 
 /** Arms that exist in each layout. */
@@ -237,6 +237,10 @@ function describe(f: Figure): string {
       return signalText(f);
     case 'forensic':
       return forensicText(f);
+    case 'bloodBankGrid':
+      return bloodBankGridText(f);
+    case 'microscopy':
+      return microscopyText(f);
   }
 }
 
@@ -309,6 +313,84 @@ function forensicText(f: ForensicFigure): string {
     case 'polygraph':
       return list(['Chart with tracings over time', ...s.channels.map((c) => `tracing ${c.label}: ${TRACE_TEXT[c.trace]}`), ...s.questions.map((q) => `after question ${q.label}: ${q.reacts ? 'all tracings change clearly' : 'no clear change'}`)]);
   }
+}
+
+const BLOOD_BANK_CELLS = new Set<BloodBankCell>(['0', 'w+', '1+', '2+', '3+', '4+', 'mf', 'H', 'NT', '+']);
+
+function bloodBankGridText(f: BloodBankGridFigure): string {
+  return list([
+    f.title ?? 'Blood bank reaction grid',
+    `Columns: ${f.headers.join(', ')}`,
+    ...f.rows.map((row) => `${row.label}: ${row.cells.join(', ')}`),
+  ]);
+}
+
+/** Visual-only descriptions for microscopy specimens; never name the specimen. */
+const RBC_SHAPE_TEXT: Record<RbcShape, string> = {
+  discocyte: 'round pink cell with a pale center',
+  spherocyte: 'small round uniformly dark pink cell with no pale center',
+  target: 'round pink cell with a dark central dot inside a pale ring',
+  sickle: 'elongated crescent-shaped pink cell with pointed ends',
+  schistocyte: 'irregular angular pink cell fragments with sharp points',
+  elliptocyte: 'elongated oval pink cell with a central pale area',
+  teardrop: 'pear-shaped pink cell with one rounded end and one tapered point',
+  burr: 'round pink cell with many short, even, blunt projections around the rim',
+  acanthocyte: 'round pink cell with uneven, irregular thorn-like projections and no pale center',
+  stomatocyte: 'round pink cell with a narrow slit-like pale center',
+};
+
+const RBC_INCLUSION_TEXT: Record<RbcInclusion, string> = {
+  'howell-jolly': 'containing a single round dark purple dot off-center',
+  'basophilic-stippling': 'containing many fine dark blue-purple dots scattered throughout',
+  pappenheimer: 'containing a small cluster of dark blue-purple granules near the edge',
+};
+
+const CAST_TEXT: Record<UrineCastKind, string> = {
+  hyaline: 'clear, colorless, smooth-sided cylinder with rounded ends',
+  rbc: 'cylindrical matrix packed with small smooth red-pink round cells',
+  wbc: 'cylindrical matrix packed with larger nucleated cells',
+  granular: 'cylindrical matrix filled with fine and coarse dark granules',
+  waxy: 'broad rigid cylinder with squared-off ends and margin cracks',
+  fatty: 'cylindrical matrix containing bright, refractile round droplets',
+};
+
+const CRYSTAL_TEXT: Record<UrineCrystalKind, string> = {
+  'calcium-oxalate-dihydrate': 'colorless square shapes crossed by diagonal lines like envelopes',
+  'uric-acid': 'amber-brown diamond plates and a radiating rosette',
+  'triple-phosphate': 'colorless elongated prism with beveled ends',
+  cystine: 'colorless flat six-sided plates',
+  tyrosine: 'fine brown-amber needles arranged in a tight sheaf',
+  leucine: 'yellow-brown spheres with concentric rings and radial lines',
+  cholesterol: 'colorless flat rectangular plates with notched corners',
+  'ammonium-biurate': 'yellow-brown spheres covered with irregular thorn-like projections',
+};
+
+const EGG_TEXT: Record<ParasiteEggKind, string> = {
+  'ascaris-fertilized': 'broadly oval golden-brown structure with a bumpy outer coat and single central mass',
+  trichuris: 'barrel-shaped golden-brown structure with a clear plug at each pole',
+  enterobius: 'asymmetrical D-shaped colorless structure with one flat side containing a folded larva',
+  hookworm: 'oval colorless thin-shelled structure with a clear space around four clustered cells',
+  'schistosoma-japonicum': 'broadly oval pale yellow structure with a tiny side knob',
+  'schistosoma-mansoni': 'elongated oval pale yellow structure with a large side spine near one end',
+  'schistosoma-haematobium': 'elongated oval pale yellow structure with a prominent end spine at one pole',
+  taenia: 'round dark brown thick-shelled structure with radial lines and six small hooklets inside',
+  diphyllobothrium: 'broadly oval yellow-brown structure with a cap line at one end and a tiny knob at the other',
+  'hymenolepis-nana': 'oval colorless outer shell around an inner shell with two polar knobs, thread-like filaments, and six hooklets',
+};
+
+function microscopyText(f: MicroscopyFigure): string {
+  return list([
+    'Microscopy schematic',
+    ...f.specimens.map((sp) => {
+      if (sp.kind === 'rbc') {
+        const inc = sp.inclusion ? `, ${RBC_INCLUSION_TEXT[sp.inclusion]}` : '';
+        return `panel ${sp.label}: ${RBC_SHAPE_TEXT[sp.shape]}${inc}`;
+      }
+      if (sp.kind === 'urineCast') return `panel ${sp.label}: ${CAST_TEXT[sp.cast]}`;
+      if (sp.kind === 'urineCrystal') return `panel ${sp.label}: ${CRYSTAL_TEXT[sp.crystal]}`;
+      return `panel ${sp.label}: ${EGG_TEXT[sp.egg]}`;
+    }),
+  ]);
 }
 
 function chartText(f: ChartFigure): string {
@@ -982,6 +1064,57 @@ function check(f: Figure): string[] {
         oneEach((s.channels ?? []).map((c) => c.trace));
         need(Array.isArray(s.questions) && s.questions.length >= 1 && s.questions.length <= 5 && s.questions.every((q) => /^.{1,4}$/.test(q.label)), 'polygraph needs 1 to 5 questions with short labels');
       } else need(false, 'unknown forensic drawing');
+      break;
+    }
+    case 'bloodBankGrid': {
+      need(Array.isArray(f.headers) && f.headers.length > 0, 'bloodBankGrid needs headers');
+      if (Array.isArray(f.headers)) {
+        for (const h of f.headers) need(typeof h === 'string' && h.trim().length > 0, 'bloodBankGrid header is empty');
+      }
+      if (f.groups !== undefined) {
+        need(Array.isArray(f.groups) && f.groups.length > 0, 'bloodBankGrid groups must be non-empty');
+        if (Array.isArray(f.groups)) {
+          let spanSum = 0;
+          for (const g of f.groups) {
+            need(typeof g.label === 'string' && g.label.trim().length > 0, 'bloodBankGrid group needs a label');
+            need(Number.isInteger(g.span) && g.span > 0, 'bloodBankGrid group span must be a positive integer');
+            spanSum += g.span;
+          }
+          need(spanSum === (f.headers?.length ?? 0), 'bloodBankGrid group spans must sum to headers.length');
+        }
+      }
+      need(Array.isArray(f.rows) && f.rows.length > 0, 'bloodBankGrid needs rows');
+      if (Array.isArray(f.rows)) {
+        for (const row of f.rows) {
+          need(typeof row.label === 'string' && row.label.trim().length > 0, 'bloodBankGrid row needs a label');
+          need(Array.isArray(row.cells) && row.cells.length === (f.headers?.length ?? 0), 'bloodBankGrid row cells must match headers');
+          if (Array.isArray(row.cells)) {
+            for (const c of row.cells) need(BLOOD_BANK_CELLS.has(c), `unknown bloodBankGrid cell ${c}`);
+          }
+        }
+      }
+      break;
+    }
+    case 'microscopy': {
+      need(Array.isArray(f.specimens) && f.specimens.length >= 1 && f.specimens.length <= 4, 'microscopy needs 1 to 4 specimens');
+      if (Array.isArray(f.specimens)) {
+        need(f.specimens.every((sp) => /^[A-Z]$/.test(sp.label)), 'specimen labels must be single capital letters');
+        need(new Set(f.specimens.map((sp) => sp.label)).size === f.specimens.length, 'specimen labels must differ');
+        for (const sp of f.specimens) {
+          if (sp.kind === 'rbc') {
+            need(sp.shape in RBC_SHAPE_TEXT, `unknown rbc shape ${sp.shape}`);
+            need(sp.inclusion === undefined || sp.inclusion in RBC_INCLUSION_TEXT, `unknown rbc inclusion ${sp.inclusion}`);
+          } else if (sp.kind === 'urineCast') {
+            need(sp.cast in CAST_TEXT, `unknown urine cast ${sp.cast}`);
+          } else if (sp.kind === 'urineCrystal') {
+            need(sp.crystal in CRYSTAL_TEXT, `unknown urine crystal ${sp.crystal}`);
+          } else if (sp.kind === 'parasiteEgg') {
+            need(sp.egg in EGG_TEXT, `unknown parasite egg ${sp.egg}`);
+          } else {
+            need(false, 'unknown microscopy specimen kind');
+          }
+        }
+      }
       break;
     }
     default:

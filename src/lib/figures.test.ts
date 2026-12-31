@@ -16,7 +16,7 @@ const render = (figure: Figure) => renderToStaticMarkup(createElement(FigureView
 function expectDrawn(figure: Figure) {
   expect(validateFigure(figure), JSON.stringify(figure)).toEqual([]);
   const html = render(figure);
-  const tag = figure.type === 'picture' ? '<img' : figure.type === 'chart' && figure.kind === 'table' ? '<table' : '<svg';
+  const tag = figure.type === 'picture' ? '<img' : (figure.type === 'chart' && figure.kind === 'table') || figure.type === 'bloodBankGrid' ? '<table' : '<svg';
   expect(html).toContain(tag);
   expect(html).not.toMatch(/NaN|undefined|Infinity/);
   expect(figureAlt(figure)).not.toMatch(/NaN|undefined/);
@@ -26,7 +26,7 @@ describe('figures', () => {
   it('has two samples of every type', () => {
     const counts = new Map<string, number>();
     for (const f of SAMPLE_FIGURES) counts.set(f.type, (counts.get(f.type) ?? 0) + 1);
-    expect(counts.size).toBe(26);
+    expect(counts.size).toBe(28);
     expect(Math.min(...counts.values())).toBeGreaterThanOrEqual(2);
   });
 
@@ -107,6 +107,14 @@ describe('figures', () => {
       { type: 'pattern', sequence: [[{ kind: 'circle' }], '?'], choices: [[{ kind: 'arrow', fill: 'none' }], [{ kind: 'arrow', fill: 'striped' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
       { type: 'pattern', sequence: [[{ kind: 'dot', count: 7, position: 'top-left' }], '?'], choices: [[{ kind: 'circle' }], [{ kind: 'square' }], [{ kind: 'triangle' }], [{ kind: 'diamond' }]] },
       { type: 'frame' },
+      { type: 'bloodBankGrid', headers: [], rows: [{ label: '1', cells: [] }] },
+      { type: 'bloodBankGrid', headers: ['IS', 'AHG'], rows: [{ label: '1', cells: ['0'] }] },
+      { type: 'bloodBankGrid', headers: ['IS', 'AHG'], rows: [{ label: '1', cells: ['0', 'bad'] }] },
+      { type: 'bloodBankGrid', headers: ['IS', 'AHG'], groups: [{ label: 'G', span: 1 }], rows: [{ label: '1', cells: ['0', '0'] }] },
+      { type: 'microscopy', specimens: [] },
+      { type: 'microscopy', specimens: [{ kind: 'rbc', shape: 'discocyte', label: 'A' }, { kind: 'rbc', shape: 'target', label: 'A' }] },
+      { type: 'microscopy', specimens: [{ kind: 'rbc', shape: 'unknown', label: 'A' }] },
+      { type: 'microscopy', specimens: [{ kind: 'urineCast', cast: 'hyaline', label: 'AB' }] },
     ] as unknown as Figure[];
     for (const figure of bad) {
       expect(validateFigure(figure).length, JSON.stringify(figure)).toBeGreaterThan(0);
@@ -131,5 +139,10 @@ describe('figures', () => {
     expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'plain-arch', marks: [{ at: 'delta', label: 'A' }] } })).not.toEqual([]);
     expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'loop', marks: [{ at: 'delta', n: 2, label: 'A' }] } })).not.toEqual([]);
     expect(validateFigure({ type: 'forensic', shown: { kind: 'fingerprint', pattern: 'plain-whorl', opens: 'left' } })).not.toEqual([]);
+  });
+
+  it('never names the answer in the text for a microscopy drawing', () => {
+    const answers = /\b(discocyte|spherocyte|target|codocyte|sickle|drepanocyte|schistocyte|elliptocyte|teardrop|dacrocyte|burr|echinocyte|acanthocyte|stomatocyte|howell[- ]jolly|basophilic|stippling|pappenheimer|hyaline|rbc|wbc|granular|waxy|fatty|calcium|oxalate|uric|triple|phosphate|struvite|cystine|tyrosine|leucine|cholesterol|ammonium|biurate|ascaris|trichuris|enterobius|hookworm|schistosoma|japonicum|mansoni|haematobium|taenia|diphyllobothrium|hymenolepis|nana|cast|crystal|egg)\b/i;
+    for (const f of SAMPLE_FIGURES) if (f.type === 'microscopy') expect(figureAlt(f)).not.toMatch(answers);
   });
 });

@@ -474,4 +474,130 @@ export const SAMPLE_FIGURES: Figure[] = [
   { type: 'forensic', shown: { kind: 'bullet', twist: 'right', marks: [{ part: 'land-mark', label: 'A' }, { part: 'groove-mark', label: 'B' }, { part: 'base', label: 'C' }, { part: 'nose', label: 'D' }] } },
   { type: 'forensic', shown: { kind: 'bullet', twist: 'left' } },
   { type: 'forensic', shown: { kind: 'polygraph', channels: [{ trace: 'breathing', label: 'A' }, { trace: 'skin', label: 'B' }, { trace: 'cardio', label: 'C' }], questions: [{ label: '1' }, { label: '2', reacts: true }, { label: '3' }] } },
+  {
+    type: 'bloodBankGrid',
+    title: 'ABO & Rh Typing',
+    rowHeader: 'Patient',
+    groups: [{ label: 'Forward Typing', span: 3 }, { label: 'Reverse Typing', span: 2 }],
+    headers: ['Anti-A', 'Anti-B', 'Anti-D', 'A1 cells', 'B cells'],
+    rows: [
+      { label: 'Case 1', cells: ['4+', '0', '3+', '0', '4+'] },
+      { label: 'Case 2', cells: ['mf', '0', 'w+', '1+', '4+'] },
+    ],
+  },
+  {
+    type: 'bloodBankGrid',
+    title: 'Antibody Identification Panel',
+    rowHeader: 'Cell',
+    groups: [{ label: 'Antigen Profile', span: 7 }, { label: 'Phases', span: 4 }],
+    headers: ['D', 'C', 'E', 'c', 'e', 'K', 'Fya', 'IS', '37°C', 'AHG', 'CC'],
+    rows: [
+      { label: '1', cells: ['+', '+', '0', '0', '+', '0', '+', '0', '0', '3+', 'NT'] },
+      { label: '2', cells: ['+', '0', '+', '+', '0', '+', '0', '0', 'w+', '2+', 'NT'] },
+      { label: '3', cells: ['0', '0', '0', '+', '+', '0', '0', '0', '0', '0', '2+'] },
+      { label: 'AC', cells: ['NT', 'NT', 'NT', 'NT', 'NT', 'NT', 'NT', '0', '0', '0', '2+'] },
+    ],
+  },
+  {
+    type: 'bloodBankGrid',
+    title: 'Major Crossmatch (Recipient Serum + Donor RBCs)',
+    rowHeader: 'Unit',
+    headers: ['IS', '37°C', 'AHG', 'CC'],
+    rows: [
+      { label: 'Donor 1', cells: ['0', '0', '0', '2+'] },
+      { label: 'Donor 2', cells: ['H', 'NT', 'NT', 'NT'] },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'rbc', shape: 'discocyte', label: 'A' },
+      { kind: 'rbc', shape: 'spherocyte', label: 'B' },
+      { kind: 'rbc', shape: 'target', label: 'C' },
+      { kind: 'rbc', shape: 'sickle', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'rbc', shape: 'schistocyte', label: 'A' },
+      { kind: 'rbc', shape: 'elliptocyte', label: 'B' },
+      { kind: 'rbc', shape: 'teardrop', label: 'C' },
+      { kind: 'rbc', shape: 'stomatocyte', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'rbc', shape: 'burr', label: 'A' },
+      { kind: 'rbc', shape: 'acanthocyte', label: 'B' },
+      { kind: 'rbc', shape: 'discocyte', inclusion: 'howell-jolly', label: 'C' },
+      { kind: 'rbc', shape: 'discocyte', inclusion: 'basophilic-stippling', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'rbc', shape: 'discocyte', inclusion: 'pappenheimer', label: 'A' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'urineCast', cast: 'hyaline', label: 'A' },
+      { kind: 'urineCast', cast: 'rbc', label: 'B' },
+      { kind: 'urineCast', cast: 'wbc', label: 'C' },
+      { kind: 'urineCast', cast: 'granular', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'urineCast', cast: 'waxy', label: 'A' },
+      { kind: 'urineCast', cast: 'fatty', label: 'B' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'urineCrystal', crystal: 'calcium-oxalate-dihydrate', label: 'A' },
+      { kind: 'urineCrystal', crystal: 'uric-acid', label: 'B' },
+      { kind: 'urineCrystal', crystal: 'triple-phosphate', label: 'C' },
+      { kind: 'urineCrystal', crystal: 'cystine', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'urineCrystal', crystal: 'tyrosine', label: 'A' },
+      { kind: 'urineCrystal', crystal: 'leucine', label: 'B' },
+      { kind: 'urineCrystal', crystal: 'cholesterol', label: 'C' },
+      { kind: 'urineCrystal', crystal: 'ammonium-biurate', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'parasiteEgg', egg: 'ascaris-fertilized', label: 'A' },
+      { kind: 'parasiteEgg', egg: 'trichuris', label: 'B' },
+      { kind: 'parasiteEgg', egg: 'enterobius', label: 'C' },
+      { kind: 'parasiteEgg', egg: 'hookworm', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'parasiteEgg', egg: 'schistosoma-japonicum', label: 'A' },
+      { kind: 'parasiteEgg', egg: 'schistosoma-mansoni', label: 'B' },
+      { kind: 'parasiteEgg', egg: 'schistosoma-haematobium', label: 'C' },
+      { kind: 'parasiteEgg', egg: 'taenia', label: 'D' },
+    ],
+  },
+  {
+    type: 'microscopy',
+    specimens: [
+      { kind: 'parasiteEgg', egg: 'diphyllobothrium', label: 'A' },
+      { kind: 'parasiteEgg', egg: 'hymenolepis-nana', label: 'B' },
+    ],
+  },
 ];

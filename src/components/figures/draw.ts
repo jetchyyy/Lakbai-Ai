@@ -12,6 +12,7 @@ import { drawLadder } from './Ladder';
 import { drawLogic } from './Logic';
 import { drawMachine } from './Machine';
 import { drawMechanism } from './Mechanism';
+import { drawMicroscopy } from './Microscopy';
 import { drawOneLine } from './OneLine';
 import { drawPattern } from './Pattern';
 import { drawPhasor } from './Phasor';
@@ -55,6 +56,8 @@ export function draw(s: Sheet, f: Figure) {
     case 'road': return drawRoad(s, f);
     case 'signal': return drawSignal(s, f);
     case 'forensic': return drawForensic(s, f);
-    case 'picture': return; // an <img>, see FigureView
+    case 'microscopy': return drawMicroscopy(s, f);
+    case 'bloodBankGrid':
+    case 'picture': return; // HTML table / <img>, see FigureView
   }
 }
