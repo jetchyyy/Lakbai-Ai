@@ -20,3 +20,23 @@
 - lead-b03-018: before-after evaluation with a control footbridge
 - lead-b03-019: lawyer visit to arrested person at any hour
 - lead-b03-020: SMART objectives criteria
+- lead-b03-021: Fayol stability of tenure against frequent reassignment
+- lead-b03-022: PCG issues salvage permits
+- lead-b03-023: compare fear-of-crime layer with recorded crime layer
+- lead-b03-024: isoline map of equal crime density
+- lead-b03-025: multicultural plan: consult, train, apply law equally
+- lead-b03-026: decision tree with probabilities and payoffs
+- lead-b03-027: symbolic versus civic patriotism (tax evasion, flag display)
+- lead-b03-028: training belongs to the learning and growth perspective
+- lead-b03-029: redraw patrol beats by call workload
+- lead-b03-030: NAPOLCOM regular commissioners: at least one woman
+- lead-b03-031: servant leadership puts followers' needs first
+- lead-b03-032: flag may not be printed on handkerchiefs for sale
+- lead-b03-033: critical path in project scheduling
+- lead-b03-034: referent versus expert power pair
+- lead-b03-035: order-maintenance policing against minor disorder
+- lead-b03-036: mayor must hear applicant before modifying a permit
+- lead-b03-037: parading a suspect in public is mental torture
+- lead-b03-038: destruction of Top Secret: burn or pulp with witness and certificate
+- lead-b03-039: OODA loop: stuck in interpreting what was observed
+- lead-b03-040: barangay annual budget must include flag purchases
