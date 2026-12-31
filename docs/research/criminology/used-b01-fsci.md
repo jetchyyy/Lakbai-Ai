@@ -20,3 +20,23 @@
 - fsci-b01-018: shutter controls duration of exposure
 - fsci-b01-019: cardiosphygmograph channel records relative pressure and pulse
 - fsci-b01-020: photomicrograph must be identified by a witness to be admitted
+- fsci-b01-021: judging a conclusion that rests on caliber alone
+- fsci-b01-022: drawing: tented arch identification
+- fsci-b01-023: offering party must account for a material alteration
+- fsci-b01-024: relevant-irrelevant technique lacks comparison questions
+- fsci-b01-025: Marston and systolic blood pressure
+- fsci-b01-026: writer condition and surface affect handwriting comparison
+- fsci-b01-027: probate of a contested holographic will
+- fsci-b01-028: drawing: bridge versus spur
+- fsci-b01-029: patch on a 100 peso note is suspicious
+- fsci-b01-030: rimfire cartridge primer in the rim
+- fsci-b01-031: embedded thread on a 1000 note is suspicious
+- fsci-b01-032: drawing: dot versus short ridge
+- fsci-b01-033: change gloves to avoid cross-contamination
+- fsci-b01-034: shortest visible wavelength color
+- fsci-b01-035: pretest health and medication questions
+- fsci-b01-036: black surface absorbs most light
+- fsci-b01-037: unload before transporting a firearm
+- fsci-b01-038: overall views taken at eye level from several sides
+- fsci-b01-039: false negative definition
+- fsci-b01-040: drawing: suppression in breathing
