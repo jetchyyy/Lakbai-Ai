@@ -25,3 +25,28 @@
 - claj-023 RA 4200: participant's secret recording
 - claj-024 amparo for a threatened witness
 - claj-025 habeas data against a private firm's false file
+- claj-026 generality
+- claj-027 retroactivity of favorable penal law
+- claj-028 deceit (dolo) means deliberate intent
+- claj-029 sources of fault (culpa)
+- claj-030 complex crime (necessary means)
+- claj-031 recidivism definition
+- claj-032 quasi-recidivism
+- claj-033 habitual delinquency ten-year period
+- claj-034 lookout/driver as co-principal by conspiracy
+- claj-035 accomplice: helpful, not indispensable (lamp)
+- claj-036 accessory by concealing the weapon
+- claj-037 relative-accessory exemption
+- claj-038 exemption lost when the relative profits
+- claj-039 principal by indispensable cooperation (only key)
+- claj-040 principal by inducement (price and pressure)
+- claj-041 proposal to steal not punishable
+- claj-042 private harborer is not an accessory to robbery
+- claj-043 angry remark is not inducement
+- claj-044 theft consummated, no frustrated theft
+- claj-045 grave felony when any period is afflictive
+- claj-046 attempted homicide: non-mortal wound
+- claj-047 frustrated homicide: saved by surgery
+- claj-048 spontaneous desistance
+- claj-049 impossible crime: shots into empty bed
+- claj-050 which participants get one degree lower
