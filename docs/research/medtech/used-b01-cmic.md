@@ -60,3 +60,23 @@
 - cmic-b01-058: Trichomonas vaginalis jerky motility in warm fresh urine with positive LE
 - cmic-b01-059: Gentle inversion mixing of urine before pouring sediment aliquot
 - cmic-b01-060: Differential interference contrast (Nomarski) 3D relief microscopy without phase halos
+- cmic-b01-061: Uric acid renal calculi (acidic urine, gout, radiolucent on plain X-ray)
+- cmic-b01-062: Uromodulin (Tamm-Horsfall protein) from thick ascending limb/DCT forming cast matrix
+- cmic-b01-063: Yellow-amber amniotic fluid in Rh alloimmunization (bilirubin from fetal hemolysis)
+- cmic-b01-064: Constant urinary creatinine excretion used to verify 24-h completeness & normalize spot tests
+- cmic-b01-065: Pleural fluid pH anaerobic heparinized syringe on ice
+- cmic-b01-066: Oil droplets artifact (round, varying sizes, different focal plane, negative blood)
+- cmic-b01-067: Reflectance photometer strip reader daily platform cleaning and calibration check strip
+- cmic-b01-068: Premature 30-second strip read causing false-negative leukocyte esterase (needs 2 min)
+- cmic-b01-069: Renal threshold for glucose (~160-180 mg/dL)
+- cmic-b01-070: Digital flow-cell imaging automated urine sediment analyzer (strobe camera + neural net)
+- cmic-b01-071: Microscopy — Granular cast (B) in ischemic ATN alongside RTE cells
+- cmic-b01-072: Musty/mousy urine odor in phenylketonuria (phenylacetic acid)
+- cmic-b01-073: Diabetes insipidus polyuria (SG ~1.002, negative glucose) vs diabetes mellitus
+- cmic-b01-074: Calcium oxalate monohydrate (dumbbell) crystalluria in ethylene glycol poisoning
+- cmic-b01-075: WHO 6th ed. semen hyperviscosity (>2 cm thread impairing pipetting and motility)
+- cmic-b01-076: Sulfhydryl drugs (captopril/MESNA) false-positive nitroprusside ketone pad -> confirm beta-hydroxybutyrate
+- cmic-b01-077: Lamellar body count (>=50,000/uL on platelet channel) for fetal lung maturity
+- cmic-b01-078: Paradoxical stronger urine ketone pad during DKA insulin recovery (beta-HB -> acetoacetate)
+- cmic-b01-079: iFOBT (FIT) anti-human globin specificity (no diet restriction, lower GI selective)
+- cmic-b01-080: Ascorbic acid false-negative blood pad with 15 RBCs/hpf -> report microscopic RBCs + note interference
