@@ -160,3 +160,23 @@
 - bbsr-158: Multiplex fluorescent bead array (Luminex) for simultaneous cytokine panels
 - bbsr-159: Prompt plasma separation and -70C freezing for labile cytokines
 - bbsr-160: Indeterminate IGRA result when mitogen positive control fails
+- bbsr-161: C4b2a as C3 convertase of classical and lectin complement pathways
+- bbsr-162: C3a and C5a anaphylatoxins mediate mast cell degranulation and chemotaxis
+- bbsr-163: Both CH50 and AH50 = 0 U/mL indicates C3 or terminal C5-C9 deficiency
+- bbsr-164: CH50 serum separated promptly and frozen at -70C (heat-labile)
+- bbsr-165: MHC Class I (HLA-A, -B, -C) on all nucleated cells and platelets
+- bbsr-166: 25% probability of HLA-identical full sibling (codominant haplotypes)
+- bbsr-167: CDC microlymphocytotoxicity uses vital dye (eosin/ethidium bromide) uptake
+- bbsr-168: cPRA 85% means preformed anti-HLA antibodies against 85% of donor pool
+- bbsr-169: Molecular HLA typing replaces CDC (no viable cells needed, allele-level)
+- bbsr-170: Flow cytometry HLA crossmatch more sensitive than CDC (no complement needed)
+- bbsr-171: Positive T-cell crossmatch predicts hyperacute rejection (anti-HLA Class I)
+- bbsr-172: Charcoal particles in RPR enable macroscopic flocculation reading
+- bbsr-173: CSF-VDRL is the standard validated nontreponemal test for neurosyphilis
+- bbsr-174: Anti-DNase B preferred over ASO after streptococcal skin infection
+- bbsr-175: FTA-ABS sorbent (Reiter extract) removes nonspecific commensal treponeme antibodies
+- bbsr-176: Reverse syphilis algorithm discordant (EIA+ RPR-) resolved by second treponemal test (TP-PA)
+- bbsr-177: RPR titer falls after treatment; treponemal TP-PA/FTA-ABS stays positive
+- bbsr-178: Weil-Felix OX-K agglutination in scrub typhus (Orientia tsutsugamushi)
+- bbsr-179: RPR prozone in secondary syphilis resolved by 1:16 dilution
+- bbsr-180: Biological false-positive RPR (1:2) with negative TP-PA and positive ANA in SLE
