@@ -40,3 +40,23 @@
 - crim-b01-038: experiment: manipulation and random assignment
 - crim-b01-039: child in alcohol advertisement prohibited
 - crim-b01-040: Bentham hedonistic calculus
+- crim-b01-041: fake CPD certificate to renew PIC
+- crim-b01-042: relative with megaphone at a hostage scene
+- crim-b01-043: venue: dispute arising at the workplace
+- crim-b01-044: organized gambling and lending group
+- crim-b01-045: billing for days not worked
+- crim-b01-046: state compensation for victims
+- crim-b01-047: suspended criminologist still signing own reports
+- crim-b01-048: Bahay Pag-asa defined
+- crim-b01-049: enforcing a settlement after six months
+- crim-b01-050: first sign of violence at permitted rally
+- crim-b01-051: building specific questions from a general problem
+- crim-b01-052: reusing recordings for a new study
+- crim-b01-053: no useful contingency plan: Crisis Action Plan
+- crim-b01-054: identity theft: first advice
+- crim-b01-055: why positivists individualize treatment
+- crim-b01-056: corporation practicing criminology
+- crim-b01-057: local declaration of state of calamity
+- crim-b01-058: crediting an absent colleague's method
+- crim-b01-059: uncited paraphrase is plagiarism
+- crim-b01-060: temporary permit length
