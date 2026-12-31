@@ -10,3 +10,8 @@
 ## LEAD Batch 3 (001-050)
 - `lead-b02-018`: MC 78 Confidential vs Restricted — "administrative embarrassment and unwarranted injury" matches Confidential under MC 78, need to verify primary text.
 - `lead-b02-026`: Need to verify RA 11917 / SOSIA IRR exact requirement ("letter of authority to conduct the training").
+
+## LEAD Batch 4 (051-100)
+- `lead-b02-058`: RA 8491 IRR Sec. 27(f) gives 3 days for Governors/Mayors; need to verify IRR primary text.
+- `lead-b02-075`: RA 8491 IRR Sec. 27(g) gives day of interment for Sanggunian members; need to verify IRR primary text.
+- `lead-b02-083`: RA 11917 exact wording on "small arms only" vs shotguns; need to verify RA 11917 primary text.
