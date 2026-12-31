@@ -96,3 +96,23 @@
 - cdin-094 evaluating: best response to chronic violations near school
 - cdin-095 evaluating: enforcement discretion / evaluating program success measure
 - cdin-096 evaluating: who to call for franchise-less for-hire van / colorum judgment
+- cdin-097 sign categories: regulatory
+- cdin-098 flashing red meaning
+- cdin-099 double solid yellow
+- cdin-100 license validity 5/10 years
+- cdin-101 registration requirement and renewal delinquency
+- cdin-102 evaluating: choose sign type for hazard of blind curve
+- cdin-103 evaluating: which policy argument on licensing
+- cdin-104 evaluating: lane marking choice for no overtaking on crest
+- cdin-105 ROW simultaneous left yields right
+- cdin-106 parking: within 4m hydrant
+- cdin-107 emergency vehicle: pull right and stop
+- cdin-108 speed school zone 20
+- cdin-109 exiting private driveway yields
+- cdin-110 distracted driving at red light
+- cdin-111 hands free exception
+- cdin-112 drunk driving test sequence
+- cdin-113 refusing test consequences
+- cdin-114 motorcycle child conditions
+- cdin-115 child restraint age/height
+- cdin-116 motorcycle plate loss
