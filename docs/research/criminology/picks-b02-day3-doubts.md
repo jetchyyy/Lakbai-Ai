@@ -13,3 +13,9 @@
 - `cora-b02-009`: Picked Blue alert for half of personnel reporting; need to verify BuCor Manual alert levels.
 - `cora-b02-042`: Picked Within 72 hours from receipt for complaint center action; verify BuCor Manual exact timeline.
 - `cora-b02-046`: Picked immediate restoration; prompt already flags this item for replacement due to RPC Art. 99 conflict.
+
+## Batch 4 (cora-b02-051 to 100)
+- `cora-b02-067`: Picked "They remain, unless expressly remitted" for accessory penalties on Certificate of Final Release and Discharge; verify BPP rules / RPC Art. 36.
+- `cora-b02-081`: Picked less serious (6 months) for running a card game for money; verify BuCor Manual 2024 violation classification.
+- `cora-b02-085`: Picked less serious (6 months) for second light violation; verify BuCor Manual 2024 escalation rule and RPC Art. 97/99 compatibility.
+- `cora-b02-099`: Picked 3 escorts (1:6 ratio) for 18 medium security PDL; verify BuCor Manual escort ratio.
