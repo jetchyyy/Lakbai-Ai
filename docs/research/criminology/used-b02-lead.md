@@ -80,3 +80,23 @@
 - lead-b02-078: feedforward control
 - lead-b02-079: outcome bias: good decision bad outcome
 - lead-b02-080: modifiable areal unit problem
+- lead-b02-081: promotion by merit not connections
+- lead-b02-082: job descriptions and chart as organizing tools
+- lead-b02-083: private security may carry small arms only
+- lead-b02-084: locked fire exit with people inside prohibited
+- lead-b02-085: situational participating style: able but insecure
+- lead-b02-086: Rossmo method prioritizes suspects in a series
+- lead-b02-087: feedback to underperformer: private, specific, with plan
+- lead-b02-088: flag not displayed in front of building occupied by aliens
+- lead-b02-089: PCG protects the marine environment (oil spill)
+- lead-b02-090: informal vs formal leader
+- lead-b02-091: self-serving bias
+- lead-b02-092: lowering: slow, flag down mast at last note
+- lead-b02-093: check for crime displacement with before/after maps
+- lead-b02-094: overconfidence bias
+- lead-b02-095: management by exception
+- lead-b02-096: implementation stage failure
+- lead-b02-097: separation of Church and State: compulsory mass attendance
+- lead-b02-098: grid/quadrat mapping
+- lead-b02-099: hiya meaning
+- lead-b02-100: extradition provisional arrest: NBI Director secures court warrant
