@@ -461,6 +461,10 @@ Read 2026-12-31. `LP` = https://lawphil.net. Rows that give only a law are at `L
 
 - **HAZ-S14-PEN** [C] Also liable under Sec. 14: the adviser present who fails to prevent the hazing or report it when this can be done without peril; parents of a member whose home is used, with actual knowledge and no action (same proviso). RA 11053.
 - **MC78-FILE** [C] The overall classification of a file or group of physically connected documents is at least as high as its highest classified document; parts may carry different classifications. MC 78 (1964), rules on marking.
+- **LTO-RECEIPT** [C] An officer designated to enforce the Code confiscates the license of an apprehended driver and issues a receipt that authorizes driving for not more than 72 hours, not extendible; failure to settle within 15 days causes suspension and revocation. RA 4136, Sec. 29.
+- **DPA-CONCEAL** [C] Concealing a security breach involving sensitive personal information, knowing of the duty to notify the Commission, is punished. RA 10173, Sec. 30.
+- **CY-INTERFERE** [C] Data interference: intentional or reckless alteration, damaging, deletion or deterioration of data without right, including by viruses (Sec. 4(a)(3)); system interference hinders the functioning of a computer or network (Sec. 4(a)(4)). RA 10175.
+- **CIV-REPLY** [C] All new matters alleged in the answer are deemed controverted; a reply may be filed only if the answer attaches an actionable document. 2019 amendments, Rule 6, Sec. 10.
 - **CW-RETURN** [C] Once a forensic image exists, the person may by motion seek return of the device; see CW-SEARCH.
 
 ## FSCI

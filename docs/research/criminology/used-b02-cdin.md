@@ -40,3 +40,23 @@
 - cdin-b02-038: syndicate arson: maximum period
 - cdin-b02-039: inventory witnesses sign and get copies
 - cdin-b02-040: subscriber information
+- cdin-b02-041: multipurpose dry chemical for mixed hazards
+- cdin-b02-042: concealing a data breach
+- cdin-b02-043: den lookout is an employee
+- cdin-b02-044: tattooing contradicts pressed-muzzle account
+- cdin-b02-045: suspected drugged driver: station drug screening
+- cdin-b02-046: intoxicated member present at hazing
+- cdin-b02-047: motive not essential in arson
+- cdin-b02-048: spiral search
+- cdin-b02-049: incipient stage fire definition
+- cdin-b02-050: careless burning: reckless imprudence
+- cdin-b02-051: confiscation receipt valid 72 hours
+- cdin-b02-052: why know the elements of the offense
+- cdin-b02-053: repacking is manufacture
+- cdin-b02-054: data interference
+- cdin-b02-055: dying declarant who saw no one
+- cdin-b02-056: paid officer is protector/coddler
+- cdin-b02-057: mixing segregated recyclables
+- cdin-b02-058: reply to answer
+- cdin-b02-059: definition of fire
+- cdin-b02-060: controlled delivery
