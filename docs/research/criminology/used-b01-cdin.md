@@ -80,3 +80,23 @@
 - cdin-b01-078: engineering remedy for a blind-corner collision cluster
 - cdin-b01-079: a screening-test positive alone does not establish use
 - cdin-b01-080: information: accusation subscribed by the prosecutor
+- cdin-b01-081: local autonomy over purely local matters despite MMDA
+- cdin-b01-082: arrest without warrant during hot pursuit: informing not required while fleeing
+- cdin-b01-083: blanching discoloration on the dependent side is lividity
+- cdin-b01-084: employer solidarily liable for failing to act on reported sexual harassment
+- cdin-b01-085: owner liability for drunk driver of a company vehicle
+- cdin-b01-086: delivering seized property to the court with verified inventory
+- cdin-b01-087: dealing in parts from a carnapped vehicle
+- cdin-b01-088: fuel vapour left in an empty container
+- cdin-b01-089: computer-related identity theft
+- cdin-b01-090: defense wounds on forearm indicate attempt to ward off
+- cdin-b01-091: de-energized electrical fire becomes a class A fire
+- cdin-b01-092: computer found switched off stays off
+- cdin-b01-093: case investigation plan for sensational and heinous cases
+- cdin-b01-094: putrefaction as bacterial decomposition
+- cdin-b01-095: employee pockets collections: theft versus estafa
+- cdin-b01-096: eating a drug is use under the Act
+- cdin-b01-097: dry chemical breaks the chemical chain reaction
+- cdin-b01-098: propping open a fire door is prohibited
+- cdin-b01-099: smoking in a public vehicle banned under the Clean Air Act
+- cdin-b01-100: photographs of wildlife evidence authenticated by one present
