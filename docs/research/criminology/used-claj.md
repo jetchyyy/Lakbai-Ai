@@ -212,7 +212,7 @@
 - claj-210 warrantless arrest: days-later report not allowed
 - claj-211 plain view: closed container
 - claj-212 stop and frisk vs incidental search
-- claj-213 body camera: arrest vs search warrant effect
+- claj-213 body camera: search warrant exclusion (Alagaban)
 - claj-214 consent: intimidation is not consent
 - claj-215 checkpoint: routine inspection limits
 - claj-216 anonymous tip alone
@@ -243,7 +243,7 @@
 - claj-241 release when detention equals maximum
 - claj-242 no bail after final judgment
 - claj-243 plea of guilty to capital offense: searching inquiry and prosecution proof
-- claj-244 continuous trial arraignment schedule detained
+- claj-244 arraignment plea to lesser offense consents (Rule 116 Sec. 2)
 - claj-245 pre-trial agreements signed by accused and counsel
 - claj-246 order of examination
 - claj-247 leading questions: hostile witness
