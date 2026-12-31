@@ -3,7 +3,7 @@
 - cora-b01-001: post-release plan lacking follow-up
 - cora-b01-002: Crofton and the Irish system
 - cora-b01-003: perfected appeal bars probation
-- cora-b01-004: commitment refused without information
+- cora-b01-004: classification unit stay 30 to 60 days
 - cora-b01-005: passive refusal: persuasion then least force
 - cora-b01-006: probation period for fine with subsidiary imprisonment
 - cora-b01-007: prescription of reclusion temporal
@@ -47,12 +47,12 @@
 - cora-b01-045: probation only once
 - cora-b01-046: Elmira reformatory
 - cora-b01-047: custodial ratio computation
-- cora-b01-048: infraction report after new conviction
+- cora-b01-048: minimum served opens review, not a right to parole
 - cora-b01-049: revocation: serve the original penalty
 - cora-b01-050: interrupting prescription of penalty
 - cora-b01-051: civil kept apart from criminal prisoners
 - cora-b01-052: reception center quarantine split
-- cora-b01-053: service of sentence totally extinguishes
+- cora-b01-053: allowances earned while a detainee still count
 - cora-b01-054: study allowance hour threshold
 - cora-b01-055: surprise searches weekly
 - cora-b01-056: haircut tool described
@@ -72,14 +72,14 @@
 - cora-b01-070: external relations handles release programs
 - cora-b01-071: release before completing TC phases
 - cora-b01-072: prolonged solitary over fifteen days
-- cora-b01-073: PPA ladder: immersion after primary treatment
+- cora-b01-073: extended group for deeper work
 - cora-b01-074: detainee who stayed earns two fifths
 - cora-b01-075: post-incident debrief medical evidence
 - cora-b01-076: sedition excluded from parole
 - cora-b01-077: no double punishment
 - cora-b01-078: first officer hands over to negotiator
 - cora-b01-079: restitution for damaged property
-- cora-b01-080: release help: papers, home, work, clothing
+- cora-b01-080: gradual pre-release regime after long custody
 - cora-b01-081: BPP minimums bind Board not President
 - cora-b01-082: offended party 30 days to comment
 - cora-b01-083: bread baking is work and livelihood

@@ -40,7 +40,7 @@
 - crim-b01-038: experiment: manipulation and random assignment
 - crim-b01-039: child in alcohol advertisement prohibited
 - crim-b01-040: Bentham hedonistic calculus
-- crim-b01-041: fake CPD certificate to renew PIC
+- crim-b01-041: fake CPD certificate to renew PIC: which prohibition
 - crim-b01-042: relative with megaphone at a hostage scene
 - crim-b01-043: venue: dispute arising at the workplace
 - crim-b01-044: organized gambling and lending group
@@ -53,7 +53,7 @@
 - crim-b01-051: building specific questions from a general problem
 - crim-b01-052: reusing recordings for a new study
 - crim-b01-053: no useful contingency plan: Crisis Action Plan
-- crim-b01-054: identity theft: first advice
+- crim-b01-054: imaginary victim: motorcycle never stolen
 - crim-b01-055: why positivists individualize treatment
 - crim-b01-056: corporation practicing criminology
 - crim-b01-057: local declaration of state of calamity
@@ -75,13 +75,13 @@
 - crim-b01-073: criminaloid case
 - crim-b01-074: what an adoption study can suggest
 - crim-b01-075: ethnography versus other qualitative designs
-- crim-b01-076: sextortion advice to an adult
+- crim-b01-076: organized scene: a lead, not proof
 - crim-b01-077: cautious resident of high-crime block
 - crim-b01-078: no handcuffs on a calm child
 - crim-b01-079: battered woman syndrome effect
 - crim-b01-080: store burglarized twice
-- crim-b01-081: choosing a theoretical framework for a high-delinquency district
-- crim-b01-082: domestic call: escort and remove belongings
+- crim-b01-081: assumption of truthful answers
+- crim-b01-082: weapon in plain view at domestic call
 - crim-b01-083: picking the community risk factor from a survey
 - crim-b01-084: help desk favors acquaintance over vendor
 - crim-b01-085: neglected parking building: maintenance
