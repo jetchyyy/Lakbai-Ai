@@ -96,3 +96,30 @@ Open points on 2026-12-31 for `crim-a`. A licensed examiner should settle these.
 - crim-149 (the manual says one Incident Commander and negotiators under them; "orders pass through" is our wording).
 - crim-154 (escalation table), crim-160 (ICS function descriptions are standard ICS, the manual only names them).
 - crim-196 (recusal is good practice; no rule opened).
+
+## LEAD
+
+Open points on 2026-12-31 for `lead-a`. A licensed examiner should settle these.
+
+### Law changes that differ from older reviewers
+
+1. **Private security:** RA 11917 (2022) repealed RA 5487. Older reviewers quote guard ages 21-50, height, the 1,000/500/200 guard limits, one firearm per two guards and licensing by the Constabulary. The IRR of RA 11917 was not opened; no item rests on it.
+2. **PNP ranks** follow RA 11200 (2019). PO1 to Director General names are obsolete. **PCG Commandant** term: RA 12122 (2025).
+3. **Height** for PNP applicants was lowered by RA 11549 (2021). Not tested.
+4. Pending bills to reorganize the PNP were seen; none found enacted. RA 11279/11280 (PNPA and police training moved to the PNP) were seen only in the lawphil index.
+5. **ASEAN:** the 2025 AMMTC changed its priority areas and ASEANAPOL now counts eleven states. No item tests either list.
+
+### Sources and reviewers
+
+1. **PNP Operational Procedures:** the September 2021 edition circulates stamped RESTRICTED and was not used. lead-048 to 055 name the **2013** edition; an examiner should confirm these points are unchanged in 2021, or swap them.
+2. **No PNP planning manual opened.** Philippine reviewers' "classes of plans" (policy/procedural, tactical, extra-departmental, management, after O.W. Wilson) and police planning time frames are not tested.
+3. **Policing models:** reviewers list "four" differently; no item asks the count. "Continental and home rule" theories of police service are common in Philippine reviewers but no reliable source was opened; not tested.
+4. **P.A.T.R.O.L.** facts come from a PNP training deck on a public file-sharing site and a newspaper column; no pnp.gov.ph copy opened.
+5. **Flag Code IRR** was read in two private reproductions. The Act and IRR differ on the flag's place in a row of flags; avoided. Folding steps are not in the texts read; not tested.
+6. **Security and management** facts come from US Army FM 3-19.30 (2001, since superseded), NIST SP 800-34, the ICA CPTED primer, OpenStax Principles of Management and, for a few settled points, Wikipedia. **OpenStax pages carry a notice that the book may not be used to train or be fed into AI systems without permission**: they were opened to check standard theories and no text was copied; the owner may prefer to re-check these against another textbook.
+7. **Hersey and Blanchard:** Blanchard's later SLII model gives "directing" to an enthusiastic beginner. lead-140 names Hersey and Blanchard and the readiness level.
+8. **INTERPOL** notice colours rest on Wikipedia (interpol.int refused).
+
+### Least sure
+
+- lead-048 to 055 (superseded 2013 manual), lead-040 (strategy map order, from a training deck), lead-140 (model version), lead-034 (FM's badge systems; reviewers may not use the term), lead-176 and lead-180 (judgment-type decision items).

@@ -1,0 +1,182 @@
+# LEAD practice items: one idea each
+
+- lead-001: unity of command definition
+- lead-002: span of control definition
+- lead-003: delegation keeps accountability
+- lead-004: line versus staff units
+- lead-005: specialization trade-off
+- lead-006: NBI jurisdiction: killing of a judge vs ordinary
+- lead-007: PDEA lead agency transfer
+- lead-008: BFP investigates all causes of fires
+- lead-009: PCG detains unsafe vessel
+- lead-010: BI deportation process
+- lead-011: mayor operational supervision election period
+- lead-012: PNP support role in insurgency
+- lead-013: SARA scanning step
+- lead-014: SARA assessment step
+- lead-015: Peel: efficiency = absence of crime
+- lead-016: definition of transnational offense
+- lead-017: Interpol red notice vs blue
+- lead-018: Interpol has no arresting agents
+- lead-019: extradition requires treaty
+- lead-020: community policing case
+- lead-021: intelligence-led policing case
+- lead-022: goal of policing evaluated
+- lead-023: multicultural policing response
+- lead-024: LTO definition
+- lead-025: LESP validity five years
+- lead-026: issuing authority Chief PNP
+- lead-027: change from RA 5487: repeal
+- lead-028: training: ladderized path
+- lead-029: customer relations at gate
+- lead-030: safety protocol: evacuation
+- lead-031: corporate intelligence lawful
+- lead-032: survey vs inspection
+- lead-033: standby lighting
+- lead-034: badge exchange system
+- lead-035: defense in depth analysis
+- lead-036: territoriality vs surveillance analysis
+- lead-037: PATROL acronym
+- lead-038: PATROL vision statement core
+- lead-039: PATROL philosophy
+- lead-040: scorecard top perspective
+- lead-041: Performance Governance System basis
+- lead-042: standing plan example policy/procedure
+- lead-043: strategic vs operational
+- lead-044: contingency plan purpose
+- lead-045: planning first step objective
+- lead-046: plan vs budget relationship / feasibility
+- lead-047: control follows planning
+- lead-048: pre-operational clearance
+- lead-049: warning shots prohibited
+- lead-050: verbal warning content
+- lead-051: coordination with territorial police
+- lead-052: fire operation BFP evaluation clearance
+- lead-053: response to call approach
+- lead-054: patrol response priority aid injured
+- lead-055: patrol plan details
+- lead-056: PDEA lead; coordination before anti-drug
+- lead-057: PCG board and inspect in fisheries assist
+- lead-058: NBI clearinghouse and subpoena
+- lead-059: BI notice and hearing deportation
+- lead-060: rally permit requirement and police distance
+- lead-061: dispersal warning when violence
+- lead-062: rights of invited suspect: custodial
+- lead-063: checkpoint visual search limits
+- lead-064: search warrant occupant absent witnesses
+- lead-065: consent not implied by silence
+- lead-066: delivery of detained person; BI alien rights visit
+- lead-067: distinguish stop-and-frisk vs incidental
+- lead-068: warrantless arrest personal knowledge vs stale
+- lead-069: RA 4200 recording by officer without all consent
+- lead-070: habeas corpus vs amparo
+- lead-071: IAS automatic investigation: firearm discharge
+- lead-072: evaluate CICL during operation / maximum tolerance
+- lead-073: choropleth vs rate map
+- lead-074: point map limitation overlapping
+- lead-075: kernel density surface
+- lead-076: repeat place vs repeat victim
+- lead-077: correlation from spatial regression
+- lead-078: choose rates over counts (chart)
+- lead-079: small area rate caution
+- lead-080: hot spot at point response
+- lead-081: line hot spot
+- lead-082: temporal analysis with map
+- lead-083: geocoding quality
+- lead-084: buffer around school
+- lead-085: nearest neighbour index test clustering
+- lead-086: CPTED natural surveillance design case
+- lead-087: CPTED access control
+- lead-088: CPTED image maintenance
+- lead-089: second generation CPTED social cohesion
+- lead-090: GIS overlay layers
+- lead-091: nationalism vs blind loyalty
+- lead-092: national motto
+- lead-093: coat of arms vs great seal
+- lead-094: national language vs official
+- lead-095: unity in diversity culture
+- lead-096: Flag Days display
+- lead-097: analyze: flag respect vs free use commercial
+- lead-098: analyze patriotism vs ethnocentrism
+- lead-099: analyze values: integrity over pakikisama
+- lead-100: analyze bayanihan vs vigilantism
+- lead-101: analyze symbol change referendum
+- lead-102: flag permanently hoisted site
+- lead-103: flag proportion
+- lead-104: raising and lowering times
+- lead-105: flag ceremony schedule
+- lead-106: salute by civilians anthem
+- lead-107: half mast former president
+- lead-108: half mast chief justice
+- lead-109: half mast procedure lowering for day
+- lead-110: hoisting half mast
+- lead-111: inclement weather already raised
+- lead-112: vertical across street direction
+- lead-113: two national flags equal
+- lead-114: sequence of hoisting with foreign flag
+- lead-115: organization flag same halyard
+- lead-116: worn out flag disposal
+- lead-117: casket position
+- lead-118: flag on stage placement
+- lead-119: anthem at sporting event and recreation
+- lead-120: civilian supremacy analysis
+- lead-121: internal waters vs territorial sea analysis
+- lead-122: state immunity analysis
+- lead-123: religious instruction public school analysis
+- lead-124: school ownership evaluation
+- lead-125: war renunciation evaluation
+- lead-126: family and marriage evaluation
+- lead-127: Weber bureaucracy feature
+- lead-128: Taylor scientific management
+- lead-129: Fayol unity of direction case
+- lead-130: Herzberg hygiene case
+- lead-131: McGregor Theory Y case
+- lead-132: Maslow need level case
+- lead-133: expectancy theory case
+- lead-134: equity theory case
+- lead-135: Mayo Hawthorne case
+- lead-136: first-line manager identification
+- lead-137: conceptual skill definition
+- lead-138: laissez-faire style
+- lead-139: transformational definition
+- lead-140: situational: selling vs telling
+- lead-141: grid 9,1 vs 1,9
+- lead-142: Ohio State consideration vs structure
+- lead-143: contingency Fiedler situation
+- lead-144: evaluate autocratic in emergency
+- lead-145: evaluate democratic with experts
+- lead-146: evaluate reward system integrity
+- lead-147: evaluate MBO implementation
+- lead-148: evaluate leader qualities trait
+- lead-149: functions of management: organizing
+- lead-150: Gulick staffing element
+- lead-151: organizational resources: the 4 kinds
+- lead-152: efficiency vs effectiveness
+- lead-153: controlling function case
+- lead-154: planning case
+- lead-155: leading/directing case
+- lead-156: Mintzberg figurehead
+- lead-157: Mintzberg monitor
+- lead-158: Mintzberg disseminator
+- lead-159: Mintzberg spokesperson
+- lead-160: Mintzberg resource allocator
+- lead-161: Mintzberg disturbance handler
+- lead-162: Mintzberg entrepreneur
+- lead-163: Mintzberg liaison
+- lead-164: Mintzberg negotiator
+- lead-165: span of control & unity of command case management
+- lead-166: resources balance case
+- lead-167: programmed vs nonprogrammed
+- lead-168: rational model first step
+- lead-169: Delphi technique
+- lead-170: bounded rationality
+- lead-171: nominal group case
+- lead-172: brainstorming rule case
+- lead-173: groupthink case
+- lead-174: escalation of commitment case
+- lead-175: availability bias case
+- lead-176: analyzing: quick decision experienced officer intuition
+- lead-177: analyzing: symptom vs cause
+- lead-178: analyzing: devil's advocate vs groupthink
+- lead-179: analyzing: certainty risk uncertainty
+- lead-180: analyzing: quick decision with limited info use-of-force decision
