@@ -83,7 +83,7 @@
 - lead-b02-081: promotion by merit not connections
 - lead-b02-082: job descriptions and chart as organizing tools
 - lead-b02-083: private security may carry small arms only
-- lead-b02-084: locked fire exit with people inside prohibited
+- lead-b02-084: agency refuses client request for privacy-violating surveillance
 - lead-b02-085: situational participating style: able but insecure
 - lead-b02-086: Rossmo method prioritizes suspects in a series
 - lead-b02-087: feedback to underperformer: private, specific, with plan
