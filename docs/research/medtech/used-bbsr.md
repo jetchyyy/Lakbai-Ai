@@ -100,3 +100,23 @@
 - bbsr-098: First step for unexpected IS crossmatch incompatibility (re-verify ABO)
 - bbsr-099: Donor unit with positive DAT causing false-incompatible AHG crossmatch grid
 - bbsr-100: Warm autoadsorption to unmask underlying alloantibodies in WAIHA
+- bbsr-101: Prewarmed technique at 37C with monospecific Anti-IgG for cold autoantibody
+- bbsr-102: Antigen-negative unit screening calculation for anti-E + anti-K (4 units)
+- bbsr-103: DAT (in vivo sensitization) vs IAT (in vitro antibody binding)
+- bbsr-104: Saline washing 3-4x removes unbound serum globulins that neutralize AHG
+- bbsr-105: Coombs check cells verify washing adequacy and active AHG addition
+- bbsr-106: Positive 3-cell IAT antibody screen grid requiring identification panel
+- bbsr-107: Monospecific DAT panel grid showing IgG-only sensitization
+- bbsr-108: Invalid antibody screen grid due to 0 check cells on SC I and SC II
+- bbsr-109: Positive saline control invalidates DAT due to spontaneous agglutination
+- bbsr-110: Rule-out method requires homozygous cells to avoid dosage errors
+- bbsr-111: Autocontrol distinguishes alloantibodies from autoantibodies/recent transfusion
+- bbsr-112: LISS lowers ionic strength and zeta potential to speed antibody uptake
+- bbsr-113: Rule of Three (3 positive, 3 negative cells) for p <= 0.05 confidence
+- bbsr-114: Ficin enzyme panel separating anti-Fya (destroyed) from anti-E (enhanced)
+- bbsr-115: Antibody identification panel grid (Anti-K)
+- bbsr-116: Antibody identification panel grid (Anti-Fya)
+- bbsr-117: CRP opsonization and classical complement activation
+- bbsr-118: Albumin as a negative acute-phase reactant
+- bbsr-119: Haptoglobin depletion during intravascular hemolysis via macrophage clearance
+- bbsr-120: NK cell killing via missing-self (reduced MHC Class I) recognition
