@@ -1,6 +1,6 @@
 # Mock Board 2 CLAJ ideas used (one line per item)
 
-- claj-b02-001: NBI keeps national clearing house of criminal records
+- claj-b02-001: PDEA runs a national drug intelligence system
 - claj-b02-002: declaration against interest exposing to liability, offered to exculpate, needs corroboration
 - claj-b02-003: promulgation of judgment for light offense may be attended by counsel
 - claj-b02-004: impeachment by conviction: penalty over one year or moral turpitude; amnesty bars
@@ -85,7 +85,7 @@
 - claj-b02-083: re-direct purpose: explain answers on cross
 - claj-b02-084: mediation failure: pangkat must be formed before court
 - claj-b02-085: relevant but incompetent: confession taken without counsel
-- claj-b02-086: BFP files complaint for fire cause with prosecutor
+- claj-b02-086: BFP posts fire hazard sign and may order closure
 - claj-b02-087: dismissal before plea does not bar refiling
 - claj-b02-088: liability for wrong different from that intended (praeter intentionem)
 - claj-b02-089: forcible abduction applies to female victim only

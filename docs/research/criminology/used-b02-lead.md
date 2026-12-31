@@ -5,17 +5,17 @@
 - lead-b02-003: GIS overlay with bar closing hours: manage activity at closing
 - lead-b02-004: business impact analysis identifies critical processes first
 - lead-b02-005: ningas-kugon meaning
-- lead-b02-006: PATROL scorecard base perspective is resource management
-- lead-b02-007: situational telling style for new low-competence recruits
+- lead-b02-006: budget states resources in figures
+- lead-b02-007: collaborating resolves recurring conflict
 - lead-b02-008: delivery periods by penalty: correctional 18 hours
 - lead-b02-009: penalty for violating the Flag Code
 - lead-b02-010: problem-oriented policing response stage: tailor beyond arrest
-- lead-b02-011: deportation warrant after Board of Commissioners determination
+- lead-b02-011: PCG search and rescue at sea
 - lead-b02-012: civilian character of police means no active military member holds police position
 - lead-b02-013: mixed-use urban design creates eyes on the street
 - lead-b02-014: delegating (able and willing) vs laissez-faire abdication
 - lead-b02-015: half-mast means halfway between top and bottom
-- lead-b02-016: controlling includes corrective action
+- lead-b02-016: limited resources mean opportunity cost
 - lead-b02-017: assisting counsel disqualification: one charged with prosecution
 - lead-b02-018: Confidential classification: administrative embarrassment or injury to individual
 - lead-b02-019: PCG attached to DOTr / aids to navigation
@@ -35,10 +35,10 @@
 - lead-b02-033: weighted decision matrix
 - lead-b02-034: crab mentality
 - lead-b02-035: concurrent control
-- lead-b02-036: BI enforces alien registration laws under DOJ
+- lead-b02-036: PCG Auxiliary
 - lead-b02-037: body-worn camera failure in search warrant makes evidence inadmissible
 - lead-b02-038: AFP member campaigning: partisan politics except voting
-- lead-b02-039: PDEA coordination: PNP and Customs keep close coordination
+- lead-b02-039: NAPOLCOM approves or modifies PNP plans
 - lead-b02-040: transactional leadership: contingent reward
 - lead-b02-041: flag not worn as costume
 - lead-b02-042: NBI jurisdiction: cybercrime under RA 10175
@@ -51,7 +51,7 @@
 - lead-b02-049: PCG attached to DND in war
 - lead-b02-050: feedback control
 - lead-b02-051: extradition request procedure: diplomatic channel to DFA then DOJ
-- lead-b02-052: official languages vs regional auxiliary
+- lead-b02-052: family duty to care for elderly; State may also
 - lead-b02-053: geographic profiling buffer zone
 - lead-b02-054: delegation: what stays with the chief
 - lead-b02-055: standing plans save effort in repeated situations
@@ -66,7 +66,7 @@
 - lead-b02-064: marauder vs commuter
 - lead-b02-065: no lawyer available: no custodial investigation
 - lead-b02-066: project definition single-use
-- lead-b02-067: Balanced scorecard perspective order learning and growth to process excellence
+- lead-b02-067: program vs project
 - lead-b02-068: second generation CPTED community culture
 - lead-b02-069: renounce nuclear weapons: evaluate proposal
 - lead-b02-070: private security agency: Filipino citizens or wholly Filipino-owned
