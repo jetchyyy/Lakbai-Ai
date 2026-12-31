@@ -60,3 +60,23 @@
 - claj-b03-058: forcible fondling without intent of intercourse is acts of lasciviousness
 - claj-b03-059: family Bible entry as evidence of pedigree
 - claj-b03-060: oral offer of documentary evidence after testimonial evidence
+- claj-b03-061: cannot impeach by a particular wrongful act like an unpaid loan
+- claj-b03-062: downgrading amendment before plea needs motion, notice, leave
+- claj-b03-063: no agreement: each attacker liable only for own acts
+- claj-b03-064: NBI keeps national clearing house of criminal records
+- claj-b03-065: RTC takes criminal cases not assigned to another court
+- claj-b03-066: definition of prima facie evidence
+- claj-b03-067: later declaration of nullity of first marriage does not erase bigamy
+- claj-b03-068: act on 15th birthday: exempt, intervention
+- claj-b03-069: suspension of arraignment for unsound mind
+- claj-b03-070: mercy killing at victim's request: Art. 253 heavier form
+- claj-b03-071: private courier search not covered by constitutional exclusion (Marti)
+- claj-b03-072: learned treatise foundation
+- claj-b03-073: notarized will is not a public document
+- claj-b03-074: violent insanity as legal ground: no arbitrary detention
+- claj-b03-075: stranger who joins theft against relative not exempt
+- claj-b03-076: summary of voluminous records
+- claj-b03-077: aggravating: crime in a place of worship
+- claj-b03-078: school authorities who allow hazing liable as accomplices
+- claj-b03-079: fugitives from justice held in city or district jails
+- claj-b03-080: BP 22: no reservation of separate civil action
