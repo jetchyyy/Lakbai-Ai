@@ -1,0 +1,22 @@
+# Used ideas: HEMA (Hematology)
+
+- hema-001: CLSI GP41 venous order of draw (blood culture -> citrate -> serum -> EDTA)
+- hema-002: Discard tube before light blue citrate when using winged infusion set (9:1 ratio)
+- hema-003: CLSI GP41 skin puncture order of draw (EDTA first when no blood gas)
+- hema-004: Immediate post-venipuncture direct pressure with dry gauze
+- hema-005: Gentle 8-10 inversions of K2EDTA tube to prevent microclots and hemolysis
+- hema-006: Safety shield engagement and yellow puncture-proof sharps bin (DOH HCWM4)
+- hema-007: Prolonged direct pressure for anticoagulated patient with continued oozing
+- hema-008: Wet alcohol at puncture site causing artifactual hemolysis and stinging
+- hema-009: Median cubital vein as first choice in antecubital fossa
+- hema-010: Basilic vein as last antecubital choice due to brachial artery/median nerve proximity
+- hema-011: Cephalic vein as second antecubital choice
+- hema-012: Hematoma management (release tourniquet, remove needle, firm direct pressure)
+- hema-013: Nerve contact/injury (radiating electric pain -> terminate draw immediately)
+- hema-014: Diagnostic sensitivity calculation (D-dimer vs ultrasonography)
+- hema-015: Diagnostic specificity calculation (immature granulocyte flag)
+- hema-016: Positive predictive value (PPV) calculation (HIT ELISA)
+- hema-017: Negative predictive value (NPV) calculation (sickle solubility screen)
+- hema-018: Diagnostic efficiency calculation (malaria smear protocol)
+- hema-019: Underfilled 3.2% sodium citrate tube (<90% fill) rejection
+- hema-020: Citrate volume adjustment for polycythemia (Hct >55%)
