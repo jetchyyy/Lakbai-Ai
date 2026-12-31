@@ -59,7 +59,7 @@
 - cora-b03-057: arrested probationer may be admitted to bail pending violation hearing
 - cora-b03-058: TESDA course is category 2 study
 - cora-b03-059: savings withdrawal for family needs with Superintendent approval
-- cora-b03-060: GCTA computation across year 10 to 11: 660 days
+- cora-b03-060: detention credit not applied to a fine-only sentence
 - cora-b03-061: manual-service detail excludes PDL over fifty
 - cora-b03-062: suspected torture reported even without complaint (Mandela 71)
 - cora-b03-063: year-4 GCTA plus six study months: 366 days
@@ -80,3 +80,23 @@
 - cora-b03-078: clearances attached to Summary Report for final release
 - cora-b03-079: major disturbance: Superintendent takes control, runs standing plan
 - cora-b03-080: medicine brought in: health professional decides
+- cora-b03-081: Elizabeth Fry and women prisoners
+- cora-b03-082: warden certifies actual release date to parole officer
+- cora-b03-083: no imprisonment for debt
+- cora-b03-084: GCTA total over first five years: 1,308 days
+- cora-b03-085: recognizance for probation applicant before serving sentence
+- cora-b03-086: social inquiry report: opinions must be identified
+- cora-b03-087: no penalty not prescribed before commission (Art. 21)
+- cora-b03-088: gallantry: promotion to next rank after DILG and CSC validation
+- cora-b03-089: early absolute pardon: government examination
+- cora-b03-090: injured PDL worker: pay for absent days up to six months
+- cora-b03-091: paroled alien referred to Immigration
+- cora-b03-092: prison hulks described
+- cora-b03-093: radicalization handled by BuCor P/CVE Center
+- cora-b03-094: prisoner's request not to notify spouse of illness
+- cora-b03-095: Ellis REBT: disputing irrational beliefs
+- cora-b03-096: Borstal system and Ruggles-Brise
+- cora-b03-097: milieu therapy: environment as treatment
+- cora-b03-098: post-sentence release decisions reviewable, except pardon
+- cora-b03-099: recognizance: probation office monthly report, copy to complainant
+- cora-b03-100: women's transition: home leave and halfway houses
