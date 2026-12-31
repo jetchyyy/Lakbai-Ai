@@ -40,3 +40,23 @@
 - micp-038: Haemophilus influenzae satellitism around S. aureus on sheep blood agar
 - micp-039: Vibrio cholerae yellow sucrose-fermenting colonies on TCBS agar
 - micp-040: Proteus swarming on sheep blood agar with burnt-chocolate odor
+- micp-041: Klebsiella pneumoniae mucoid pink colonies on MacConkey with positive string test
+- micp-042: Bordetella pertussis mercury-droplet colonies on Bordet-Gengou agar
+- micp-043: Legionella pneumophila cut-glass colonies on BCYE agar
+- micp-044: Primary isolation plate table (BAP, CNA, MAC, MSA) identifying Staphylococcus aureus
+- micp-045: Streptococcus pneumoniae central autolysis (umbilicated) at 48 h vs viridans
+- micp-046: Campylobacter jejuni water-drop colonies at 42C microaerophilic
+- micp-047: Pasteurella multocida dog-bite non-hemolytic colonies with musty odor, no MAC growth
+- micp-048: Yersinia enterocolitica red bull's-eye colonies on CIN agar at 25-30C
+- micp-049: Routine CSF primary plating (BAP, chocolate, thioglycollate in 5% CO2)
+- micp-050: Routine urine 0.001 mL calibrated loop onto BAP and MacConkey agar
+- micp-051: LIM broth enrichment for Group B Streptococcus vaginal/rectal screening
+- micp-052: Modified Thayer-Martin agar in 3-5% CO2 for Neisseria gonorrhoeae
+- micp-053: Sorbitol MacConkey (SMAC) agar for Escherichia coli O157:H7
+- micp-054: Alkaline peptone water (pH 8.4-8.6) enrichment before TCBS for Vibrio cholerae
+- micp-055: Stabbing sheep blood agar for throat culture streptolysin O beta-hemolysis
+- micp-056: Catalase test (3% H2O2) separating Staphylococcus from Streptococcus/Enterococcus
+- micp-057: Rabbit plasma with EDTA for tube coagulase test (avoiding citrated plasma)
+- micp-058: Bacitracin (0.04 U) susceptibility and PYR positivity for Streptococcus pyogenes
+- micp-059: Kovac's reagent for indole production from tryptophan
+- micp-060: TSI K/A H2S+ interpretation (glucose-only fermentation with peptone reversion)
