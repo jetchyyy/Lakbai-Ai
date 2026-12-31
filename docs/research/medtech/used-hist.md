@@ -40,3 +40,23 @@
 - hist-038: Closed fluid-transfer processor keeps tissues in retort while pumping fluids
 - hist-039: Agitation prevents reagent stagnation in automated processors
 - hist-040: Checking reagent fill levels prevents top cassettes from drying out
+- hist-041: Sequential reagent rotation in automated tissue processors
+- hist-042: Automated vs manual processing (loss of individual timing, power/mechanical dependence)
+- hist-043: Small 2-mm biopsy on long resection schedule becomes hard/brittle
+- hist-044: OCT compound for cryostat frozen section embedding
+- hist-045: Lowering cryostat temperature for fatty/breast frozen sections
+- hist-046: Microwave processing accelerates diffusion via uniform internal dielectric heating
+- hist-047: Frozen section limitation (ice crystal artifacts, thicker sections, less cytologic detail)
+- hist-048: Celloidin room-temperature embedding for whole eyes/brain without heat shrinkage
+- hist-049: Hematoxylin oxidized to hematein + metal mordant forms cationic dye-lake
+- hist-050: Scott's tap water substitute neutralizes acid and blues nuclei
+- hist-051: Incomplete xylene removal before aqueous stain causes patchy unstained areas
+- hist-052: Incomplete final dehydration causes hazy refractile water droplets under coverslip
+- hist-053: Progressive hematoxylin (Mayer's) omits acid-alcohol differentiation
+- hist-054: Pale nuclei with bright red cytoplasm from over-differentiation or exhausted hematoxylin
+- hist-055: Periodic acid oxidizes 1,2-glycols to aldehydes for Schiff reagent in PAS
+- hist-056: Oil Red O for neutral lipids requires frozen sections and aqueous mounting
+- hist-057: Diastase digestion distinguishes glycogen (labile) from alpha-1-antitrypsin (resistant)
+- hist-058: Hydrogen peroxide quenches endogenous peroxidase before HRP-DAB IHC
+- hist-059: Negative tumor and internal control in IHC points to omitted HIER or antibody
+- hist-060: Congo red apple-green birefringence under polarized light confirms amyloid
