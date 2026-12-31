@@ -1,0 +1,242 @@
+# Used ideas: BBSR (Blood Banking and Serology)
+
+- bbsr-001: A allele transferase adds N-acetyl-D-galactosamine in alpha-1,3 linkage to H antigen
+- bbsr-002: AB x O parents yield AO (A) or BO (B) offspring only
+- bbsr-003: Group O serum contains IgG anti-A,B capable of crossing the placenta
+- bbsr-004: Routine ABO/Rh blood bank grid (Group B, RhD positive)
+- bbsr-005: ABO reverse typing read macroscopically after immediate spin
+- bbsr-006: Cord blood ABO typing (newborn reverse typing expected negative)
+- bbsr-007: Subgroup A2 with anti-A1 using Dolichos biflorus lectin grid
+- bbsr-008: Ulex europaeus lectin (anti-H) for weak A subgroup detection
+- bbsr-009: Bombay (Oh) phenotype grid (negative Anti-H, 4+ O cells)
+- bbsr-010: A2B with anti-A1 ABO discrepancy grid
+- bbsr-011: Acquired B phenomenon in colon carcinoma ABO discrepancy grid
+- bbsr-012: Rouleaux ABO discrepancy resolved by saline replacement grid
+- bbsr-013: Mixed-field ABO forward typing in Group A patient transfused with Group O RBCs
+- bbsr-014: RHD and RHCE genes on chromosome 1 encode Rh antigens
+- bbsr-015: Rh antibodies are IgG, react at 37C/AHG, cause extravascular hemolysis
+- bbsr-016: Rhnull phenotype associated with stomatocytosis and compensated hemolytic anemia
+- bbsr-017: Weak D (quantitative) vs partial D (qualitative missing epitopes)
+- bbsr-018: Anti-G mimicking combined anti-D + anti-C reactivity
+- bbsr-019: Invalid high-protein Anti-D with positive Rh control grid
+- bbsr-020: Donor weak D positive at AHG with valid check cells on control grid
+- bbsr-021: Weak D in pregnant patient treated as RhD negative for RhIG unless genotyped (AABB)
+- bbsr-022: Rh phenotyping grid (Dccee -> R0r most probable genotype)
+- bbsr-023: Saline-suspended RBCs in monoclonal Anti-D avoid rouleaux false positives
+- bbsr-024: Invalid weak D negative when check cells (CC) are 0 on Anti-D tube grid
+- bbsr-025: Invalid weak D in positive DAT when Rh control is 3+ at AHG grid
+- bbsr-026: Ficin/papain destroy Duffy (Fya, Fyb) and MNS (M, N, S) antigens
+- bbsr-027: Lewis antigens are plasma glycolipids passively adsorbed onto RBCs
+- bbsr-028: Anti-Jka rapid titer drop and delayed hemolytic transfusion reactions
+- bbsr-029: Anti-K (KEL1) suppresses fetal erythropoiesis in severe HDFN
+- bbsr-030: Autoanti-I in Mycoplasma pneumoniae reacts with adult cells, not cord cells
+- bbsr-031: Biphasic Donath-Landsteiner anti-P binds at 4C and lyses at 37C
+- bbsr-032: Anti-M dosage (stronger with homozygous M+N- than heterozygous M+N+)
+- bbsr-033: Xga X-linked dominant inheritance explains higher frequency in females
+- bbsr-034: Cromer blood group antigens reside on DAF (CD55); null is Inab
+- bbsr-035: AABB donor hemoglobin/hematocrit cutoffs (female 12.5 g/dL, male 13.0 g/dL)
+- bbsr-036: RA 7719 requires healthy voluntary non-remunerated donors only
+- bbsr-037: AABB 8-week (56-day) minimum interval between whole blood donations
+- bbsr-038: AABB 1-month deferral after finasteride (Proscar)
+- bbsr-039: RA 11166 donor deferral, notification, counseling, and referral for HIV-reactive blood
+- bbsr-040: Aspirin 48-hour deferral for apheresis platelets but eligible for whole blood RBCs
+- bbsr-041: Sample diversion pouch removes skin-plug bacteria during venipuncture
+- bbsr-042: Avoiding repalpation of disinfected venipuncture site without sterile gloves
+- bbsr-043: Immediate management of donor vasovagal reaction (stop phlebotomy, elevate legs)
+- bbsr-044: Apheresis citrate toxicity (perioral tingling -> slow rate and give oral calcium)
+- bbsr-045: Accidental arterial puncture (bright red pulsatile flow -> remove needle, 10+ min pressure)
+- bbsr-046: Donor hematoma management (cold compress/ice pack after direct pressure)
+- bbsr-047: Donor hyperventilation management (reassurance and slow breathing to restore CO2)
+- bbsr-048: Role of adenine in CPDA-1 (substrate for ATP synthesis, 35-day shelf life)
+- bbsr-049: RBC storage lesion (decreased 2,3-DPG/ATP/pH, increased plasma K+)
+- bbsr-050: AABB storage temperature and shelf life for additive-solution RBCs (1-6C, 42 days)
+- bbsr-051: AABB storage of platelets (20-24C with continuous gentle agitation, 5 days)
+- bbsr-052: AABB thawed FFP shelf life at 1-6C (24 hours)
+- bbsr-053: RA 7719 Sec. 12 48-hour disposal requirement for TTD-contaminated blood
+- bbsr-054: DOH HCWM4 (2020) yellow biohazard liner for infectious blood bags
+- bbsr-055: AABB RBC transport temperature range (1-10C)
+- bbsr-056: Platelet transport at 20-24C without ice to avoid cold damage
+- bbsr-057: Cryoprecipitate indication for severe hypofibrinogenemia
+- bbsr-058: Washed RBCs for IgA-deficient patients with anti-IgA anaphylaxis
+- bbsr-059: Gamma/X-ray irradiation (25 Gy) to prevent TA-GVHD in SCID
+- bbsr-060: Prestorage leukoreduction to prevent recurrent FNHTRs
+- bbsr-061: FFP indication in cirrhosis with elevated INR/aPTT and active GI bleeding
+- bbsr-062: Granulocyte concentrate indication in neutropenic sepsis and mandatory irradiation
+- bbsr-063: Frozen deglycerolized RBCs for long-term storage of rare phenotypes and autologous units
+- bbsr-064: PRP platelet preparation (soft spin first, then hard spin on PRP)
+- bbsr-065: Cryoprecipitate preparation (thaw FFP at 1-6C, hard spin, refreeze precipitate)
+- bbsr-066: Open-system entry shortens refrigerated RBC expiration to 24 hours at 1-6C (AABB)
+- bbsr-067: Open-system pooled platelets expire in 4 hours at 20-24C (AABB)
+- bbsr-068: Sterile connecting device maintains original RBC expiration date
+- bbsr-069: Stepwise hypertonic saline washes prevent osmotic lysis during deglycerolization
+- bbsr-070: FFP must be separated and frozen within 8 hours of collection (AABB)
+- bbsr-071: TRALI (noncardiogenic pulmonary edema, normal/low BNP) vs TACO
+- bbsr-072: Mild allergic urticarial reaction (recipient IgE vs soluble donor plasma proteins)
+- bbsr-073: DHTR (hemolysis present) vs DSTR (no hemolysis)
+- bbsr-074: Acute HTR work-up grid (visual hemolysis H, post-tx DAT mf IgG/C3d)
+- bbsr-075: Three mandatory initial transfusion reaction checks (clerical, hemolysis, DAT)
+- bbsr-076: Group O recipient transfused Group A RBCs post-reaction ABO grid
+- bbsr-077: Elution of post-transfusion RBCs to identify antibody in DHTR
+- bbsr-078: Septic transfusion reaction from bacterially contaminated platelets
+- bbsr-079: Platelets stored at 20-24C carry highest bacterial TTI risk
+- bbsr-080: Nucleic acid testing (NAT) narrows TTI infectious window period
+- bbsr-081: Leukoreduction prevents CMV by removing latently infected WBCs
+- bbsr-082: IgG is the only immunoglobulin class crossing placenta to cause HDFN
+- bbsr-083: Routine RhIG at 28 weeks gestation and within 72 hours postpartum
+- bbsr-084: Severe RhD HDFN uncommon in first pregnancy (primary sensitization at delivery)
+- bbsr-085: ABO HDFN in firstborn Group A infant of Group O mother with spherocytes
+- bbsr-086: RhD HDFN (strong DAT, reticulocytosis, nRBCs) vs ABO HDFN
+- bbsr-087: Kleihauer-Betke RhIG vial calculation (60 mL / 30 = 2 + 1 = 3 vials)
+- bbsr-088: Cord blood DAT and eluate grid (anti-A,B reacting with A1 and B cells only)
+- bbsr-089: Methyldopa drug-independent autoantibody mechanism
+- bbsr-090: Penicillin hapten mechanism tested with penicillin-coated RBCs
+- bbsr-091: Warm AIHA profile (IgG at 37C/AHG, DAT IgG +/- C3d)
+- bbsr-092: Cold agglutinin disease DAT positive for C3d only (IgM dissociates at 37C)
+- bbsr-093: AABB criteria for immediate-spin/electronic crossmatch
+- bbsr-094: Major AHG crossmatch grid (Donor 1 compatible, Donor 2 IS, Donor 3 AHG)
+- bbsr-095: AABB 3-day (72-hour) specimen validity for recently transfused/pregnant patients
+- bbsr-096: Major crossmatch (patient serum + donor RBCs) vs minor crossmatch
+- bbsr-097: Hemolysis in crossmatch tube graded as incompatible
+- bbsr-098: First step for unexpected IS crossmatch incompatibility (re-verify ABO)
+- bbsr-099: Donor unit with positive DAT causing false-incompatible AHG crossmatch grid
+- bbsr-100: Warm autoadsorption to unmask underlying alloantibodies in WAIHA
+- bbsr-101: Prewarmed technique at 37C with monospecific Anti-IgG for cold autoantibody
+- bbsr-102: Antigen-negative unit screening calculation for anti-E + anti-K (4 units)
+- bbsr-103: DAT (in vivo sensitization) vs IAT (in vitro antibody binding)
+- bbsr-104: Saline washing 3-4x removes unbound serum globulins that neutralize AHG
+- bbsr-105: Coombs check cells verify washing adequacy and active AHG addition
+- bbsr-106: Positive 3-cell IAT antibody screen grid requiring identification panel
+- bbsr-107: Monospecific DAT panel grid showing IgG-only sensitization
+- bbsr-108: Invalid antibody screen grid due to 0 check cells on SC I and SC II
+- bbsr-109: Positive saline control invalidates DAT due to spontaneous agglutination
+- bbsr-110: Rule-out method requires homozygous cells to avoid dosage errors
+- bbsr-111: Autocontrol distinguishes alloantibodies from autoantibodies/recent transfusion
+- bbsr-112: LISS lowers ionic strength and zeta potential to speed antibody uptake
+- bbsr-113: Rule of Three (3 positive, 3 negative cells) for p <= 0.05 confidence
+- bbsr-114: Ficin enzyme panel separating anti-Fya (destroyed) from anti-E (enhanced)
+- bbsr-115: Antibody identification panel grid (Anti-K)
+- bbsr-116: Antibody identification panel grid (Anti-Fya)
+- bbsr-117: CRP opsonization and classical complement activation
+- bbsr-118: Albumin as a negative acute-phase reactant
+- bbsr-119: Haptoglobin depletion during intravascular hemolysis via macrophage clearance
+- bbsr-120: NK cell killing via missing-self (reduced MHC Class I) recognition
+- bbsr-121: NADPH oxidase initiates neutrophil oxygen-dependent respiratory burst
+- bbsr-122: CRP slide test prozone (hook) effect resolved by serial dilution
+- bbsr-123: High-sensitivity CRP (hs-CRP) for cardiovascular risk stratification
+- bbsr-124: Procalcitonin elevation distinguishes bacterial sepsis from viral illness
+- bbsr-125: Alpha-1-antitrypsin deficiency (flat alpha-1 band, emphysema)
+- bbsr-126: CRP short half-life (~19 h) vs slower ESR driven by fibrinogen (~4 d)
+- bbsr-127: Discordant elevated ESR with normal CRP in active SLE flare
+- bbsr-128: Ceruloplasmin falsely normal in Wilson disease during acute hepatitis/pregnancy
+- bbsr-129: Hapten vs complete immunogen (requires carrier protein)
+- bbsr-130: Epitope (antigenic determinant) bound by antibody paratope
+- bbsr-131: Immunogenicity determinants (high MW >10,000 Da, complexity, foreignness)
+- bbsr-132: Conjugate vaccine carrier protein recruits T-helper cells for class switching
+- bbsr-133: Isotypic determinants on gamma heavy-chain constant region
+- bbsr-134: Secretory component protects dimeric IgA from mucosal proteolysis
+- bbsr-135: IgG3 strongest classical complement activator; IgG4 does not fix complement
+- bbsr-136: IgM pentamer (10 sites, wide span) superior agglutination and C1q activation
+- bbsr-137: IgE bound to mast cell Fc-epsilon-RI in Type I anaphylaxis
+- bbsr-138: DTT cleaves IgM pentamer disulfide bonds while sparing IgG
+- bbsr-139: Postzone (antigen excess) forms small soluble complexes instead of lattice
+- bbsr-140: Avidity (multivalent IgM 10 sites) vs single-site affinity
+- bbsr-141: Mancini endpoint RID (diameter squared vs concentration)
+- bbsr-142: Ouchterlony partial identity (fused arc with spur pointing from extra epitope)
+- bbsr-143: Nephelometry (angled light scatter) vs turbidimetry (reduced transmission)
+- bbsr-144: Competitive ELISA inverse relationship (high antigen -> low absorbance)
+- bbsr-145: Hemagglutination inhibition (HAI) positive result = absence of agglutination
+- bbsr-146: Flow cytometry CD3+ CD4+ helper T-cell quadrant (upper right)
+- bbsr-147: IFA PBS wash removes unbound IgG that would neutralize FITC conjugate
+- bbsr-148: One-step sandwich CMIA high-dose hook effect resolved by 1:100 dilution
+- bbsr-149: Cytokine pleiotropy (one cytokine acting on multiple target cell types)
+- bbsr-150: Autocrine cytokine signaling (e.g., IL-2 acting on secreting T cell)
+- bbsr-151: Proinflammatory macrophage triad (IL-1beta, TNF-alpha, IL-6)
+- bbsr-152: IFN-gamma activates macrophages against intracellular M. tuberculosis
+- bbsr-153: Treg immunosuppressive cytokines IL-10 and TGF-beta
+- bbsr-154: Th2 cytokines IL-4 (IgE class switching) and IL-5 (eosinophil maturation)
+- bbsr-155: IL-8 (CXCL8) chemokine recruits neutrophils to infection sites
+- bbsr-156: IGRA (QuantiFERON) measures T-cell IFN-gamma secretion by ELISA
+- bbsr-157: Serum IL-6 monitoring in CAR T-cell cytokine release syndrome (CRS)
+- bbsr-158: Multiplex fluorescent bead array (Luminex) for simultaneous cytokine panels
+- bbsr-159: Prompt plasma separation and -70C freezing for labile cytokines
+- bbsr-160: Indeterminate IGRA result when mitogen positive control fails
+- bbsr-161: C4b2a as C3 convertase of classical and lectin complement pathways
+- bbsr-162: C3a and C5a anaphylatoxins mediate mast cell degranulation and chemotaxis
+- bbsr-163: Both CH50 and AH50 = 0 U/mL indicates C3 or terminal C5-C9 deficiency
+- bbsr-164: CH50 serum separated promptly and frozen at -70C (heat-labile)
+- bbsr-165: MHC Class I (HLA-A, -B, -C) on all nucleated cells and platelets
+- bbsr-166: 25% probability of HLA-identical full sibling (codominant haplotypes)
+- bbsr-167: CDC microlymphocytotoxicity uses vital dye (eosin/ethidium bromide) uptake
+- bbsr-168: cPRA 85% means preformed anti-HLA antibodies against 85% of donor pool
+- bbsr-169: Molecular HLA typing replaces CDC (no viable cells needed, allele-level)
+- bbsr-170: Flow cytometry HLA crossmatch more sensitive than CDC (no complement needed)
+- bbsr-171: Positive T-cell crossmatch predicts hyperacute rejection (anti-HLA Class I)
+- bbsr-172: Charcoal particles in RPR enable macroscopic flocculation reading
+- bbsr-173: CSF-VDRL is the standard validated nontreponemal test for neurosyphilis
+- bbsr-174: Anti-DNase B preferred over ASO after streptococcal skin infection
+- bbsr-175: FTA-ABS sorbent (Reiter extract) removes nonspecific commensal treponeme antibodies
+- bbsr-176: Reverse syphilis algorithm discordant (EIA+ RPR-) resolved by second treponemal test (TP-PA)
+- bbsr-177: RPR titer falls after treatment; treponemal TP-PA/FTA-ABS stays positive
+- bbsr-178: Weil-Felix OX-K agglutination in scrub typhus (Orientia tsutsugamushi)
+- bbsr-179: RPR prozone in secondary syphilis resolved by 1:16 dilution
+- bbsr-180: Biological false-positive RPR (1:2) with negative TP-PA and positive ANA in SLE
+- bbsr-181: H. pylori serum IgG persists after eradication (use stool Ag or urea breath test)
+- bbsr-182: CDC two-tier Lyme Western blot (2 of 3 IgM bands within 30 days)
+- bbsr-183: Fourfold rise in Leptospira MAT titer (1:50 to 1:400) confirms acute leptospirosis
+- bbsr-184: Congenital syphilis confirmed by infant RPR >=4-fold higher than maternal RPR
+- bbsr-185: 4th-gen HIV Ag/Ab combo detects p24 antigen + HIV-1/2 antibodies earlier
+- bbsr-186: Dengue NS1 antigen optimal on day 1-5 of acute fever
+- bbsr-187: RA 11166 Sec. 29 allows 15 to <18-year-old minor to consent to voluntary HIV test
+- bbsr-188: Davidsohn differential absorption (beef RBC absorbs, guinea pig kidney does not = EBV)
+- bbsr-189: Negative Monospot in young children does not rule out acute EBV
+- bbsr-190: Confirmed HIV-1 via reactive 4th-gen screen + HIV-1 differentiation assay
+- bbsr-191: Reactive anti-HCV + undetectable HCV RNA NAT = no current HCV infection
+- bbsr-192: Toxoplasma IgG avidity distinguishes recent vs past infection in pregnancy
+- bbsr-193: Acute HIV-1 (reactive 4th-gen, negative Ab differentiation, high HIV-1 RNA)
+- bbsr-194: Acute primary EBV profile (VCA-IgM+, VCA-IgG+, EBNA-1 IgG-)
+- bbsr-195: Acute HBV high infectivity (HBsAg+, HBeAg+, anti-HBc IgM+, anti-HBs-)
+- bbsr-196: HBV core window period (HBsAg-, anti-HBs-, anti-HBc IgM+)
+- bbsr-197: Resolved natural HBV immunity (HBsAg-, total anti-HBc+, anti-HBs+)
+- bbsr-198: Chronic HBV low infectivity (HBsAg+, HBeAg-, anti-HBe+, anti-HBc IgG+)
+- bbsr-199: Hepatitis D (delta agent) requires HBsAg to assemble its viral envelope
+- bbsr-200: Pronase/heat pretreatment in serum CrAg latex agglutination removes RF interference
+- bbsr-201: Aspergillus galactomannan ELISA + beta-D-glucan in neutropenic pulmonary nodules
+- bbsr-202: Urine Histoplasma polysaccharide antigen ELISA for disseminated histoplasmosis
+- bbsr-203: Malaria RDT HRP2 persistence after cure vs pLDH clearance
+- bbsr-204: E. histolytica Gal/GalNAc stool antigen ELISA vs E. dispar
+- bbsr-205: Circumoval Precipitin Test (COPT) bleb formation around S. japonicum eggs
+- bbsr-206: Toxoplasma IgG+ IgM- in AIDS brain lesions indicates latent reactivation
+- bbsr-207: Serum EITB (Western blot) for neurocysticercosis vs stool microscopy for taeniasis
+- bbsr-208: Echinococcus hydatid cyst aspiration risk of Type I anaphylaxis and seeding
+- bbsr-209: CEA used for colorectal cancer recurrence monitoring, not screening
+- bbsr-210: Elevated AFP in hepatocellular carcinoma and nonseminomatous germ cell tumors
+- bbsr-211: Lower percent free PSA in prostate cancer (complexed to ACT) vs BPH
+- bbsr-212: False-negative CA 19-9 in Lewis-null Le(a-b-) pancreatic cancer patients
+- bbsr-213: CA-125 low specificity in premenopausal women (endometriosis, PID, pregnancy)
+- bbsr-214: Serum calcitonin for medullary thyroid carcinoma (MEN 2)
+- bbsr-215: Beta-hCG for gestational trophoblastic disease (hydatidiform mole, choriocarcinoma)
+- bbsr-216: Goodpasture syndrome as Type II antibody-mediated cytotoxicity
+- bbsr-217: Serum sickness as Type III immune complex hypersensitivity with low C3/C4
+- bbsr-218: Anti-CCP higher specificity (~95%) for rheumatoid arthritis than RF
+- bbsr-219: Anticentromere ANA pattern on HEp-2 associated with limited systemic sclerosis (CREST)
+- bbsr-220: Elevated anti-dsDNA with falling C3/C4 indicates active SLE nephritis flare
+- bbsr-221: c-ANCA (anti-PR3) in granulomatosis with polyangiitis (GPA)
+- bbsr-222: PCR annealing step (50-65C) allows primer hybridization
+- bbsr-223: Reverse transcriptase converts viral RNA to cDNA in RT-qPCR
+- bbsr-224: Unidirectional PCR workflow and dUTP/UNG prevent amplicon carryover
+- bbsr-225: TaqMan probe 5'-to-3' exonuclease cleavage separates reporter and quencher
+- bbsr-226: Lower qPCR Ct value indicates higher initial viral RNA concentration
+- bbsr-227: Failed internal control invalidates negative multiplex PCR result
+- bbsr-228: Daily reagent QC grid (Anti-D 2+ with D-negative rr control fails QC)
+- bbsr-229: Daily AHG QC grid (0 with weak IgG-sensitized cells and check cells)
+- bbsr-230: Levey-Jennings plot showing Westgard 1_3s rejection rule on Run 7
+- bbsr-231: Failed ELISA positive control requires rejecting entire run
+- bbsr-232: Wrong Blood in Tube (WBIT) ABO/Rh discrepancy grid requiring re-draw
+- bbsr-233: MSBOS and Type & Screen to reduce elevated crossmatch-to-transfusion (C:T) ratio
+- bbsr-234: Documented root-cause analysis and CAPA for proficiency testing transcription error
+- bbsr-235: Preanalytical QA indicator (rejected hemolyzed/mislabeled specimens)
+- bbsr-236: Centrifuge tube breakage (keep lid closed, wait for aerosols to settle)
+- bbsr-237: 0.5% (1:10) freshly diluted bleach for blood spill decontamination
+- bbsr-238: DOH HCWM4 (2020) uncapped sharps directly into puncture-proof yellow container
+- bbsr-239: Standard (Universal) Precautions for all human blood and body fluids
+- bbsr-240: Class II Biosafety Cabinet for aerosol-generating BSL-2 procedures
