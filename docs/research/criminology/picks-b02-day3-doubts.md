@@ -4,3 +4,7 @@
 - `crim-b02-022`: Picked escorting without warrantless arrest on hearsay alone; need to verify RA 9262 / Rule 113 Sec 5(b) interaction if any special rule applies.
 - `crim-b02-042`: Picked "After two years" for reinstatement under RA 11131; need to verify exact section in RA 11131.
 - `crim-b02-048`: Picked "To adhere to them strictly at all times and places in the Philippines" for Oath of Professionals; need to verify exact wording of the PRC Oath of Professionals.
+
+## Batch 2 (crim-b02-051 to 100)
+- `crim-b02-075`: Picked the vendor whose brother was threatened over the police officer, because RA 6981 Sec. 3(d) excludes law enforcement officers; need to verify exact RA 6981 Sec. 3 wording.
+- `crim-b02-093`: Picked 5 days for repudiation of an arbitration agreement (LGC Sec. 413), as opposed to 10 days for an amicable settlement (Sec. 418); verify exact wording.
