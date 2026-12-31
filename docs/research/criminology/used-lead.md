@@ -148,3 +148,21 @@
 - lead-146: evaluate reward system integrity
 - lead-147: evaluate MBO implementation
 - lead-148: evaluate leader qualities trait
+- lead-149: functions of management: organizing
+- lead-150: Gulick staffing element
+- lead-151: organizational resources: the 4 kinds
+- lead-152: efficiency vs effectiveness
+- lead-153: controlling function case
+- lead-154: planning case
+- lead-155: leading/directing case
+- lead-156: Mintzberg figurehead
+- lead-157: Mintzberg monitor
+- lead-158: Mintzberg disseminator
+- lead-159: Mintzberg spokesperson
+- lead-160: Mintzberg resource allocator
+- lead-161: Mintzberg disturbance handler
+- lead-162: Mintzberg entrepreneur
+- lead-163: Mintzberg liaison
+- lead-164: Mintzberg negotiator
+- lead-165: span of control & unity of command case management
+- lead-166: resources balance case
