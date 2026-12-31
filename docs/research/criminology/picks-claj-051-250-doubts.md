@@ -7,3 +7,7 @@
 ## Batch 2 (claj-101 to claj-150)
 - `claj-119`: Picked "Grave scandal" (RPC Art. 200), though "Alarm and scandal" (Art. 155) could be argued if public disturbance is emphasized; Art. 200 specifically covers offensive decency/good customs not falling under other articles.
 - `claj-146`: Picked "Prima facie evidence of participation as a principal" under RA 11053 Sec. 14; need to check whether any Supreme Court decision modified or struck down this presumption.
+
+## Batch 3 (claj-151 to claj-200)
+- `claj-155`: Picked "Equiponderance" (vs. "Preponderance", which means greater weight). Straightforward, though terminology-focused.
+- `claj-162`: Picked "Corroborative evidence" (different kind/character confirming testimony) vs "Cumulative evidence" (same kind/character).
