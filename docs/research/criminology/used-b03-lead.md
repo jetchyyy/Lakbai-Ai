@@ -60,3 +60,23 @@
 - lead-b03-058: political dynasty ban needs implementing law
 - lead-b03-059: trait theory (selection) versus behavioral theory (training)
 - lead-b03-060: PCG assists immigration enforcement at sea
+- lead-b03-061: objective versus broad goal
+- lead-b03-062: K9 handler counts as private security professional
+- lead-b03-063: sports foster self-discipline and teamwork
+- lead-b03-064: PERT uses three time estimates
+- lead-b03-065: double criminality in extradition
+- lead-b03-066: counsel of own choice, not the station's lawyer
+- lead-b03-067: new guard: post instructions and pairing
+- lead-b03-068: removing layers: flatter structure, wider span
+- lead-b03-069: POSDCORB planning element defined
+- lead-b03-070: remedy against permit denial: contest in court
+- lead-b03-071: contingency approach: no one best way
+- lead-b03-072: flag not used as unveiling cloth
+- lead-b03-073: foreign-is-better attitude is colonial mentality
+- lead-b03-074: academic freedom against dictated research findings
+- lead-b03-075: Fayol's elements include commanding
+- lead-b03-076: complaint with 16-30 day penalty goes to mayor
+- lead-b03-077: BFP enforces the Fire Code at a theater
+- lead-b03-078: remove entrapment recesses along an alley
+- lead-b03-079: police drug case transferred to PDEA
+- lead-b03-080: operator of security agency at least 25

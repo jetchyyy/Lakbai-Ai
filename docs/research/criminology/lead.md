@@ -81,3 +81,5 @@ Read 2026-12-31. Legal facts come from `laws.md` (section LEAD). Non-law facts c
 | SMART | Wikipedia, SMART criteria (settled: specific, measurable, achievable, relevant, time-bound) | https://en.wikipedia.org/wiki/SMART_criteria |
 | BP880-S6 | BP 880, Sec. 6: written action on a permit within two working days; applicant heard before denial or change; may contest in court | https://lawphil.net/statutes/bataspam/bp1985/bp_880_1985.html |
 | RA9745-S4 | RA 9745, Sec. 4(b): mental torture includes public humiliation of a detainee and parading him or her in public places | https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html |
+- RA 8491 and WIKI3 points used in items 041-060: group decisions bring more information but take longer; charismatic leadership; pre-mortem (imagine failure before acting) vs post-mortem.
+- FM330 paras. 9-19 to 9-26 (guard training): needs differ by person; newly assigned guards get special post instructions, ideally first working with an experienced person; duties in emergencies are part of basic training.
