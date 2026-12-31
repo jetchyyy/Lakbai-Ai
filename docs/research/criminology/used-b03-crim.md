@@ -60,3 +60,23 @@
 - crim-b03-058: municipality pays one third of care expenses
 - crim-b03-059: instructor pressures students into own review center
 - crim-b03-060: BPO violation versus TPO violation
+- crim-b03-061: rejection then drift to antisocial peers
+- crim-b03-062: relativity of deviance
+- crim-b03-063: micro-credentialing under life-long learning
+- crim-b03-064: who may revise the scope of practice
+- crim-b03-065: definition of contingency plan
+- crim-b03-066: fair professional critique versus maligning
+- crim-b03-067: confidentiality exception: threat to life
+- crim-b03-068: slicing one study into papers claiming different data
+- crim-b03-069: community program objective: keep child's schooling
+- crim-b03-070: self-efficacy through mastery experiences
+- crim-b03-071: Quetelet and the cartographic school
+- crim-b03-072: unified command for multi-jurisdiction incident
+- crim-b03-073: phrenology versus Lombroso
+- crim-b03-074: lupon members are persons in authority, unpaid
+- crim-b03-075: risk principle: intensive services to high-risk
+- crim-b03-076: plan a before-after comparison for a patrol scheme
+- crim-b03-077: Type I error in a training study
+- crim-b03-078: vishing advice: caller ID can be spoofed
+- crim-b03-079: span of control: split fourteen into teams
+- crim-b03-080: mode for nominal data
