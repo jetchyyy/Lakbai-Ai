@@ -149,3 +149,25 @@
 - cdin-147 passive protection fire wall / self closing door
 - cdin-148 standpipe
 - cdin-149 locked fire exits violation
+- cdin-150 own property arson endangering others
+- cdin-151 spite aggravating
+- cdin-152 arson vs murder by fire
+- cdin-153 arson death incidental
+- cdin-154 prima facie simultaneous fires
+- cdin-155 analyzing insurance prima facie + withdrawal of stocks
+- cdin-156 analyzing attempted vs consummated arson charring
+- cdin-157 V pattern origin
+- cdin-158 alligator char cannot fix time
+- cdin-159 sample container ignitable liquid
+- cdin-160 comparison sample
+- cdin-161 protect origin from hose stream / overhaul
+- cdin-162 analyzing irregular pattern flashover caution
+- cdin-163 analyzing: classify fire cause undetermined/accidental before incendiary
+- cdin-164 alcohol use disorder severity
+- cdin-165 alcohol withdrawal
+- cdin-166 legal definition prostitute RPC 202
+- cdin-167 trafficking vs prostitution victim
+- cdin-168 POGO illegal
+- cdin-169 gambling: bettor liability
+- cdin-170 jueteng list possession
+- cdin-171 alcohol overdose danger with sedatives
