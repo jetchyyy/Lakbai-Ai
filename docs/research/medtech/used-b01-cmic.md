@@ -80,3 +80,23 @@
 - cmic-b01-078: Paradoxical stronger urine ketone pad during DKA insulin recovery (beta-HB -> acetoacetate)
 - cmic-b01-079: iFOBT (FIT) anti-human globin specificity (no diet restriction, lower GI selective)
 - cmic-b01-080: Ascorbic acid false-negative blood pad with 15 RBCs/hpf -> report microscopic RBCs + note interference
+- cmic-b01-081: Horizontal swinging-bucket rotor (400 x g, 5 min) producing flat sediment button
+- cmic-b01-082: >2 RTE cells/hpf indicating active renal tubular injury or necrosis
+- cmic-b01-083: Postprandial alkaline tide (pH 7.8 after lunch, negative nitrite/bacteria)
+- cmic-b01-084: Chart — Acute glomerulonephritis (smoky, 2+ protein, 3+ blood, dysmorphic RBCs, RBC casts)
+- cmic-b01-085: Dysmorphic RBCs (acanthocytes) indicating glomerular vs lower tract bleeding
+- cmic-b01-086: Chart — Spontaneous bacterial peritonitis (SAAG 1.6 g/dL + ascitic PMNs 420/uL >=250)
+- cmic-b01-087: Clue cells (Gardnerella vaginalis bacterial vaginosis) contaminating urine
+- cmic-b01-088: 24-hour 5-HIAA dietary avoidance of serotonin-rich foods (bananas, pineapples, walnuts, tomatoes)
+- cmic-b01-089: Hyperemesis gravidarum starvation ketosis (3+ ketones, negative glucose)
+- cmic-b01-090: Vibrio cholerae "rice-water" watery stool with mucus flecks and no fecal leukocytes
+- cmic-b01-091: CSF glutamine (>35 mg/dL) preferred over CSF ammonia for hepatic encephalopathy / Reye syndrome
+- cmic-b01-092: DOH HCWM4 (2020) sealing/replacing yellow sharps container at 3/4 full
+- cmic-b01-093: Chart — CSF tuberculous meningitis (lymphocytic, glucose 22, protein 185, lactate 42)
+- cmic-b01-094: WHO 6th ed. elevated semen pH >8.0 with leukocytospermia in acute prostatic/vesicular infection
+- cmic-b01-095: Water-deprivation + DDAVP test distinguishing central DI (>50% osmolality rise) from nephrogenic DI
+- cmic-b01-096: First-catch (initial 10-20 mL) urine without cleansing for Chlamydia/Neisseria NAAT
+- cmic-b01-097: High squamous epithelial cells (35-40/lpf) with negative nitrite -> perineal contamination, recollect
+- cmic-b01-098: Distal (Type 1) RTA (systemic metabolic acidosis with urine pH >=6.0 and nephrocalcinosis)
+- cmic-b01-099: Uric acid from purine catabolism precipitating in acidic urine
+- cmic-b01-100: Aerosol/splash hazard from uncapping/vortexing/centrifuging unsealed body fluid tubes
