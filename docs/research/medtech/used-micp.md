@@ -1,0 +1,242 @@
+# Used ideas: MICP (Microbiology and Parasitology)
+
+- micp-001: SPS (0.025%-0.05%) as preferred blood culture anticoagulant
+- micp-002: Buffered glycerol saline (BGS) transport medium for Shigella/Salmonella stool
+- micp-003: Urine culture refrigeration (2-8C) or boric acid when plating delayed >2 h
+- micp-004: Cotton/wooden swabs toxic to Neisseria gonorrhoeae and Bordetella pertussis
+- micp-005: CSF held at room temp or 35C (never refrigerated) for cold-sensitive meningitidis/pneumococcus
+- micp-006: Sputum Gram stain rejection (>25 SEC, <10 PMN/LPF) under Murray-Washington/Bartlett
+- micp-007: Single blood culture bottle positive for S. epidermidis indicates skin contamination
+- micp-008: Foley catheter tip rejection due to urethral/perineal colonization on removal
+- micp-009: Excess SPS toxicity to Neisseria gonorrhoeae mitigated by gelatin
+- micp-010: Stool in formalin kills bacteria; 35C holding in Cary-Blair overgrows commensals
+- micp-011: Urine colony count table (0.001 mL loop) showing 3 morphotypes = contamination
+- micp-012: Dry aerobic swab kills obligate anaerobes in deep abscess specimen
+- micp-013: Standard autoclave sterilization cycle 121C at 15 psi for 15 min
+- micp-014: Cooling basal agar to 45-50C before adding defibrinated sheep blood
+- micp-015: 0.22 um membrane filtration for heat-labile media supplements (urea, antibiotics)
+- micp-016: TCBS agar boiled rather than autoclaved to prevent sucrose caramelization
+- micp-017: Low pH (6.2) in MacConkey agar turns neutral red pink at baseline
+- micp-018: Chocolate agar heating releases X (hemin) and V (NAD) factors
+- micp-019: Bile salts and crystal violet in MacConkey agar inhibit Gram-positive bacteria
+- micp-020: Sheep blood preferred over banked human blood (citrate/antibodies/dextrose)
+- micp-021: 7.5% NaCl in Mannitol Salt Agar inhibits non-halophilic bacteria
+- micp-022: Sodium thiosulfate + ferric ammonium citrate detect H2S in HE agar
+- micp-023: Water bacteriology MPN 3-stage table (presumptive, confirmed, completed)
+- micp-024: Positive milk alkaline phosphatase indicates inadequate pasteurization or raw milk contamination
+- micp-025: Gram's iodine acts as mordant forming insoluble CV-I complex
+- micp-026: Streptococcus pneumoniae as Gram-positive lancet-shaped diplococci
+- micp-027: Intracellular Gram-negative diplococci in male urethral PMNs = Neisseria gonorrhoeae
+- micp-028: Corynebacterium diphtheriae Chinese-letter palisades and metachromatic granules
+- micp-029: Listeria monocytogenes tumbling motility at 25C
+- micp-030: Bacillus anthracis boxcar Gram-positive rods with central non-swelling spores
+- micp-031: Nocardia branching beaded Gram-positive filaments, partially acid-fast (1% H2SO4)
+- micp-032: Old (>24h) Bacillus cereus culture appearing Gram-variable due to cell wall loss
+- micp-033: Acridine Orange fluorochrome detects faint H. influenzae in mucoid sputum
+- micp-034: Yersinia pestis bipolar staining and growth on MacConkey vs Pasteurella
+- micp-035: Bacterial vaginosis clue cells and loss of Lactobacillus on Nugent Gram stain
+- micp-036: Under-decolorization causes E. coli QC slide to stain purple
+- micp-037: Pseudomonas aeruginosa flat spreading metallic-sheen colonies with grape odor
+- micp-038: Haemophilus influenzae satellitism around S. aureus on sheep blood agar
+- micp-039: Vibrio cholerae yellow sucrose-fermenting colonies on TCBS agar
+- micp-040: Proteus swarming on sheep blood agar with burnt-chocolate odor
+- micp-041: Klebsiella pneumoniae mucoid pink colonies on MacConkey with positive string test
+- micp-042: Bordetella pertussis mercury-droplet colonies on Bordet-Gengou agar
+- micp-043: Legionella pneumophila cut-glass colonies on BCYE agar
+- micp-044: Primary isolation plate table (BAP, CNA, MAC, MSA) identifying Staphylococcus aureus
+- micp-045: Streptococcus pneumoniae central autolysis (umbilicated) at 48 h vs viridans
+- micp-046: Campylobacter jejuni water-drop colonies at 42C microaerophilic
+- micp-047: Pasteurella multocida dog-bite non-hemolytic colonies with musty odor, no MAC growth
+- micp-048: Yersinia enterocolitica red bull's-eye colonies on CIN agar at 25-30C
+- micp-049: Routine CSF primary plating (BAP, chocolate, thioglycollate in 5% CO2)
+- micp-050: Routine urine 0.001 mL calibrated loop onto BAP and MacConkey agar
+- micp-051: LIM broth enrichment for Group B Streptococcus vaginal/rectal screening
+- micp-052: Modified Thayer-Martin agar in 3-5% CO2 for Neisseria gonorrhoeae
+- micp-053: Sorbitol MacConkey (SMAC) agar for Escherichia coli O157:H7
+- micp-054: Alkaline peptone water (pH 8.4-8.6) enrichment before TCBS for Vibrio cholerae
+- micp-055: Stabbing sheep blood agar for throat culture streptolysin O beta-hemolysis
+- micp-056: Catalase test (3% H2O2) separating Staphylococcus from Streptococcus/Enterococcus
+- micp-057: Rabbit plasma with EDTA for tube coagulase test (avoiding citrated plasma)
+- micp-058: Bacitracin (0.04 U) susceptibility and PYR positivity for Streptococcus pyogenes
+- micp-059: Kovac's reagent for indole production from tryptophan
+- micp-060: TSI K/A H2S+ interpretation (glucose-only fermentation with peptone reversion)
+- micp-061: Staphylococcus saprophyticus novobiocin resistance (<=16 mm) in young female UTI
+- micp-062: Streptococcus agalactiae CAMP-positive and hippurate-positive in neonatal CSF
+- micp-063: Streptococcus pneumoniae optochin-susceptible (>=14 mm) and bile-soluble
+- micp-064: Klebsiella aerogenes (Enterobacter aerogenes) biochemical profile table (LDC+, ODC+, motile, urease-)
+- micp-065: Morganella morganii (PAD+, H2S-, indole+, urease+, citrate-, ODC+)
+- micp-066: Neisseria meningitidis glucose + maltose oxidation in CTA sugars
+- micp-067: Enterococcus faecalis tellurite resistance and pyruvate utilization vs E. faecium
+- micp-068: Haemophilus influenzae requires both X and V factors
+- micp-069: Salmonella enterica serotype Typhi trace H2S, no gas, citrate-negative
+- micp-070: Bacillus cereus motile, beta-hemolytic, lecithinase+, penicillin-resistant
+- micp-071: Bile solubility confirmatory test for borderline optochin-zone S. pneumoniae
+- micp-072: Tube coagulase confirms S. aureus when slide coagulase (clumping factor) is negative
+- micp-073: Stenotrophomonas maltophilia non-fermenter table (oxidase-, maltose+, LDC+, DNase+, 42C-)
+- micp-074: Burkholderia pseudomallei Ashdown agar wrinkled colonies, BSL-3 aerosol risk
+- micp-075: Vibrio parahaemolyticus halophilic (6% NaCl+, 0% NaCl-) green colonies on TCBS
+- micp-076: False-negative oxidase from MacConkey agar due to acid from lactose fermentation
+- micp-077: Shigella sonnei (LDC-, indole-) vs inactive Escherichia coli
+- micp-078: CLSI M100 30-ug cefoxitin disk screen for mecA-mediated MRSA (<=21 mm R)
+- micp-079: CLSI M100 D-zone test for inducible clindamycin resistance
+- micp-080: CLSI M02/M100 Mueller-Hinton agar at 35C in ambient air for 16-18 h
+- micp-081: 0.5 McFarland turbidity standard (~1.5 x 10^8 CFU/mL) for Kirby-Bauer AST
+- micp-082: CLSI M100 ESBL confirmatory disk diffusion table (cefotaxime/ceftazidime + clavulanate >=5 mm)
+- micp-083: Excess Ca2+/Mg2+ in Mueller-Hinton agar falsely shrinks P. aeruginosa aminoglycoside zones
+- micp-084: CLSI M100 mCIM+ and eCIM+ identifies Ambler Class B metallo-beta-lactamase
+- micp-085: Vitamin K1 and hemin supplement requirements for obligate anaerobes
+- micp-086: KVLB agar (kanamycin, vancomycin, laked blood) for Bacteroides and Prevotella
+- micp-087: Methylene blue redox indicator turns blue to colorless under anaerobiosis
+- micp-088: Bacteroides fragilis BBE black colonies, K/V/C resistant, catalase-positive
+- micp-089: Clostridium perfringens double-zone hemolysis and Nagler lecithinase positivity
+- micp-090: CLSI M11 reference agar dilution on supplemented Brucella agar for anaerobes
+- micp-091: Special-potency disks (V/K/C) used for presumptive anaerobe grouping only
+- micp-092: NALC acts as mucolytic agent in NALC-NaOH sputum processing for AFB
+- micp-093: Malachite green inhibits contaminants in Lowenstein-Jensen medium
+- micp-094: Mycobacterium tuberculosis buff rough eugonic colonies, niacin+, nitrate+
+- micp-095: WHO/Philippine NTP DSSM grading (1-10 AFB/OIF in >=50 fields = 2+)
+- micp-096: Runyon Group I photochromogens (M. kansasii, M. marinum) pigment on light exposure
+- micp-097: CLSI M24 1% agar proportion method (>=1% growth = resistant) for M. tuberculosis
+- micp-098: Xpert MTB/RIF rpoB gene mutation predicts rifampin resistance
+- micp-099: Mycoplasma pneumoniae lacks peptidoglycan cell wall (Gram-invisible, beta-lactam resistant)
+- micp-100: Dark-field microscopy for motile Treponema pallidum from primary chancre
+- micp-101: Fletcher/EMJH semisolid medium with rabbit serum for Leptospira interrogans
+- micp-102: Chlamydia trachomatis biphasic cycle (infectious EB and replicating RB)
+- micp-103: Rickettsia obligate intracellular arthropod-borne pathogens
+- micp-104: Lugol's iodine stains glycogen in Chlamydia trachomatis inclusions only
+- micp-105: Ureaplasma urealyticum urease-positive dark-brown colonies on A7/A8 agar
+- micp-106: Blood/CSF collected in week 1 leptospiremic phase vs urine in week 2+
+- micp-107: Barbour-Stoenner-Kelly (BSK) medium for Borrelia burgdorferi
+- micp-108: Borrelia recurrentis visible extracellularly on Wright-Giemsa blood smear
+- micp-109: Dry sterile container at room temperature for skin/nail dermatophyte culture
+- micp-110: Plucked proximal hairs required for tinea capitis culture (intrafollicular invasion)
+- micp-111: Refrigerate sputum at 4C if fungal culture delayed >2 h (never NALC-NaOH)
+- micp-112: Cycloheximide inhibits Cryptococcus neoformans and Aspergillus in sterile-site cultures
+- micp-113: Lysis-centrifugation (Isolator) system for intracellular Histoplasma/Talaromyces
+- micp-114: Candida albicans germ-tube positivity in serum and chlamydoconidia on cornmeal agar
+- micp-115: Cryptococcus neoformans India ink halo, urease+, phenoloxidase+ on birdseed agar
+- micp-116: Talaromyces marneffei (Penicillium marneffei) red pigment at 25C and fission yeast at 37C
+- micp-117: Sporothrix schenckii traumatic inoculation lymphocutaneous sporotrichosis
+- micp-118: Histoplasma capsulatum associated with bird/bat guano exposure
+- micp-119: Hepatitis A virus non-enveloped +ssRNA picornavirus, fecal-oral, no chronic state
+- micp-120: Dengue virus Aedes aegypti-borne +ssRNA flavivirus endemic in Philippines
+- micp-121: Cytomegalovirus (HHV-5) dsDNA herpesvirus with owl's-eye intranuclear inclusions
+- micp-122: Rotavirus (Reoviridae) naked segmented dsRNA virus causing infant gastroenteritis
+- micp-123: Rabies virus (Rhabdoviridae) bullet-shaped -ssRNA virus with Negri bodies
+- micp-124: Flocked nylon/Dacron swab in VTM for respiratory virus RT-PCR/culture
+- micp-125: Viral transport medium held at 2-8C for up to 48 h (avoid -20C)
+- micp-126: EDTA or PPT plasma tube preferred for HIV/HCV viral load PCR (avoid heparin)
+- micp-127: RSV thermolability requires wet ice (4C) transport without -20C freezing
+- micp-128: Unroof fresh vesicle and swab cellular base for HSV culture/PCR
+- micp-129: Enterovirus RNA survives -20C in CSF; bacterial Amies medium risks influenza culture contamination
+- micp-130: Dengue NS1/RT-PCR window (days 1-5) vs day 10 serology
+- micp-131: Shell vial centrifugation assay with fluorescent monoclonal antibody at 24-48 h
+- micp-132: Hemadsorption of guinea pig RBCs for influenza/parainfluenza in PMK cells
+- micp-133: RSV syncytia in HEp-2 vs HSV rapid ballooning/rounding CPE
+- micp-134: Standard viral culture trio (primary PMK, diploid MRC-5, continuous HEp-2/A549)
+- micp-135: Tzanck smear multinucleated giant keratinocytes for HSV/VZV
+- micp-136: Hepatitis B serologic window period table (HBsAg-, anti-HBs-, IgM anti-HBc+)
+- micp-137: Congenital CMV confirmed by urine culture/PCR within first 21 days of life
+- micp-138: PCR thermal cycle order (denaturation 94-95C, annealing 50-65C, extension 72C)
+- micp-139: Reverse transcriptase converts viral RNA to cDNA in RT-PCR
+- micp-140: Lower Ct value in qPCR corresponds to higher starting target nucleic acid
+- micp-141: MALDI-TOF MS ribosomal protein fingerprinting for rapid colony ID
+- micp-142: PFGE rare-cutting restriction enzyme strain typing for MRSA outbreaks
+- micp-143: Both target and internal control negative in PCR = invalid/inhibited
+- micp-144: Multiplex RT-PCR run table with positive No-Template Control (reject run)
+- micp-145: Geobacillus stearothermophilus spores as steam autoclave biological indicator
+- micp-146: Class II BSC sash height and unobstructed front/rear grilles
+- micp-147: Automated blood culture systems detect CO2 production via fluorescence/colorimetry
+- micp-148: Raised condenser and open iris diaphragm for 100x oil-immersion AFB microscopy
+- micp-149: Out-of-range incubator temperature (38.5C) documented and verified with calibrated thermometer
+- micp-150: 70% alcohol outperforms 100% alcohol because water is needed for protein denaturation
+- micp-151: 1:10 household bleach (~0.5% / 5,000 ppm) for >=10 min on blood/body-fluid spills
+- micp-152: RA 11166 Sec. 29(a) independent consent for HIV testing at age 16
+- micp-153: Microbiology lab role in ICU carbapenem-resistant K. pneumoniae outbreak
+- micp-154: Oxidase QC pair (P. aeruginosa ATCC 27853 + and E. coli ATCC 25922 -)
+- micp-155: CLSI M22-A3 exempts routine commercial media (BAP, MAC) with CoA from user QC
+- micp-156: CLSI M02/M100 weekly AST QC after 20-30 consecutive passing days
+- micp-157: Daily + new-lot positive/negative control slides for acid-fast staining
+- micp-158: In-house 5% sheep blood agar sterility (35C 24-48h) and S. pyogenes/S. pneumoniae QC
+- micp-159: Proficiency testing (EQA) specimens tested identically to routine patient samples
+- micp-160: Blood culture contamination rate QA metric (<3% benchmark)
+- micp-161: Critical value phone notification for positive blood culture Gram stain
+- micp-162: CLSI M39 cumulative antibiogram includes first isolate per patient per period
+- micp-163: PRB Res. 72 s. 2022 Art. III Sec. 6 quarantine of failed rapid antigen kit lot
+- micp-164: DOH HCWM4 Sec. 7.2.1.B point-of-generation disinfection of highly infectious cultures
+- micp-165: BSL-3 / negative-pressure BSC containment for Mycobacterium tuberculosis culture
+- micp-166: Centrifuge tube breakage protocol (30 min lid closed aerosol settling)
+- micp-167: Class II Biosafety Cabinet protects personnel, environment, and product
+- micp-168: DOH HCWM4 Table 4 brown container for chemical/pharmaceutical waste
+- micp-169: Philippine soil-transmitted helminths triad (Ascaris, Trichuris, hookworms)
+- micp-170: Embryonated egg infective stage for Ascaris lumbricoides and Trichuris trichiura
+- micp-171: Filariform L3 skin penetration for hookworms and Strongyloides stercoralis
+- micp-172: Capillaria philippinensis from raw freshwater fish causing protein-losing enteropathy
+- micp-173: Aedes poecilus and Culex quinquefasciatus vectors of W. bancrofti in Philippines
+- micp-174: Nocturnal periodicity (10 PM - 2 AM) for Philippine W. bancrofti/B. malayi smears
+- micp-175: Angiostrongylus cantonensis eosinophilic meningitis from freshwater snails (golden kuhol)
+- micp-176: Enterobius vermicularis Scotch tape perianal swab collected early morning
+- micp-177: Trichinella spiralis infective encysted nurse-cell larvae in pork muscle
+- micp-178: Microscopy figure of Trichuris trichiura barrel-shaped egg with bipolar plugs
+- micp-179: Strongyloides stercoralis L1 (short buccal cavity, prominent genital primordium) vs hookworm
+- micp-180: Four-specimen microscopy figure identifying fertilized Ascaris lumbricoides egg
+- micp-181: Wuchereria bancrofti sheathed microfilaria with pointed tail and no terminal nuclei
+- micp-182: Necator americanus semilunar cutting plates vs Ancylostoma duodenale ventral teeth
+- micp-183: Capillaria philippinensis peanut-shaped striated egg with flattened bipolar plugs
+- micp-184: Strongyloides stercoralis L1 (short buccal cavity) and L3 (notched tail) vs hookworm
+- micp-185: Unfertilized Ascaris lumbricoides egg (elongated, disorganized granules) vs hookworm
+- micp-186: Palawan Wuchereria bancrofti vs Brugia malayi (2 terminal tail nuclei, kinked)
+- micp-187: Delayed stool examination (>24 h) causes hookworm eggs to hatch into L1 larvae
+- micp-188: Enterobius vermicularis D-shaped egg on tape swab vs Ascaris adult
+- micp-189: Oncomelania hupensis quadrasi snail intermediate host of Schistosoma japonicum
+- micp-190: Encysted metacercaria in freshwater crab infective stage of Paragonimus westermani
+- micp-191: Microscopy figure of Schistosoma japonicum egg with small lateral knob
+- micp-192: Paragonimus westermani golden-brown operculated egg in rusty-brown sputum
+- micp-193: Three-specimen schistosome egg microscopy identifying S. haematobium
+- micp-194: Clonorchis/Opisthorchis/heterophyid small operculated eggs indistinguishable by microscopy
+- micp-195: Fasciola hepatica cephalic cone/branched ceca vs Fasciolopsis buski
+- micp-196: Taenia solium neurocysticercosis acquired by ingesting T. solium eggs
+- micp-197: Hymenolepis nana direct life cycle without obligate intermediate host
+- micp-198: Taenia saginata gravid proglottid (>13, typically 15-20 lateral uterine branches)
+- micp-199: Three-specimen cestode egg microscopy identifying Taenia species
+- micp-200: Diphyllobothrium latum vitamin B12 deficiency, rosette uterus, operculated egg
+- micp-201: Two-specimen cestode egg microscopy (Hymenolepis nana vs Diphyllobothrium latum)
+- micp-202: Dipylidium caninum bilateral genital pores and egg packets (5-30 eggs)
+- micp-203: Entamoeba histolytica quadrinucleate cyst infective; trophozoite/cyst diagnostic
+- micp-204: Anopheles minimus var. flavirostris primary malaria vector in Philippines
+- micp-205: Plasmodium vivax and Plasmodium ovale hepatic hypnozoites cause relapse
+- micp-206: Naegleria fowleri warm freshwater swimming PAM via olfactory neuroepithelium
+- micp-207: Trichomonas vaginalis trophozoite-only STI with jerky motility on wet mount
+- micp-208: Cryptosporidium 4-6 um round acid-fast oocysts with 4 sporozoites in HIV diarrhea
+- micp-209: Balantidium coli ciliated trophozoite with kidney-bean macronucleus (swine contact)
+- micp-210: Toxoplasma gondii acute maternal tachyzoite parasitemia crosses placenta
+- micp-211: Plasmodium knowlesi 24-h quotidian fever in Palawan macaque habitat
+- micp-212: Giardia duodenalis pear-shaped binucleate trophozoite with falling-leaf motility
+- micp-213: Erythrophagocytosis pathognomonic for Entamoeba histolytica vs E. dispar
+- micp-214: Plasmodium falciparum crescentic gametocytes, double-dot rings, applique forms
+- micp-215: Entamoeba coli 8-nucleated cyst with splintered chromatoidal bars
+- micp-216: Iodamoeba buetschlii uninucleate cyst with large iodine-staining glycogen vacuole
+- micp-217: Plasmodium vivax (amoeboid, 12-24 merozoites) vs P. ovale (fimbriated RBCs, 8 merozoites)
+- micp-218: Babesia Maltese cross tetrads without pigment vs P. falciparum
+- micp-219: Dientamoeba fragilis binucleate fragmented karyosome requiring trichrome stain
+- micp-220: Cyclospora cayetanensis 8-10 um variably acid-fast oocyst with UV blue autofluorescence
+- micp-221: Microsporidia (1.5-2.5 um) trichrome polar tubule belt and Calcofluor White fluorescence
+- micp-222: Direct fecal smear saline (trophozoite motility) vs iodine (cyst nuclei/glycogen)
+- micp-223: PVA fixative for permanent trichrome/iron-hematoxylin staining vs formalin
+- micp-224: Glycerol clearing agent in Kato-Katz cellophane solution
+- micp-225: 41.7 mg WHO Kato-Katz template multiplier x24 for eggs per gram (EPG)
+- micp-226: WHO Kato-Katz heavy intensity threshold for Ascaris lumbricoides (>=50,000 EPG)
+- micp-227: WHO thick-smear malaria parasite density formula against 200 WBCs (8,000/uL)
+- micp-228: Ethyl acetate dissolves fecal fats/debris in Ritchie sedimentation concentration
+- micp-229: Zinc sulfate flotation (sp. gr. 1.18-1.20) misses heavy schistosome/operculated eggs
+- micp-230: Entero-Test (string test) or duodenal aspirate for Giardia/Strongyloides
+- micp-231: Midday (10 AM - 2 PM) terminal urine after exercise for Schistosoma haematobium
+- micp-232: Pre-O&P patient instructions (avoid barium/bismuth/oil/antacids, urine/water)
+- micp-233: Early-morning perianal clear tape swab before bathing/stool for Enterobius
+- micp-234: Known protozoan control slide QC for trichrome staining
+- micp-235: Kato-Katz >60 min delay over-clears and collapses hookworm eggs
+- micp-236: Ocular micrometer calibration against stage micrometer for species sizing
+- micp-237: Low zinc sulfate specific gravity (1.12) causes false-negative flotation
+- micp-238: Buffered water pH 7.0-7.2 for Giemsa malaria blood smears
+- micp-239: Unpreserved liquid stool >30 min old rejected for trophozoite disintegration
+- micp-240: Parasitology QA via EQA proficiency testing and blinded slide cross-checking
