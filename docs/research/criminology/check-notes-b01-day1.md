@@ -1,0 +1,234 @@
+# Check notes: Mock Board 1 Day 1 (`b01-claj`, `b01-lead`)
+
+Checked 2026-12-31. Last blind picks commit: `1c335717`.
+- `b01-claj`: 99 agree, 1 differ (`claj-b01-060` — ambiguity fixed: Art. 17(2) covers both direct force and inducement; replaced distractor).
+- `b01-lead`: 99 agree, 1 differ (`lead-b01-092` — key right under IRR of RA 8491).
+- Rewritten for repeat by idea: `claj-b01-037` (repeated `claj-126` Libel; rewritten on RPC Art. 363 Incriminating innocent person), `claj-b01-085` (repeated `claj-068` Amnesty; rewritten on Const. Art. VII Sec. 19 Reprieve).
+- Options strengthened (straw/weak distractors): `claj-b01-048`, `claj-b01-052`, `claj-b01-060`, `claj-b01-066`, `claj-b01-076`, `claj-b01-093`, `claj-b01-100`, `lead-b01-056`, `lead-b01-068`, `lead-b01-080`.
+- Case citations completed with exact title and G.R. number: `claj-b01-010`, `claj-b01-035`, `claj-b01-041`, `claj-b01-042`, `claj-b01-053`, `claj-b01-077`.
+
+## Law points opened (primary texts)
+
+- **EV-PARENTAL** | https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html | "No person shall be compelled to testify against his or her parents, other direct ascendants, children or other direct descendants"
+- **EV-DECLINT** | https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html | "declaration made by a person deceased or unable to testify against the interest of the declarant"
+- **EV-BUSINESS** | https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html | "kept in the regular course or conduct of a business activity, and such was the regular practice"
+- **EV-FORMER** | https://lawphil.net/courts/rules/am_19-08-15-sc_2019.html | "testimony or deposition of a witness deceased or out of the Philippines"
+- **RPC-17** | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "The following are considered principals: ... 2. Those who directly force or induce others to commit it"
+- **RPC-363** | https://lawphil.net/statutes/acts/act1930/act_3815_1930.html | "by any act not constituting perjury, shall directly incriminate or impute to an innocent person the commission of a crime"
+- **NBI-S5** | https://lawphil.net/statutes/repacts/ra2016/pdf/ra_10867_2016.pdf | "Identification of the dead/victims in case of mass fatality incidents caused by natural disasters"
+- **RA11313-S36** | https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html | "Offenses committed under Section 12 of this Act shall be imprescriptible"
+- **RA11917-S4** | https://lawphil.net/statutes/repacts/ra2022/ra_11917_2022.html | "shall not employ more than two thousand (2,000) private security professionals"
+- **RA9165-S84** | https://lawphil.net/statutes/repacts/ra2002/ra_9165_2002.html | "Take charge and have custody of all dangerous drugs ... if no longer needed for purposes of evidence"
+- **RA8491-IRR** | https://lawphil.net/statutes/repacts/ra1998/ra_8491_1998.html | "When the National Anthem is to be played or sung with the Anthem of any other country, the National Anthem shall be sung first"
+- **MEKING / DC015** | https://lawphil.net/judjuris/juri2025/nov2025/gr_280455_2025.html | "prima facie evidence with reasonable certainty of conviction"
+- **CAYAT** | https://lawphil.net/judjuris/juri1939/may1939/gr_l-45987_1939.html | "must not be limited to existing conditions only"
+- **PERALTA** | https://lawphil.net/judjuris/juri1968/oct1968/gr_l-19069_1968.html | "conspiracy may be deduced from the mode and manner in which the offense was perpetrated"
+- **DORIA** | https://lawphil.net/judjuris/juri1999/jan1999/gr_125299_1999.html | "immediately apparent to the officer that the item he observes may be evidence of a crime"
+- **CABALLES** | https://lawphil.net/judjuris/juri2002/jan2002/gr_136292_2002.html | "peaceful submission to a search or seizure is not a consent or an invitation thereto"
+- **COGAED** | https://lawphil.net/judjuris/juri2014/jul2014/gr_200334_2014.html | "mere passive conformity given under intimidating or coercive circumstances and is thus considered no consent at all"
+
+## Items (`b01-claj`)
+
+- `claj-b01-001` | Slight illegal detention | Illegal detention needs a deprivation of liberty, which these facts do not describe, since he only forced an act and then left | `ok`
+- `claj-b01-002` | The registry book itself, since a public record admits no substitute in court | A private photocopy carries no certification of correctness | `ok`
+- `claj-b01-003` | Homicide, since no marriage links them | A live-in partner is none of these, and having a child together does not create a marriage | `ok`
+- `claj-b01-004` | Yes, because both parties actually reside in the same barangay of the city | The two limits are separate, so a fine that may reach ₱40,000 excludes the case even though the jail term is short | `ok`
+- `claj-b01-005` | No, because a private person may arrest only for an offense done in his presence | The freshness that hot pursuit requires does not apply to escapees | `ok`
+- `claj-b01-006` | Both are waived, because asking for bail admits that custody is lawful | It is therefore not a waiver or an admission | `ok`
+- `claj-b01-007` | The signed station statement, but not the remark made to the neighbor | The rights protect against state interrogation; a spontaneous remark to a private neighbor is not taken under custodial investigation and is not excluded on that ground | `ok`
+- `claj-b01-008` | Grant it, since the plea is deemed withdrawn once such a motion is filed | Defective form is not among those exceptions | `ok`
+- `claj-b01-009` | A principal in a frustrated felony and an accessory in a consummated felony | An accomplice in a frustrated felony gets one degree below the frustrated penalty, which is also two degrees below the consummated one | `ok`
+- `claj-b01-010` | File the information, since a sworn denial is weaker than the complaint | An anonymous note that cannot be presented fails it, so the complaint is dismissed | `fixed`
+- `claj-b01-011` | Grave coercion | That specific provision governs over general detention offenses | `ok`
+- `claj-b01-012` | Conspiracy to commit robbery is punishable in every case | An attempt needs overt acts that begin the robbery | `ok`
+- `claj-b01-013` | Attempted homicide | Less serious injuries turn on incapacity or medical attendance of ten days or more without such a result, and slight injuries on one to nine days | `ok`
+- `claj-b01-014` | Qualified bribery | Direct bribery needs an agreement to do or refrain from an act | `ok`
+- `claj-b01-015` | Philippine National Police | The BFP responds to disasters and rescues but has no such primary jurisdiction over identification | `ok`
+- `claj-b01-016` | Both offers may be received as implied admissions of guilt by the accused | Joel's case is criminal negligence, so his offer is excluded; Ruel's intentional offense is neither, so his offer may be received | `ok`
+- `claj-b01-017` | It is an alternative circumstance that may mitigate or aggravate | It does not exempt him, and discernment is a test applied to children above 15 and below 18 | `ok`
+- `claj-b01-018` | Principal, since his help made the killer's escape possible | An accomplice cooperates by previous or simultaneous acts, and the help here came afterward | `ok`
+- `claj-b01-019` | The act is exempt, because a bystander who helps acts under an irresistible force | Kiko's motive defeats that requirement, though the facts may support a mitigating effect for the incomplete justification | `ok`
+- `claj-b01-020` | Harassment in a school | Street acts prescribe in one, three or ten years according to their gravity, and workplace and school harassment prescribe in five years | `ok`
+- `claj-b01-021` | Strike all six accounts, as repeated testimony is presumed to be coached | Weight is not counted by heads, so no side must win by number | `ok`
+- `claj-b01-022` | He is criminally liable for theft, but the penalty is reduced by one degree | It does not lower the penalty by degree, and the family tie does not turn the act into qualified theft | `ok`
+- `claj-b01-023` | Both, since a light felony is punishable at any stage of its execution | Dan's act is against property, so the unfinished act is punishable | `ok`
+- `claj-b01-024` | Testimonial evidence | Object evidence is addressed to the senses as a thing in itself, such as the film shown merely for its physical condition | `ok`
+- `claj-b01-025` | Ask for a continuing objection to the witness | A tender of excluded evidence is for the side whose evidence the court refused | `ok`
+- `claj-b01-026` | The barangay captain of the place, as the one who must keep order | Liability is not limited to those who strike the neophyte | `ok`
+- `claj-b01-027` | Habitual delinquency | Recidivism needs a prior final judgment for an offense in the same title of the Code | `ok`
+- `claj-b01-028` | Less grave felony | A less grave felony carries a correctional penalty at its maximum, and a grave felony capital or afflictive penalties | `ok`
+- `claj-b01-029` | Clear and convincing evidence | Preponderance is the measure in ordinary civil cases, and proof beyond reasonable doubt belongs to criminal conviction | `ok`
+- `claj-b01-030` | No arrest, since actual physical restraint is what creates custody | Physical force or handcuffs are not required | `ok`
+- `claj-b01-031` | Concubinage, because she lives with a man so soon after the death | Bigamy requires a second marriage while the first still exists, and death ends it | `ok`
+- `claj-b01-032` | Treachery | Treachery is a method that insures the execution of a crime against persons without risk from the victim's defense | `ok`
+- `claj-b01-033` | Valid, if the firearms are seized during the daytime search | Naming three unrelated offenses makes it a general warrant | `ok`
+- `claj-b01-034` | The Municipal Trial Court | Without such an accused, the regular courts take it, and because the penalty exceeds six years it falls to the Regional Trial Court rather than the first-level court | `ok`
+- `claj-b01-035` | Yes, since the officer was lawfully inside the house when he found it | A closed notebook had to be opened and read before anything suspicious appeared, so the third element is missing | `fixed`
+- `claj-b01-036` | Overrule it, since Rico may refuse the particular questions that incriminate him | That goes further than an ordinary witness's right to refuse particular incriminating questions | `ok`
+- `claj-b01-037` | Perjury | Perjury requires a false statement under oath | `fixed`
+- `claj-b01-038` | It is received as a specimen of the signer's handwriting | Loss of the original need not be shown for that | `ok`
+- `claj-b01-039` | It is hearsay, unless the words are a dying declaration of Berto | Words offered only to show that they were said and heard are not hearsay | `ok`
+- `claj-b01-040` | Serve it at once if a barangay official agrees to witness the search | The warrant remains valid for ten days from its date, so the officers can serve it in daytime | `ok`
+- `claj-b01-041` | It treats members of the favored class unequally | Cutting off the benefit for anyone who arrives later in the very same situation limits it to existing conditions | `fixed`
+- `claj-b01-042` | The inquiry is a judicial function that the prosecutor merely performs for the trial judge | The judge's own task is a separate one: deciding on probable cause after the information is filed | `fixed`
+- `claj-b01-043` | Mutilation, because parts of the body were cut off | The even fight rules out treachery, but the act after death still qualifies | `ok`
+- `claj-b01-044` | Estafa by abuse of confidence | Abuse of confidence applies to property already received in trust, on commission or for administration | `ok`
+- `claj-b01-045` | One sentenced to two years of imprisonment | Sentences of two years or thirty days are served in city, municipal, district or provincial jails | `ok`
+- `claj-b01-046` | The notebook is admitted as her direct testimony and ends the need to question her | Its private nature does not shield it, refreshing memory is allowed, and using a note does not turn it into the testimony itself | `ok`
+- `claj-b01-047` | Delay in delivery of detained persons | Illegal detention under Articles 267 and 268 is committed by private persons | `ok`
+- `claj-b01-048` | Exclude it, since communications to a treating doctor are privileged in court | The privilege does not cover every proceeding | `fixed`
+- `claj-b01-049` | Sandiganbayan | The Regional Trial Court tries offenses, the Sandiganbayan handles public officials' cases, and the Supreme Court reviews but does not receive the application | `ok`
+- `claj-b01-050` | Reckless imprudence | Reckless imprudence is voluntary, without malice, with inexcusable lack of precaution | `ok`
+- `claj-b01-051` | With the Regional Trial Court of the city | The Regional Trial Court does not receive this filing, the barangay captain is not a judge, and the direct court route is not used in chartered cities | `ok`
+- `claj-b01-052` | It is inadmissible, as intoxication requires the opinion of a medical expert | Experts are not the only ones who may give such an impression | `fixed`
+- `claj-b01-053` | Abel alone answers for the watchman's death, as the other three did not shoot him | Shooting the watchman who resisted served the robbery, so all four answer even though only Abel fired | `fixed`
+- `claj-b01-054` | By a new mediation before the punong barangay first | Eight months exceeds the lupon period, a new mediation is not the way to enforce a final settlement, and police do not execute barangay settlements | `ok`
+- `claj-b01-055` | It is a confession that must be shown to be voluntary | An extrajudicial admission is made outside court | `ok`
+- `claj-b01-056` | Slander by deed | Slander by deed is an act done to dishonor or bring contempt, which the facts, a slap in private meant to hurt, do not show | `ok`
+- `claj-b01-057` | Object evidence | Documentary evidence is a writing or recording offered to prove its contents, object evidence is a thing addressed to the senses, and a judicial affidavit is a sworn written statement that takes the place of direct testimony | `ok`
+- `claj-b01-058` | The Court of Appeals | The Regional Trial Court takes such a case only when the information alleges no damage or bribery, or an amount not above ₱1,000,000 | `ok`
+- `claj-b01-059` | As former testimony given in an earlier proceeding | A dying declaration concerns a death, a private company's logbook is not a public document, and former testimony is testimony given in an earlier case | `ok`
+- `claj-b01-060` | Accessory | Indispensable cooperation under Article 17(3) involves a willing collaborator whose act is necessary to accomplish the crime | `fixed`
+- `claj-b01-061` | Judicial admission, since it was prepared for the court by a licensed doctor | Cumulative evidence is more of the same kind, such as another eyewitness | `ok`
+- `claj-b01-062` | Theft | Theft requires that there be no force upon things | `ok`
+- `claj-b01-063` | Criminal liability ends, but his estate must pay the fine that was imposed | A judgment on appeal is not final, so the estate owes no fine and nothing waits for the appeal | `ok`
+- `claj-b01-064` | A hired nurse kills it at the request of the family | The reduced penalty is reserved for the mother, or the maternal grandparents, who act to conceal her dishonor | `ok`
+- `claj-b01-065` | Bigamy | Adultery is committed by a married woman and the man who knows of her marriage | `ok`
+- `claj-b01-066` | The petition succeeds, as habeas corpus is the remedy for reviewing a conviction | It is not a second appeal that reweighs evidence | `fixed`
+- `claj-b01-067` | Municipal Trial Court | First-level courts have a defined list capped by penalty, the Sandiganbayan handles listed officials and offenses, and the Court of Appeals is a reviewing court for criminal cases | `ok`
+- `claj-b01-068` | Presumption of innocence | The burden of proof is the duty to establish a claim by the required amount and never shifts | `ok`
+- `claj-b01-069` | Accessory | His help was not indispensable, since another knife was easy to find | `ok`
+- `claj-b01-070` | Delivering prisoners from jail | Delivering prisoners from jail punishes one who removes or helps a confined person escape | `ok`
+- `claj-b01-071` | Treachery | Cruelty consists of deliberately and inhumanly increasing the victim's physical suffering | `ok`
+- `claj-b01-072` | For no offense, since infidelity in custody applies only to public officers | Evasion of service is committed by the convict who flees | `ok`
+- `claj-b01-073` | Four years | Four years applies to offenses punishable by more than one month but less than two years, twelve years to six years or more, and ten years is a Revised Penal Code period for correctional penalties | `ok`
+- `claj-b01-074` | Libel | Slander by deed is committed by acts rather than words | `ok`
+- `claj-b01-075` | National Bureau of Investigation | The NBI investigates listed serious cases, the BFP handles fire prevention and investigation, and PDEA enforces the drug law | `ok`
+- `claj-b01-076` | He may refuse to take the stand at all, just as an accused may refuse | An accused may not be compelled to testify at all | `fixed`
+- `claj-b01-077` | Told a search is mandatory, she answers that she has no choice | Being told she may refuse and freely saying yes meets that best | `fixed`
+- `claj-b01-078` | Arson, since a dwelling was deliberately burned | It is not merely arson, because the burning serves to kill, and fire is a qualifying circumstance that lifts the killing above homicide | `ok`
+- `claj-b01-079` | The Sandiganbayan for the mayor and the Regional Trial Court for the officer | The lower grade of one does not pull the case down or split it, and jurisdiction is fixed by law rather than chosen | `ok`
+- `claj-b01-080` | The waiver is invalid, as the right to counsel may not be waived in any manner | An oral statement, even before a relative, is not enough | `ok`
+- `claj-b01-081` | It is sufficient, since the chain ends in a conclusion the court may accept | Stacking inferences does not create a second proven circumstance | `ok`
+- `claj-b01-082` | Simple seduction | Simple seduction is by deceit where no such position exists | `ok`
+- `claj-b01-083` | An order disqualifying him, since a witness who has heard others cannot testify | Hearing earlier testimony does not by itself disqualify a witness, does not erase what was already given, and does not turn later testimony into hearsay; the order is preventive | `ok`
+- `claj-b01-084` | The man, but not the woman, since he took part in the act | The man's knowledge is an element of his liability and the act alone does not supply it | `ok`
+- `claj-b01-085` | Amnesty | Amnesty obliterates the offense and its effects with congressional concurrence | `fixed`
+- `claj-b01-086` | The right to be informed of the nature and cause of the accusation | Compulsory process is about calling one's own witnesses, information concerns the charge itself, and self-incrimination concerns the accused's own testimony | `ok`
+- `claj-b01-087` | Motion to quash | A motion to quash is filed before plea on listed grounds, plea bargaining is a negotiation for a plea to a lesser offense, and a motion for new trial follows a judgment | `ok`
+- `claj-b01-088` | A simple theft committed by one Filipino against another in a foreign city | Ordinary private offenses abroad, such as theft, injuries or traffic violations, are not listed | `ok`
+- `claj-b01-089` | For serious physical injuries, since the affray hid his intention | A confused setting does not turn a proven stabbing into a lesser offense or erase it | `ok`
+- `claj-b01-090` | At the time of judgment, in a memorandum | The rule does not give a written period, does not wait for judgment, and an objection cannot be made to documents before they are offered | `ok`
+- `claj-b01-091` | He is freed of the rest of the sentence as a reward for returning | The added penalty is for those who fail to return within that period | `ok`
+- `claj-b01-092` | Grant it, if the other accused consent to the discharge of their co-accused | It is not open up to judgment, the co-accused's consent is not what the rule turns on, and the rule does allow an accused to become a state witness under its conditions | `ok`
+- `claj-b01-093` | It requires that a promotion or job benefit be offered as a condition | It does not require a promised benefit and is not limited to private employers | `fixed`
+- `claj-b01-094` | Grant bail as a matter of right, since the penalty is not reclusion perpetua | It is no longer a matter of right, the earlier probation does not excuse it, and bail is not barred in every conviction | `ok`
+- `claj-b01-095` | Evident premeditation, as an aggravating circumstance | Defense of a relative requires unlawful aggression still existing, which had stopped | `ok`
+- `claj-b01-096` | The penalty is immediately extinguished by his escape | Absence there stops the running, escape does not extinguish the penalty, and the period runs from evasion, not the sentence date | `ok`
+- `claj-b01-097` | RA 9745, the Anti-Torture Act | The trafficking, hazing and torture laws cover different subjects and remain | `ok`
+- `claj-b01-098` | Infanticide | The relationship makes it parricide rather than homicide, even without treachery | `ok`
+- `claj-b01-099` | Exempt, as acting under an irresistible force | No irresistible force compelled the officer, not every injury caused in an arrest is punishable, and no third person was being defended | `ok`
+- `claj-b01-100` | He may waive both, since his counsel may represent him throughout the case | Since no identification is needed at the later hearing, he may waive that one | `fixed`
+
+## Items (`b01-lead`)
+
+- `lead-b01-001` | Informational, interpersonal, decisional | Passing information to the unit is the disseminator role, which is informational | `ok`
+- `lead-b01-002` | File for the arson of the vessel | Deportation belongs to the Bureau of Immigration after proper proceedings, arson investigation follows from a fire which the facts do not mention, and drug seizure needs a drug violation | `ok`
+- `lead-b01-003` | Brainstorming | Optimizing would compare all options for the best one | `ok`
+- `lead-b01-004` | Human resources | Late and incomplete data are a failure of information | `ok`
+- `lead-b01-005` | It is "Pilipinas Kong Mahal", sung in the national language as officially arranged | It may not be sung in another language or rearranged at will | `ok`
+- `lead-b01-006` | Admit the mother but turn away the priest, since he is not a relative | A priest is included, so refusing him is wrong | `ok`
+- `lead-b01-007` | On the observer's right | In time of war the red is placed there | `ok`
+- `lead-b01-008` | Equity theory | Expectancy theory links effort to the belief that it yields valued rewards, equity theory compares one's ratio of rewards to others, and Herzberg's two factors separate satisfiers from hygiene conditions, none of which the facts stress | `ok`
+- `lead-b01-009` | The barangay halls of towns | Schools and public buildings display it daily but are not on this list, and private homes are only enjoined to display it on certain days | `ok`
+- `lead-b01-010` | It calls citizens to seek wealth, order, strength and national glory | It is not about obeying officials, not limited to region or family, and not about wealth or glory | `ok`
+- `lead-b01-011` | Red notice | A red notice seeks the location and provisional arrest of a wanted person, a blue notice gathers information about a person of interest, and a purple notice shares information on modus operandi | `ok`
+- `lead-b01-012` | It issues the building permit itself in place of the local building official | It does not issue the building permit, which belongs to the building official, its evaluation comes before occupancy, and zoning is a local government matter | `ok`
+- `lead-b01-013` | There is no suggestion from the teams on which routes to use | Rewards, an organization chart and team suggestions may help a unit, but none of them is what makes a comparison possible | `ok`
+- `lead-b01-014` | It needs no defect cured, since Congress alone may change the country name | Congress may start the change, so no convention or presidential proclamation is required, and signature alone does not complete it | `ok`
+- `lead-b01-015` | Efficiency concerns choosing which goals are worth pursuing | Effectiveness is doing the right things and reaching the intended goals | `ok`
+- `lead-b01-016` | Ask the barangay lupon to settle the matter between parties | Immigration has no role in arson, the bureau does not try or punish anyone, and arson is not a matter for barangay settlement | `ok`
+- `lead-b01-017` | The LTO is for carrying a firearm, and the LESP is for using a uniform | Neither is a firearm or uniform permit, and the LTO is not confined to training agencies | `ok`
+- `lead-b01-018` | 10,000 | The older figures of 1,000 come from the repealed RA 5487 framework, and the other numbers are not set by the current law | `ok`
+- `lead-b01-019` | Budgeting | Reporting keeps superiors and others informed of what is happening, budgeting plans and controls money, and staffing covers hiring and training personnel | `ok`
+- `lead-b01-020` | Restricted | Secret covers matter that would endanger national security or cause serious injury to national interest, Confidential matter prejudicial to interest or prestige, and Restricted matter needing protection but none of the higher classes | `ok`
+- `lead-b01-021` | Service, honor, justice and loyalty to the nation | Service, honor and justice is its philosophy, not its core values list | `ok`
+- `lead-b01-022` | National Bureau of Investigation | The PNP keeps order and helps, the NBI investigates listed crimes, and PDEA enforces the drug law; none of these has that express charge here | `ok`
+- `lead-b01-023` | Choropleth map | A choropleth shades areas, a kernel density map draws a continuous surface, and a point map marks each incident as a separate dot of the same size | `ok`
+- `lead-b01-024` | Conceptual skill | Conceptual skill, seeing the organization as a whole, matters most at the top | `ok`
+- `lead-b01-025` | Scalar chain of command from top down | Unity of direction means one head and plan for one objective, division of work means specialization, and the scalar chain is the line of authority from top to bottom | `ok`
+- `lead-b01-026` | Coordinating | Coordinating harmonizes parts of the work, directing issues orders and leads, and budgeting plans and controls finances | `ok`
+- `lead-b01-027` | A choice made by a computer program with no one reviewing the result | Routine matters handled by rules are programmed decisions | `ok`
+- `lead-b01-028` | Strategic plan | A standing plan like a policy, procedure or rule is used again and again | `ok`
+- `lead-b01-029` | Both are democratic, since both give freedom | A laissez-faire leader gives little direction or follow-up, as B does | `ok`
+- `lead-b01-030` | Need for power | Affiliation seeks friendly relationships, power seeks influence over others, and security is not one of the three McClelland needs | `ok`
+- `lead-b01-031` | A complaint signed by a private person | No mayor's clearance or signed complaint is required for this street action, and a judge's sworn probable cause belongs to warrants | `ok`
+- `lead-b01-032` | In the middle among the banners | It does not go at an end or behind, and simply placing it among the others gives it no precedence | `ok`
+- `lead-b01-033` | Participating: make each decision together before any step is taken | Telling fits those neither able nor willing, selling those willing but not yet able, and participating those able but unwilling or unsure | `ok`
+- `lead-b01-034` | Police answer first to the wishes of the party that governs the town | Peel judged success by the absence of crime, not arrests or force, rejected a separate class, and did not tie police to a political party | `ok`
+- `lead-b01-035` | Autocratic: decide everything alone and expect silent compliance | Transactional exchange of rewards mainly secures set performance, laissez-faire leaves the problem unaddressed, and autocratic control may gain compliance without changing values | `ok`
+- `lead-b01-036` | It keeps every seized drug until the offender is released | The statute does not tie custody to the offender's release, does not allow sale of seized drugs, and contraband is not returned to the person it was taken from | `ok`
+- `lead-b01-037` | Both show nationalism, differing only in volume | Calling every criticism treason is not a truer form of patriotism, the difference is more than tone, and ethnocentrism means judging other groups by one's own, which the facts do not show for Ana | `ok`
+- `lead-b01-038` | Both are bayanihan, as each is done by a group of neighbors | Punishing a suspect without trial takes the law into one's own hands and is unlawful, whatever it calls itself | `ok`
+- `lead-b01-039` | They are moved mainly by the need to belong to a group | Seeking responsibility and self-direction is Theory Y | `ok`
+- `lead-b01-040` | Let the person wait inside the server floor until someone can claim them | Letting the person in to avoid a complaint or to wait inside defeats the control, and turning the person away without checking or recording ignores a possibly legitimate visit | `ok`
+- `lead-b01-041` | Figurehead | The figurehead performs ceremonial duties, the liaison builds contacts outside the unit, and the disturbance handler deals with unexpected crises rather than the ongoing motivation of the team | `ok`
+- `lead-b01-042` | Separation of church and State in all government dealings | A road repair contract is such a transaction | `ok`
+- `lead-b01-043` | Operating team members | Middle managers turn strategy into unit plans, first-line managers supervise the daily work of operating staff, and team members carry out tasks | `ok`
+- `lead-b01-044` | Define the problem and state why it matters | Defining the problem, generating options and weighing them come earlier in the sequence, before an alternative is chosen and carried out | `ok`
+- `lead-b01-045` | Neither action is barred if the appointing official gives written consent | Performing relief work as soldiers is not an appointment to a civilian post, and consent does not lift the bar | `ok`
+- `lead-b01-046` | Tell him nothing until he has engaged a lawyer of his own | The exceptions are a person engaged in committing the offense, pursued immediately after it, escaped, fleeing or forcibly resisting, or where telling would imperil the arrest, and none applies here | `ok`
+- `lead-b01-047` | A step-by-step sequence for handling a task that recurs often | A policy is a broad guide that allows judgment, a procedure is the ordered sequence of steps, and a project plan is single-use | `ok`
+- `lead-b01-048` | Equity inputs, which the officer compares with peers | Pay, schedules and policies are hygiene factors that mainly prevent dissatisfaction | `ok`
+- `lead-b01-049` | Offenses stay equally likely at each distance from the offender's base | It does not rise with distance, is not flat, and does not mean offenses cluster at the home itself | `ok`
+- `lead-b01-050` | Natural surveillance was gained at the cost of access control | Surveillance was reduced, not gained | `ok`
+- `lead-b01-051` | A copy of the charge to be filed in court | The charge is filed separately, no waiver is required, and officers' home addresses are not part of the rule | `ok`
+- `lead-b01-052` | Philippine Drug Enforcement Agency (PDEA) | PDEA handles drug violations, immigration handles aliens, and the Coast Guard works at sea | `ok`
+- `lead-b01-053` | Count the robberies by the month in which they were reported | A yearly barangay total hides the stretch and ignores lights, officers' addresses are unrelated, and monthly counts give timing but no location of the lights | `ok`
+- `lead-b01-054` | Hindsight bias | Availability bias relies on easily recalled examples, framing is the effect of how a choice is presented, and hindsight bias is seeing past events as predictable after the outcome | `ok`
+- `lead-b01-055` | Add a high solid fence so that no one can see into the rear yards | A solid fence further hides the yards, signs speak to territoriality, and repainting and litter removal concern image and maintenance rather than sight lines into the rear | `ok`
+- `lead-b01-056` | It is invalid, as the Constitution permits compulsory service in time of declared war | The provision covers civil as well as military service and is not limited to war | `fixed`
+- `lead-b01-057` | Department of Foreign Affairs | The NBI and PNP may assist, and the Department of Foreign Affairs handles diplomatic matters | `ok`
+- `lead-b01-058` | Withdraws from the group so members can settle matters alone | Withdrawing is laissez-faire, and rewarding only for set targets is transactional | `ok`
+- `lead-b01-059` | The calling of units to support the military in combat operations | The choosing of a director and combat support are separate matters | `ok`
+- `lead-b01-060` | Assessment | Scanning is the earlier step of spotting that a recurring problem exists, response is acting on it, and assessment checks whether the action worked | `ok`
+- `lead-b01-061` | Intelligence-led policing | Community policing builds partnerships, problem-oriented policing studies and addresses the causes of recurring problems, and intelligence-led policing uses risk analysis to direct operations at serious and repeat offenders | `ok`
+- `lead-b01-062` | Groupthink | Groupthink is pressure for agreement, escalation of commitment is persisting with a failing course, and satisficing is taking a good-enough option | `ok`
+- `lead-b01-063` | A location where the police have the most officers on duty | A single grave incident does not make a hot spot, and police deployment and population size are not the measure | `ok`
+- `lead-b01-064` | Staffing | Staffing deals with personnel, organizing sets up the structure of authority, and coordinating fits the parts of the work together | `ok`
+- `lead-b01-065` | Organize regular gatherings so that the neighbors come to know each other | Murals are territorial marking and image, trimming plants improves surveillance, and a gathering builds social cohesion, a second generation idea; none of these directly restricts entry | `ok`
+- `lead-b01-066` | Let him sign, since a lawyer's presence in the room is by itself enough | An officer's reading does not satisfy this, a lawyer's mere presence is not enough, and informing family later does not cure the defect | `ok`
+- `lead-b01-067` | Bureau of Immigration | The NBI investigates and keeps records, the Bureau of Immigration deals with aliens, and PDEA enforces the drug law | `ok`
+- `lead-b01-068` | Slow down and sound the horn once as a sign of respect | Slowing or honking is not the prescribed conduct, the rule reaches drivers, and no officer's direction is needed | `fixed`
+- `lead-b01-069` | A is 9,9 team management; B is 1,1 impoverished | High on both is 9,9, team management; a moderate balance is 5,5 | `ok`
+- `lead-b01-070` | Scalar chain | Unity of command means each person receives orders from one superior, the scalar chain is the line of authority, and order concerns placing people and materials properly | `ok`
+- `lead-b01-071` | It is burned at the graveside as a final sign of honor | Leaving it on the grave violates the rule, and burning is the way a worn-out flag is disposed of | `ok`
+- `lead-b01-072` | Both effective and efficient | The avoidable overtime shows that resources were wasted, so it was not efficient | `ok`
+- `lead-b01-073` | He is disqualified for life for not being trained earlier | It is not put off until after hiring, a missing course is remedied by taking it rather than barring him for life, and an agency's promise does not replace it | `ok`
+- `lead-b01-074` | The team should wear civilian clothes so as not to alarm motorists | A marked vehicle and uniform are expected, not barred, and a routine checkpoint does not need a search warrant | `ok`
+- `lead-b01-075` | The private business sector | Other sections deal with the elderly, business and indigenous communities in different terms | `ok`
+- `lead-b01-076` | Both may be dispersed at once, as neither group holds a permit | An assembly on a public street without the required permit may be peacefully dispersed even if calm | `ok`
+- `lead-b01-077` | It is lawful while the officers believe the case is a serious one | The absence of blows does not make hiding a person lawful, the officers' view of seriousness does not authorize it, and a later charge does not erase the violation | `ok`
+- `lead-b01-078` | He should ask a friend to sign, so that his name stays off the permit | A debt of gratitude is a value in private life but not a license to breach duty | `ok`
+- `lead-b01-079` | The chief of the local police station | A police chief or barangay captain has no such power, and the arresting officer does not decide the case | `ok`
+- `lead-b01-080` | Keep it upright if a foreign flag is also carried in the parade | No rank of guest or presence of a foreign flag creates an exception, and custom does not override the statute | `fixed`
+- `lead-b01-081` | A, because field skill earns the respect a top post requires to lead | Technical skill weighs most for first-line supervisors, so it does not matter most at each level | `ok`
+- `lead-b01-082` | The person is surrendered at once to the foreign state | He cannot be held indefinitely or surrendered without the proceeding, and the release does not end the matter permanently | `ok`
+- `lead-b01-083` | Refuse, since Secret files may be read by nobody below Cabinet rank | Seniority, a receipt or a promise to return it does not create that need, and the rule does not reserve Secret matter to Cabinet officials | `ok`
+- `lead-b01-084` | Span of control | Span of control is the number of subordinates one superior supervises, unity of direction is one head and plan for activities with the same objective, and division of work is specialization | `ok`
+- `lead-b01-085` | The local mayors | Mayors, the armed forces and private guards may cooperate with the police, but the mission names the community | `ok`
+- `lead-b01-086` | Both are escalation, since each chief keeps a scheme that was funded | The first chief does that | `ok`
+- `lead-b01-087` | The experts decide by the voice of the member with the highest rank | Delphi does not rely on open discussion or rank, and its members are chosen for expertise | `ok`
+- `lead-b01-088` | Operational rule | A strategic plan sets the long-range direction, a rule states what must or must not be done, and a vision statement describes a desired future | `ok`
+- `lead-b01-089` | The method shows the exact address where each robbery happened | It proves nothing about offender movement, does not give addresses, and can still be used with care and checking | `ok`
+- `lead-b01-090` | Raise the right palm | Raising the palm is the form of reciting the pledge, sitting disregards the ceremony, and leaving is not the prescribed conduct | `ok`
+- `lead-b01-091` | Shade the whole city as equally dangerous for stores | A citywide shading hides the concentration, four events at one store are a signal worth checking, and one address does not show that one person did them all | `ok`
+- `lead-b01-092` | The visiting country's anthem first, then the Philippines' | Courtesy to a guest does not reverse it, and the anthem is not merged with another or left to chance | `ok`
+- `lead-b01-093` | The country is celebrating peace | Mourning is shown by half-mast, and the daily raising keeps blue on top in peacetime | `ok`
+- `lead-b01-094` | The Department of the Interior and Local Government | The culture commission, the DILG and the Solicitor General have other mandates | `ok`
+- `lead-b01-095` | Target hardening | Target hardening adds locks and barriers, access control restricts entry, and displacement describes crime moving elsewhere, not a design principle at work | `ok`
+- `lead-b01-096` | Natural surveillance | Surveillance, hardening and territorial marking are first generation or physical measures and do not address the limit on the number of such uses | `ok`
+- `lead-b01-097` | Policy | Policies, procedures and rules are standing plans used again and again for recurring situations | `ok`
+- `lead-b01-098` | The first group held to what they had already invested | Both statements carry the same facts, so no new data were given | `ok`
+- `lead-b01-099` | Trait theory | Equity theory concerns fair comparison of rewards, trait theory looks for inborn leader qualities, and expectancy theory is about the effort, performance and reward beliefs that shape motivation rather than a leader's clearing of the way | `ok`
+- `lead-b01-100` | Station more officers in the area and skip the complaints that are unclear | Putting the burden on residents shuts them out, arrest totals do not show whether people are served, and more officers without recording complaints leaves the gap | `ok`
