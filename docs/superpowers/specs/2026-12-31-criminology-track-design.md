@@ -121,6 +121,6 @@ Agents: at most 10 for the whole job, medium effort, below Opus: 1 for research,
 | Forensic drawings | 2026-12-31 | by eye, light and dark |
 | `CLAJ` practice, 250 + study files | 2026-12-31 | blind check: 249 of 250 agreed, 25 items changed |
 | `CDIN` practice, 250 + study files | 2026-12-31 | blind check: 250 of 250 agreed, 27 items changed; 18 of 97 law lines reopened by the checker, 7 more by the orchestrator |
-| `FSCI` practice, 200 + study files, 25 drawings used | 2026-12-31 | being checked |
+| `FSCI` practice, 200 + study files, 25 drawings used | 2026-12-31 | blind check: 198 of 200 agreed (key right on both misses), 6 items changed; 27 of 28 law lines reopened, 1 downgraded |
 | `CRIM` | being written | |
 | `LEAD`, `CORA`, boards 1-3 | | |
