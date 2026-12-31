@@ -8,3 +8,8 @@
 ## Batch 2 (crim-b02-051 to 100)
 - `crim-b02-075`: Picked the vendor whose brother was threatened over the police officer, because RA 6981 Sec. 3(d) excludes law enforcement officers; need to verify exact RA 6981 Sec. 3 wording.
 - `crim-b02-093`: Picked 5 days for repudiation of an arbitration agreement (LGC Sec. 413), as opposed to 10 days for an amicable settlement (Sec. 418); verify exact wording.
+
+## Batch 3 (cora-b02-001 to 050)
+- `cora-b02-009`: Picked Blue alert for half of personnel reporting; need to verify BuCor Manual alert levels.
+- `cora-b02-042`: Picked Within 72 hours from receipt for complaint center action; verify BuCor Manual exact timeline.
+- `cora-b02-046`: Picked immediate restoration; prompt already flags this item for replacement due to RPC Art. 99 conflict.
