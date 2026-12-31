@@ -100,3 +100,23 @@
 - hema-098: Chart figure — flow cytometry AML profile (CD34+/HLA-DR+/CD13+/CD33+/CD117+/MPO+)
 - hema-099: Hb C-Harlem positive sickle solubility with band in Hb C position
 - hema-100: Chronic-phase CML diagnosis (low LAP, basophilia, t(9;22) BCR::ABL1, 1% blasts)
+- hema-101: Aberrant CD19/CD56 in t(8;21) AML vs MPAL under WHO criteria
+- hema-102: Erythrocyte biconcave disc and spectrin-actin cytoskeleton function
+- hema-103: Megakaryocyte endomitosis producing polyploid multilobed nuclei
+- hema-104: Ontogeny of hematopoiesis (yolk sac -> fetal liver/spleen -> bone marrow)
+- hema-105: Hematopoietic stem cell immunophenotype (CD34+, CD38-, Lin-)
+- hema-106: Common myeloid progenitor (CMP/CFU-GEMM) vs common lymphoid progenitor
+- hema-107: Renal peritubular interstitial cells as primary site of EPO synthesis
+- hema-108: Thrombopoietin (TPO) acting via c-Mpl receptor on megakaryocytes/platelets
+- hema-109: Decreased cell diameter and N:C ratio during normal blood cell maturation
+- hema-110: Chromatin condensation from fine euchromatin to coarse heterochromatin
+- hema-111: Nucleoli fading and disappearing with maturation
+- hema-112: Cytoplasmic basophilia fading as ribosomal RNA declines and Hb/granules rise
+- hema-113: Primary granules at promyelocyte stage; secondary granules at myelocyte stage
+- hema-114: Polychromatophilic normoblast (rubricyte) as last mitotic erythroid stage
+- hema-115: Orthochromic normoblast (metarubricyte) pyknotic ink-black nucleus and pink cytoplasm
+- hema-116: Embden-Meyerhof anaerobic glycolysis generating ~90% of RBC ATP
+- hema-117: Hexose monophosphate shunt (G6PD -> NADPH -> reduced glutathione)
+- hema-118: Methemoglobin reductase (NADH-cytochrome b5 reductase) reducing Fe3+ to Fe2+
+- hema-119: Extravascular RBC destruction recycling iron to transferrin and heme to bilirubin
+- hema-120: Elevated 2,3-BPG shifting oxygen dissociation curve right to unload O2
