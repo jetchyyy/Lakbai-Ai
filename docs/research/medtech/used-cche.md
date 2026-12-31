@@ -100,3 +100,23 @@
 - cche-098: Direct UV uricase assay measuring decrease in absorbance at 293 nm
 - cche-099: Tobacco smoke contamination falsely elevating plasma ammonia
 - cche-100: 2021 CKD-EPI creatinine eGFR equation without race coefficient
+- cche-101: Serum cystatin C as muscle-mass-independent GFR biomarker
+- cche-102: Berthelot phenol-hypochlorite indophenol blue urea reaction
+- cche-103: Fractional excretion of sodium (FENa) calculation
+- cche-104: Azotemia table chart correlating BUN:Cr 30:1 and FENa 0.4% to prerenal azotemia
+- cche-105: Intrinsic acute tubular necrosis (BUN:Cr 12:1, FENa >2%, isosthenuria)
+- cche-106: Tumor lysis syndrome (hyperuricemia, hyperkalemia, hyperphosphatemia, hypocalcemia)
+- cche-107: Lesch-Nyhan syndrome (HGPRT deficiency) hyperuricemia
+- cche-108: Ornithine transcarbamylase (OTC) deficiency hyperammonemia with urine orotic acid
+- cche-109: Phosphofructokinase-1 (PFK-1) as rate-limiting enzyme of glycolysis
+- cche-110: Hepatic glucose-6-phosphatase vs muscle lack for blood glucose release
+- cche-111: Cori cycle recycling muscle lactate to glucose via liver gluconeogenesis
+- cche-112: Pentose phosphate pathway generating NADPH and ribose-5-phosphate
+- cche-113: Anaerobic LDH reduction of pyruvate to regenerate NAD+
+- cche-114: Insulin GLUT4 translocation in skeletal muscle and adipose tissue
+- cche-115: Glucagon stimulation of hepatic glycogenolysis and gluconeogenesis
+- cche-116: Epinephrine rapid glycogenolysis and insulin suppression
+- cche-117: Cortisol induction of gluconeogenesis (PEPCK) and insulin resistance
+- cche-118: Growth hormone (somatotropin) insulin antagonism and lipolysis
+- cche-119: Hexokinase-G6PD resistance to reducing interferents vs glucose oxidase Trinder
+- cche-120: Sodium fluoride inhibition of enolase in gray-top tubes

@@ -97,3 +97,8 @@ def cche_097():
     vol, u_cr, p_cr, bsa = 1440.0, 120.0, 1.2, 1.73
     v_min = vol / 1440.0
     return (u_cr * v_min / p_cr) * (1.73 / bsa)
+
+
+def cche_103():
+    u_na, p_na, p_cr, u_cr = 12.0, 138.0, 1.8, 144.0
+    return (u_na * p_cr) / (p_na * u_cr) * 100.0
