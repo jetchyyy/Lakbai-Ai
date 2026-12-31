@@ -120,3 +120,23 @@
 - micp-118: Histoplasma capsulatum associated with bird/bat guano exposure
 - micp-119: Hepatitis A virus non-enveloped +ssRNA picornavirus, fecal-oral, no chronic state
 - micp-120: Dengue virus Aedes aegypti-borne +ssRNA flavivirus endemic in Philippines
+- micp-121: Cytomegalovirus (HHV-5) dsDNA herpesvirus with owl's-eye intranuclear inclusions
+- micp-122: Rotavirus (Reoviridae) naked segmented dsRNA virus causing infant gastroenteritis
+- micp-123: Rabies virus (Rhabdoviridae) bullet-shaped -ssRNA virus with Negri bodies
+- micp-124: Flocked nylon/Dacron swab in VTM for respiratory virus RT-PCR/culture
+- micp-125: Viral transport medium held at 2-8C for up to 48 h (avoid -20C)
+- micp-126: EDTA or PPT plasma tube preferred for HIV/HCV viral load PCR (avoid heparin)
+- micp-127: RSV thermolability requires wet ice (4C) transport without -20C freezing
+- micp-128: Unroof fresh vesicle and swab cellular base for HSV culture/PCR
+- micp-129: Enterovirus RNA survives -20C in CSF; bacterial Amies medium risks influenza culture contamination
+- micp-130: Dengue NS1/RT-PCR window (days 1-5) vs day 10 serology
+- micp-131: Shell vial centrifugation assay with fluorescent monoclonal antibody at 24-48 h
+- micp-132: Hemadsorption of guinea pig RBCs for influenza/parainfluenza in PMK cells
+- micp-133: RSV syncytia in HEp-2 vs HSV rapid ballooning/rounding CPE
+- micp-134: Standard viral culture trio (primary PMK, diploid MRC-5, continuous HEp-2/A549)
+- micp-135: Tzanck smear multinucleated giant keratinocytes for HSV/VZV
+- micp-136: Hepatitis B serologic window period table (HBsAg-, anti-HBs-, IgM anti-HBc+)
+- micp-137: Congenital CMV confirmed by urine culture/PCR within first 21 days of life
+- micp-138: PCR thermal cycle order (denaturation 94-95C, annealing 50-65C, extension 72C)
+- micp-139: Reverse transcriptase converts viral RNA to cDNA in RT-PCR
+- micp-140: Lower Ct value in qPCR corresponds to higher starting target nucleic acid
