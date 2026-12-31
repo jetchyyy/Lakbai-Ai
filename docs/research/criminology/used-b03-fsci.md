@@ -60,3 +60,23 @@
 - fsci-b03-058: count of a scarred loop taken from the opposite finger
 - fsci-b03-059: which pistol parts to mark
 - fsci-b03-060: proving an official record with an attested copy
+- fsci-b03-061: rust in bore makes disagreement inconclusive
+- fsci-b03-062: drawn imitation versus another writer's natural writing
+- fsci-b03-063: rare small letters often make subdivision unnecessary
+- fsci-b03-064: chart lacks the electrodermal channel
+- fsci-b03-065: dose determines toxicity
+- fsci-b03-066: breath stopping near the peak of inhalation
+- fsci-b03-067: showing required for expert opinion
+- fsci-b03-068: three permanent-scar file groupings
+- fsci-b03-069: print processing does not hinder firearm examination
+- fsci-b03-070: testing to verify a source's statement
+- fsci-b03-071: return to resting range after arousal
+- fsci-b03-072: Marquis purple for opiates
+- fsci-b03-073: indanedione for thermal paper
+- fsci-b03-074: band from flash above sync speed
+- fsci-b03-075: key passes over an arch thumb to the next loop
+- fsci-b03-076: focusing at hyperfocal to cover near and far
+- fsci-b03-077: left ring small letter position in the formula
+- fsci-b03-078: rare acts weaken confidence in deceptive calls
+- fsci-b03-079: public record removal only by court order
+- fsci-b03-080: bounce flash softens shadows
