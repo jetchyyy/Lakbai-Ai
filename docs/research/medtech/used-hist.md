@@ -1,0 +1,22 @@
+# Used ideas: HIST (Histopathologic Techniques, MT Laws & Ethics)
+
+- hist-001: Metaplasia definition vs dysplasia, hyperplasia, hypertrophy
+- hist-002: Endothelium as simple squamous lining of blood/lymph vessels
+- hist-003: Iatrogenic disease from broad-spectrum antibiotic superinfection
+- hist-004: Etiology (cause) vs pathogenesis (mechanism)
+- hist-005: Objective signs (splenomegaly, scleral icterus) vs subjective symptoms
+- hist-006: Exacerbation vs remission, prodrome, convalescence
+- hist-007: Karyolysis vs pyknosis and karyorrhexis
+- hist-008: Coagulative necrosis in ischemic renal infarction
+- hist-009: Virchow autopsy technique (organ-by-organ removal)
+- hist-010: Livor mortis vs algor mortis, rigor mortis, autolysis
+- hist-011: Autopsy assistant pre-incision verification of ID and consent
+- hist-012: Chain-of-custody documentation for medico-legal autopsy toxicology
+- hist-013: Fresh unfixed transport for frozen section and flow cytometry
+- hist-014: Glutaraldehyde for electron microscopy ultrastructure
+- hist-015: Non-aqueous/alcoholic fixation (Rossman's/absolute ethanol) for glycogen
+- hist-016: Bouin's picric acid fixative for testicular/GI biopsies
+- hist-017: Phosphate buffers in 10% NBF prevent acid hematin (formalin pigment)
+- hist-018: Slow formalin penetration in unsliced thick liver wedge causing central autolysis
+- hist-019: Mercuric chloride pigment removal with alcoholic iodine + sodium thiosulfate
+- hist-020: EDTA chelating decalcification preserves nuclear staining and IHC epitopes
