@@ -19,3 +19,8 @@
 - `fsci-b02-001`: Need to verify FBI whorl extension symbol for double-loop whorl on a non-index finger (`d` vs `x` vs `w`).
 - `fsci-b02-012`: Steel cabinet too large to move—verify whether fuming with superglue in place (portable tent) before powdering is standard over powder-first.
 - `fsci-b02-028`: Verify Rule on DNA Evidence Sec. 6 exact conditions for post-conviction DNA testing without prior court order.
+
+## FSCI Batch 4 (fsci-b02-051 to fsci-b02-100)
+- `fsci-b02-053`: Verify FBI Science of Fingerprints rule when both index fingers are amputated (whorls with meeting tracings).
+- `fsci-b02-057`: Verify FBI Science of Fingerprints filing rule for persons aged 75+ (Presumptive Dead file vs Deceased file).
+- `fsci-b02-087`: Verify Army guide rule on which film should not be used for crime scenes (color reversal / slide film).
