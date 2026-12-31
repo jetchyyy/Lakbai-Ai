@@ -100,3 +100,23 @@
 - micp-098: Xpert MTB/RIF rpoB gene mutation predicts rifampin resistance
 - micp-099: Mycoplasma pneumoniae lacks peptidoglycan cell wall (Gram-invisible, beta-lactam resistant)
 - micp-100: Dark-field microscopy for motile Treponema pallidum from primary chancre
+- micp-101: Fletcher/EMJH semisolid medium with rabbit serum for Leptospira interrogans
+- micp-102: Chlamydia trachomatis biphasic cycle (infectious EB and replicating RB)
+- micp-103: Rickettsia obligate intracellular arthropod-borne pathogens
+- micp-104: Lugol's iodine stains glycogen in Chlamydia trachomatis inclusions only
+- micp-105: Ureaplasma urealyticum urease-positive dark-brown colonies on A7/A8 agar
+- micp-106: Blood/CSF collected in week 1 leptospiremic phase vs urine in week 2+
+- micp-107: Barbour-Stoenner-Kelly (BSK) medium for Borrelia burgdorferi
+- micp-108: Borrelia recurrentis visible extracellularly on Wright-Giemsa blood smear
+- micp-109: Dry sterile container at room temperature for skin/nail dermatophyte culture
+- micp-110: Plucked proximal hairs required for tinea capitis culture (intrafollicular invasion)
+- micp-111: Refrigerate sputum at 4C if fungal culture delayed >2 h (never NALC-NaOH)
+- micp-112: Cycloheximide inhibits Cryptococcus neoformans and Aspergillus in sterile-site cultures
+- micp-113: Lysis-centrifugation (Isolator) system for intracellular Histoplasma/Talaromyces
+- micp-114: Candida albicans germ-tube positivity in serum and chlamydoconidia on cornmeal agar
+- micp-115: Cryptococcus neoformans India ink halo, urease+, phenoloxidase+ on birdseed agar
+- micp-116: Talaromyces marneffei (Penicillium marneffei) red pigment at 25C and fission yeast at 37C
+- micp-117: Sporothrix schenckii traumatic inoculation lymphocutaneous sporotrichosis
+- micp-118: Histoplasma capsulatum associated with bird/bat guano exposure
+- micp-119: Hepatitis A virus non-enveloped +ssRNA picornavirus, fecal-oral, no chronic state
+- micp-120: Dengue virus Aedes aegypti-borne +ssRNA flavivirus endemic in Philippines
