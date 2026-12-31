@@ -36,7 +36,7 @@
 - lead-b02-034: crab mentality
 - lead-b02-035: concurrent control
 - lead-b02-036: PCG Auxiliary
-- lead-b02-037: body-worn camera failure in search warrant makes evidence inadmissible
+- lead-b02-037: opening private mail without court order violates privacy, excluded
 - lead-b02-038: AFP member campaigning: partisan politics except voting
 - lead-b02-039: NAPOLCOM approves or modifies PNP plans
 - lead-b02-040: transactional leadership: contingent reward
@@ -46,17 +46,17 @@
 - lead-b02-044: Interpol black notice: unidentified bodies
 - lead-b02-045: management process is continuous cycle
 - lead-b02-046: amor propio: officer retaliates for criticism
-- lead-b02-047: multicultural policing: consult community leaders to plan respectful enforcement
+- lead-b02-047: build trust after mistreatment complaint: transparent investigation
 - lead-b02-048: status quo bias
 - lead-b02-049: PCG attached to DND in war
 - lead-b02-050: feedback control
 - lead-b02-051: extradition request procedure: diplomatic channel to DFA then DOJ
 - lead-b02-052: family duty to care for elderly; State may also
 - lead-b02-053: geographic profiling buffer zone
-- lead-b02-054: delegation: what stays with the chief
+- lead-b02-054: prioritize urgent and important tasks
 - lead-b02-055: standing plans save effort in repeated situations
 - lead-b02-056: McClelland need for affiliation
-- lead-b02-057: procedure definition
+- lead-b02-057: forecasting element of planning
 - lead-b02-058: half-mast for governor three days
 - lead-b02-059: BP 880: no action within two working days means granted
 - lead-b02-060: problem-oriented model case
@@ -65,7 +65,7 @@
 - lead-b02-063: impersonality of bureaucracy
 - lead-b02-064: marauder vs commuter
 - lead-b02-065: IAS investigates serious injury of suspect in custody on its own
-- lead-b02-066: project definition single-use
+- lead-b02-066: Gantt chart shows schedule
 - lead-b02-067: program vs project
 - lead-b02-068: second generation CPTED community culture
 - lead-b02-069: renounce nuclear weapons: evaluate proposal
