@@ -95,3 +95,18 @@
 - claj-093 mutilation vs serious physical injuries
 - claj-094 illegal discharge (shooting at another) vs attempted homicide
 - claj-095 rape: gender-neutral
+- claj-096 theft: failure to deliver found property
+- claj-097 robbery vs theft: intimidation
+- claj-098 qualified theft: domestic servant
+- claj-099 usurpation of real property
+- claj-100 malicious mischief
+- claj-101 highway robbery under PD 532
+- claj-102 robbery with force: opening not intended for entrance
+- claj-103 false keys: stolen genuine key
+- claj-104 estafa: misappropriating goods received on commission
+- claj-105 theft vs estafa: employee material possession
+- claj-106 kidnapping and serious illegal detention: female victim
+- claj-107 slight illegal detention: release within three days
+- claj-108 unlawful arrest by private person
+- claj-109 grave threats vs light threats
+- claj-110 light coercion: seizing debtor's thing
