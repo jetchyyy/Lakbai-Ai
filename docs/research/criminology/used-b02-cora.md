@@ -20,3 +20,23 @@
 - cora-b02-018: community service only once
 - cora-b02-019: viewing remains beyond 30 km
 - cora-b02-020: custodial death reported to independent authority
+- cora-b02-021: no loyalty allowance for ordinary escape
+- cora-b02-022: 30 days make a month in GCTA computation
+- cora-b02-023: life imprisonment: no parole
+- cora-b02-024: certificate of final release, early
+- cora-b02-025: illiterate PDL attend adult education
+- cora-b02-026: pre-morning meeting
+- cora-b02-027: probation officer's oaths and police powers
+- cora-b02-028: spurious subpoena: return PDL
+- cora-b02-029: pardon must be pleaded and proved
+- cora-b02-030: death after final judgment: fine remains
+- cora-b02-031: DAYTOP trainers
+- cora-b02-032: refusal of convict rules still earns four fifths
+- cora-b02-033: overnight: turn over to nearest jail by court order
+- cora-b02-034: officer may not proselytize
+- cora-b02-035: who appoints a BuCor officer
+- cora-b02-036: GCTA suspension needs Director General approval
+- cora-b02-037: Mandela normalization rule
+- cora-b02-038: violation hearing not bound by technical evidence rules
+- cora-b02-039: Board may recommend below minimum
+- cora-b02-040: director-ordered restraint: alert health staff, report
