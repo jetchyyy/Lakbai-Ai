@@ -90,3 +90,19 @@
 - lead-088: CPTED image maintenance
 - lead-089: second generation CPTED social cohesion
 - lead-090: GIS overlay layers
+- lead-091: nationalism vs blind loyalty
+- lead-092: national motto
+- lead-093: coat of arms vs great seal
+- lead-094: national language vs official
+- lead-095: unity in diversity culture
+- lead-096: Flag Days display
+- lead-097: analyze: flag respect vs free use commercial
+- lead-098: analyze patriotism vs ethnocentrism
+- lead-099: analyze values: integrity over pakikisama
+- lead-100: analyze bayanihan vs vigilantism
+- lead-101: analyze symbol change referendum
+- lead-102: flag permanently hoisted site
+- lead-103: flag proportion
+- lead-104: raising and lowering times
+- lead-105: flag ceremony schedule
+- lead-106: salute by civilians anthem
