@@ -60,3 +60,23 @@
 - cora-b03-058: TESDA course is category 2 study
 - cora-b03-059: savings withdrawal for family needs with Superintendent approval
 - cora-b03-060: GCTA computation across year 10 to 11: 660 days
+- cora-b03-061: manual-service detail excludes PDL over fifty
+- cora-b03-062: suspected torture reported even without complaint (Mandela 71)
+- cora-b03-063: year-4 GCTA plus six study months: 366 days
+- cora-b03-064: ICCPR aim of penitentiary system: reformation and social rehabilitation
+- cora-b03-065: one unrelated prior conviction does not bar full detention credit
+- cora-b03-066: pecuniary aid for PDL injured stopping a riot
+- cora-b03-067: MSEC observers: PPA, prosecution service, civil society
+- cora-b03-068: city jail with 1,000 inmates: warden needs district warden rank
+- cora-b03-069: involuntary servitude exception for convicted persons
+- cora-b03-070: changing required job without PPO approval violates condition
+- cora-b03-071: foreign PDL release papers to Immigration
+- cora-b03-072: parole factors include employment and residence
+- cora-b03-073: unable to report: inform supervisor two hours before
+- cora-b03-074: motivational interviewing resolves ambivalence
+- cora-b03-075: no prisoner leaves penitentiary 60 days before, 30 after election
+- cora-b03-076: superintendent raises alert after earthquake and reports
+- cora-b03-077: dissent on parole must be written into the record
+- cora-b03-078: clearances attached to Summary Report for final release
+- cora-b03-079: major disturbance: Superintendent takes control, runs standing plan
+- cora-b03-080: medicine brought in: health professional decides
