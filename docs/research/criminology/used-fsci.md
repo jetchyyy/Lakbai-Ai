@@ -100,3 +100,35 @@
 - fsci-098: wording a presumptive-only result
 - fsci-099: disposal of used needle
 - fsci-100: universal precautions
+- fsci-101: holographic will definition
+- fsci-102: known writings term
+- fsci-103: device for indented writing
+- fsci-104: where watermarks are seen
+- fsci-105: public vs private document after notarization
+- fsci-106: meaning of questioned document
+- fsci-107: collected standards advantage
+- fsci-108: non-destructive ink finding
+- fsci-109: why original over photocopy
+- fsci-110: handling charred paper
+- fsci-111: tremor and blunt strokes indicating simulation
+- fsci-112: traced forgery identical overlap
+- fsci-113: natural variation is not forgery
+- fsci-114: request writing procedure
+- fsci-115: number of signature repetitions
+- fsci-116: like with like comparison
+- fsci-117: disguise indicators in request writing
+- fsci-118: indented writing no pencil shading
+- fsci-119: examining altered date with infrared
+- fsci-120: typewriter linked by defects
+- fsci-121: photocopy linked by trash marks
+- fsci-122: whether expert is indispensable
+- fsci-123: familiar witness proving handwriting
+- fsci-124: explaining alteration in offered document
+- fsci-125: handling to keep both exams
+- fsci-126: marking a document inconspicuously
+- fsci-127: distinguishing tracing from simulation
+- fsci-128: poor line quality with genuine causes
+- fsci-129: polymer note windows versus paper features
+- fsci-130: watermark and security fiber test on paper note
+- fsci-131: optically variable features on tilt
+- fsci-132: what to do with counterfeit
