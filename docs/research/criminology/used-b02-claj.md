@@ -40,3 +40,23 @@
 - claj-b02-038: objection must state grounds
 - claj-b02-039: no intention to commit so grave a wrong
 - claj-b02-040: conspiracy to commit arson is punishable
+- claj-b02-041: indiscriminate firing by off-duty police: one degree higher
+- claj-b02-042: pre-trial matters include plea bargaining and stipulation
+- claj-b02-043: lupon: adjoining barangays in different cities may agree
+- claj-b02-044: order of secondary evidence
+- claj-b02-045: habeas corpus where rightful custody of a child is withheld
+- claj-b02-046: marital privilege survives marriage; spousal disqualification ends
+- claj-b02-047: judicial affidavit takes place of direct testimony
+- claj-b02-048: classification must apply equally to all members of the class
+- claj-b02-049: RTC appellate jurisdiction over first-level courts
+- claj-b02-050: incomplete self-defense with majority of requisites: privileged mitigation
+- claj-b02-051: light felony: accessories not liable
+- claj-b02-052: robbery with homicide
+- claj-b02-053: concubinage mode: sexual intercourse under scandalous circumstances
+- claj-b02-054: former testimony requisites: same parties, opportunity to cross-examine
+- claj-b02-055: seduction requires minor: adult of 19 none
+- claj-b02-056: ATA detention: extension by 10 days
+- claj-b02-057: lupon proceedings: parties appear without counsel
+- claj-b02-058: robbery by pretended public authority
+- claj-b02-059: kidnapping for ransom regardless of short detention
+- claj-b02-060: unjust vexation
