@@ -228,3 +228,10 @@
 - claj-226 KP: filing suspends prescription not beyond 60 days
 - claj-227 inquest only for lawful warrantless arrest; otherwise release / regular PI
 - claj-228 judge's options: dismiss or issue warrant within 10 days
+- claj-229 presence waivable except identification
+- claj-230 trial in absentia requisites
+- claj-231 silence not prejudicial
+- claj-232 compulsory process
+- claj-233 cross-examination right of confrontation
+- claj-234 testify subject to cross-examination; choosing to testify
+- claj-235 informed of charge: cannot convict of unalleged qualifying
