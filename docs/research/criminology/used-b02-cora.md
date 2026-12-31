@@ -80,3 +80,23 @@
 - cora-b02-078: untried not required to work
 - cora-b02-079: Infraction Report
 - cora-b02-080: violator of conditional pardon: no parole
+- cora-b02-081: gambling is a serious violation
+- cora-b02-082: failed reassessment: no study allowance
+- cora-b02-083: savings versus release assistance
+- cora-b02-084: implicated guards out of the inquiry
+- cora-b02-085: second light violation takes less serious penalty
+- cora-b02-086: mental health first in classification
+- cora-b02-087: no PDL in disciplinary capacity
+- cora-b02-088: manuscript not circulated inside
+- cora-b02-089: imprisonment must not aggravate suffering
+- cora-b02-090: therapeutic community under behavior modification
+- cora-b02-091: no justification for torture
+- cora-b02-092: release needs committee evaluation and approval
+- cora-b02-093: 48 hours to surrender for loyalty allowance
+- cora-b02-094: possible maximum reached counting GCTA: release
+- cora-b02-095: who lowers the alert level
+- cora-b02-096: prescription of penalty starts at evasion
+- cora-b02-097: one hour open air exercise
+- cora-b02-098: male staff in women's section accompanied
+- cora-b02-099: escort ratio computation
+- cora-b02-100: definite sentence: no parole
