@@ -32,7 +32,7 @@
 - crim-b01-030: debriefing defined
 - crim-b01-031: court-referred mediation for premature suit
 - crim-b01-032: distressed victim during research interview
-- crim-b01-033: territorial reinforcement versus access control
+- crim-b01-033: target hardening versus natural access control
 - crim-b01-034: working child trust fund at 200,000
 - crim-b01-035: CICL probation any time
 - crim-b01-036: WPP breach of MOA ends protection
@@ -48,7 +48,7 @@
 - crim-b01-046: state compensation for victims
 - crim-b01-047: suspended criminologist still signing own reports
 - crim-b01-048: Bahay Pag-asa defined
-- crim-b01-049: enforcing a settlement after six months
+- crim-b01-049: provisional remedies bypass barangay conciliation
 - crim-b01-050: first sign of violence at permitted rally
 - crim-b01-051: building specific questions from a general problem
 - crim-b01-052: reusing recordings for a new study
@@ -92,7 +92,7 @@
 - crim-b01-090: crime rate per 100,000
 - crim-b01-091: diversion for victimless offense
 - crim-b01-092: child and parents refuse diversion
-- crim-b01-093: dangerous intoxication in custody
+- crim-b01-093: psychological first aid without forcing talk
 - crim-b01-094: court-level diversion before arraignment
 - crim-b01-095: benefactor asks to soften findings
 - crim-b01-096: pilot test internal consistency
