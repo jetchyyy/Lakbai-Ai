@@ -80,3 +80,23 @@
 - hist-b01-078: Urine cytology preservation with 1:1 50% ethanol or 2-8 C refrigeration
 - hist-b01-079: Alcoholometer/hydrometer check of final absolute ethanol station in automated processor
 - hist-b01-080: Negative predictive value (NPV) probability that a negative test rules out disease
+- hist-b01-081: Holding Pap spray fixative 25-30 cm away to avoid cell blow-away and cold distortion
+- hist-b01-082: RA 9165 Sec. 21 24-hour submission of seized dangerous drugs to PDEA Forensic Lab
+- hist-b01-083: RA 5527 Sec. 2(a),(d) registered MLT allowed to assist in histopathologic/cytotechnology
+- hist-b01-084: Liquefactive necrosis in ischemic cerebral infarction
+- hist-b01-085: Apoptosis (cell shrinkage, chromatin condensation, intact membrane, no acute inflammation)
+- hist-b01-086: Surface decalcification of paraffin block with unexpected dystrophic calcification
+- hist-b01-087: LBC RBC lysis and mucus dispersion yielding uniform clean monolayer
+- hist-b01-088: Thin 2-3 um renal biopsy sections for glomerular basement membrane resolution
+- hist-b01-089: RA 5527 Sec. 19 failing 60% of subjects by relative weight (three 20% subjects)
+- hist-b01-090: Verhoeff-van Gieson (VVG) colors (elastic black, collagen red, muscle yellow)
+- hist-b01-091: Remounting in xylene to fix 'corn-flaking' air bubbles from dried xylene
+- hist-b01-092: PD 1534 Sec. 3 repealing RA 5527 Sec. 11(g),(i) on lab staff adequacy/classification
+- hist-b01-093: Rigor mortis from postmortem ATP depletion preventing actin-myosin detachment
+- hist-b01-094: Pairing air-dried Diff-Quik (cytoplasm/stroma) with wet-fixed Pap (nuclei) in FNA
+- hist-b01-095: Warming closed processor retort (40-45 C) to accelerate reagent diffusion
+- hist-b01-096: Management function of planning (forecasting supplies, TAT targets, contingencies)
+- hist-b01-097: DOH AO 2021-0037 3-year DOH-HFSRB registration for research/teaching-only labs
+- hist-b01-098: Cytology daily workload cap (<=100 slides/24h) preventing visual-fatigue false negatives
+- hist-b01-099: Transitional epithelium (urothelium) with umbrella cells lining urinary tract
+- hist-b01-100: Pathognomonic finding specifically identifying a particular disease
