@@ -1,0 +1,22 @@
+# Used ideas: BBSR Mock Board 1 (`b01-bbsr`)
+
+- bbsr-b01-001: Paroxysmal cold hemoglobinuria (Donath-Landsteiner biphasic IgG anti-P binding at 4C, lysing at 37C)
+- bbsr-b01-002: CDC HIV algorithm HIV-2 antibody differentiation confirmation (do not use HIV-1 RNA NAT)
+- bbsr-b01-003: Cytokine redundancy (multiple cytokines exerting overlapping effects via shared receptor chains)
+- bbsr-b01-004: CA 15-3 (MUC1) for monitoring metastatic breast cancer therapy/recurrence, not screening
+- bbsr-b01-005: Drug-induced immune complex (innocent bystander) mechanism depositing C3d on DAT
+- bbsr-b01-006: Blood bank QA RBC wastage/outdate rate reduced by FIFO rotation and 30-minute return rule
+- bbsr-b01-007: Serum amyloid A (SAA) acute-phase apolipoprotein precursor of secondary AA amyloidosis
+- bbsr-b01-008: ABO incompatibility partial protection against RhD alloimmunization via rapid fetal RBC clearance
+- bbsr-b01-009: ELISPOT assay for single-cell enumeration of IFN-gamma-secreting T cells
+- bbsr-b01-010: SYBR Green real-time PCR melt-curve analysis distinguishing specific amplicon Tm from primer-dimers
+- bbsr-b01-011: Single-donor apheresis platelets reducing donor exposure and HLA alloimmunization vs pooled
+- bbsr-b01-012: DOH HCWM4 (2020) liquid chemical waste into brown-lined container, never down the drain
+- bbsr-b01-013: Cryoprecipitate-reduced (cryo-poor) plasma indication for plasma exchange in TTP
+- bbsr-b01-014: BloodBankGrid — Major tube crossmatch (Donor 2 compatible + 2+ CC; Donor 1 invalid 0 CC)
+- bbsr-b01-015: Drug-induced lupus serology (anti-histone+, negative anti-dsDNA, normal C3/C4)
+- bbsr-b01-016: BloodBankGrid — Missing reverse ABO isoagglutinins in CLL hypogammaglobulinemia (RT/4C incubation)
+- bbsr-b01-017: Polyspecific AHG screening for both IgG and C3d in DAT before monospecific testing
+- bbsr-b01-018: Brucella 2-mercaptoethanol (2-ME) agglutination titer drop indicating acute IgM infection
+- bbsr-b01-019: SPEP acute-phase inflammatory pattern (low albumin/transferrin, high alpha-1/alpha-2, no M-spike)
+- bbsr-b01-020: BloodBankGrid — Wharton's jelly cord blood contamination (2+ all forward + Rh control, DAT 0; wash 3-4x)
