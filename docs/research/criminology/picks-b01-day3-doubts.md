@@ -14,3 +14,9 @@
 - `crim-b01-064`: Chose "Reprimand, suspension of up to two years, or both"; need to verify 2024 Code of Ethics penalty provision.
 - `crim-b01-086`: Chose "Processing, debriefing and sworn statements at a neutral, secured place"; need to verify 2010 PNP POP post-incident hostage procedure.
 - `crim-b01-094`: Chose "Before arraignment"; need to verify exact RA 9344 / AM 02-1-18-SC timing for court diversion.
+
+## CORA Batch 3 (001-050)
+- `cora-b01-004`: Chose "The usual stay is 5 to 15 days, so 20 days already exceeds it"; need to verify BJMP Manual classification unit stay.
+- `cora-b01-018`: Chose "Maximum security" for a recidivist; need to verify BuCor Manual 2024 security classification.
+- `cora-b01-031`: Chose "The PPA Administrator, confirmed by the Board"; need to verify BPP rules on parolee travel abroad.
+- `cora-b01-037`: Chose "1998" for BJMP TCMP introduction with DAYTOP; need to verify exact year.
