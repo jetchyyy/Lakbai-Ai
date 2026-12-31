@@ -1032,3 +1032,4 @@ URLs: RA and PD at https://lawphil.net/statutes/... (pattern above); EO 292 http
 - **B3-EV-24** [C] Official records of public documents are proved by official publication or a copy attested by the legal custodian or deputy. Rule 132, Sec. 24.
 - **B3-EV-52** [C] Expert opinion may be received from a witness shown to possess the needed knowledge, skill, experience, training or education. Rule 130, Sec. 52.
 - **B3-EV-26** [C] A public record with admissible official copy is not removed from its office except on court order when inspection is essential. Rule 132, Sec. 26.
+- **B3-EV-28** [C] A custodian's certified statement that diligent search found no record is admissible to show the office has no such record. Rule 132, Sec. 28.

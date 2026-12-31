@@ -80,3 +80,23 @@
 - fsci-b03-078: rare acts weaken confidence in deceptive calls
 - fsci-b03-079: public record removal only by court order
 - fsci-b03-080: bounce flash softens shadows
+- fsci-b03-081: cause of red-eye
+- fsci-b03-082: publicized detail spoils a concealed information test
+- fsci-b03-083: line by line readout bends fast objects
+- fsci-b03-084: duplicate serial numbers mean at least one fake
+- fsci-b03-085: fewer samples when questioned entries repeat
+- fsci-b03-086: ring flash for close-up even light
+- fsci-b03-087: engine off for long-lens vehicle photography
+- fsci-b03-088: marking a magazine and submitting it with the gun
+- fsci-b03-089: certificate of no record
+- fsci-b03-090: safety data sheet for hazards
+- fsci-b03-091: Teichmann crystals mean blood, not species
+- fsci-b03-092: who opines on wound versus clothing residue
+- fsci-b03-093: red plus green light gives yellow
+- fsci-b03-094: clean wrap keeps foreign matter out
+- fsci-b03-095: instructed lie comparison question
+- fsci-b03-096: using wrist flexion with rigor to print fingers
+- fsci-b03-097: photograph before rehydrating dried fingers
+- fsci-b03-098: marking antique firearms with care
+- fsci-b03-099: mutilated print file for suspected intentional damage
+- fsci-b03-100: wait for a temporary injury to heal before printing
