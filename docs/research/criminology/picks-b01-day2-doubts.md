@@ -12,3 +12,7 @@
 - `cdin-b01-055`: Chose "They are inadmissible for the offense named in the warrant" under A.M. No. 21-06-08-SC; verify exact scope of inadmissibility.
 - `cdin-b01-087`: Chose "Dealing in second-hand parts from a carnapped vehicle"; verify exact provision in RA 10883 vs Anti-Fencing Law.
 - `cdin-b01-095`: Chose "Qualified theft" (cashier has only material possession, not juridical possession); verify against estafa.
+
+## Batch 3: fsci-b01-001 to fsci-b01-050
+- `fsci-b01-029`: Chose "It is suspect, since that patch belongs to the 500 and 1000 notes" (NGC paper series OVP); verify BSP NGC features.
+- `fsci-b01-031`: Chose "The note is suspect, since a genuine 1000 has a windowed, color-shifting thread"; verify BSP NGC 1000-peso paper note features.
