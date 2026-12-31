@@ -1,0 +1,22 @@
+# Used ideas: CCHE (Clinical Chemistry)
+
+- cche-001: Fasting lipid/glucose 12-hour prep with plain water allowed
+- cche-002: 24-hour urine VMA/metanephrine collection start/end voiding and dietary prep
+- cche-003: CLSI GP41 order of draw (SST, sodium heparin, K-EDTA, NaF/K-oxalate)
+- cche-004: Prolonged tourniquet stasis + fist clenching falsely elevating K+ and total Ca
+- cche-005: Light exposure causing photo-oxidation and falsely decreased neonatal bilirubin
+- cche-006: Unseparated red-top glucose glycolysis rate (~5-7% per hour at room temp)
+- cche-007: Plasma ammonia ice-water transport and prompt refrigerated centrifugation
+- cche-008: Centrifuge RCF calculation from radius (14 cm) and 3,000 rpm
+- cche-009: Monochromator role in single-beam spectrophotometer
+- cche-010: Hollow-cathode lamp resonance emission in AAS
+- cche-011: Valinomycin membrane selectivity for potassium ISE
+- cche-012: Nephelometry (angled scatter) vs turbidimetry (transmitted light)
+- cche-013: Mass analyzer (m/z separation) in LC-MS/MS
+- cche-014: Holmium oxide / didymium glass filter for wavelength accuracy
+- cche-015: Beer-Lambert calibration plot linearity limit (4.5 g/dL albumin)
+- cche-016: Troubleshooting low ISE potassium slope (protein fouling/bubbles/reference)
+- cche-017: Stray light verification using sharp-cutoff solution (NaI at 220 nm)
+- cche-018: Gravimetric pipette calibration with density correction factor
+- cche-019: Automated analyzer cuvette-check (cell-blank) purpose
+- cche-020: Post-lamp-replacement optical check, recalibration, and QC verification
