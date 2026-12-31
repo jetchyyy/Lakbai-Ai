@@ -132,3 +132,19 @@ def cche_170():
 def cche_183():
     da_min, v_tot, v_samp, eps, b = 0.045, 1.10, 0.10, 6.22, 1.0
     return (da_min * v_tot * 1000.0) / (eps * b * v_samp)
+
+
+def cche_232():
+    c0, t, t_half = 8.0, 9.0, 3.0
+    return c0 * (0.5 ** (t / t_half))
+
+
+def cche_236():
+    from math import log10
+    hco3, pco2 = 24.0, 40.0
+    return 6.10 + log10(hco3 / (0.03 * pco2))
+
+
+def cche_237():
+    hco3 = 14.0
+    return 1.5 * hco3 + 8.0

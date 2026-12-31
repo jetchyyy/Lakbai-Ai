@@ -220,3 +220,23 @@
 - cche-218: Humoral hypercalcemia of malignancy via PTHrP (suppressed intact PTH)
 - cche-219: Benzoylecgonine as urinary cocaine metabolite
 - cche-220: Lipophilic adipose storage prolonging urinary THC-COOH detection
+- cche-221: 6-monoacetylmorphine (6-MAM) specificity for heroin vs morphine/codeine
+- cche-222: RA 9165 Secs. 36/38 mandatory confirmatory test (GC-MS/LC-MS/MS) for court validity
+- cche-223: Urine drug screen dilute specimen criteria (creatinine <20 mg/dL, SG <1.003)
+- cche-224: Non-alcoholic antiseptic for blood ethanol collection (ADH assay)
+- cche-225: Carbon monoxide high Hb affinity (200-250x) and left-shifted O2 curve
+- cche-226: Lead inhibition of ALAD and ferrochelatase (elevated ZPP and ALA)
+- cche-227: Acetaminophen toxic CYP2E1 metabolite NAPQI depleting hepatic glutathione
+- cche-228: Multi-wavelength co-oximetry required for COHb vs pulse oximetry
+- cche-229: Trace-element-free whole blood EDTA/heparin tube for GFAAS/ICP-MS lead
+- cche-230: Trough TDM specimen timing immediately before next dose
+- cche-231: 4 to 5 elimination half-lives to reach steady state under first-order kinetics
+- cche-232: First-order gentamicin concentration decay after 3 half-lives (9 h)
+- cche-233: Free phenytoin monitoring in hypoalbuminemia (increased active free fraction)
+- cche-234: ABG air bubble raising pO2/pH and lowering pCO2
+- cche-235: Clark amperometric/polarographic O2 electrode principle
+- cche-236: Henderson-Hasselbalch arterial pH calculation from HCO3- and pCO2
+- cche-237: Winter's formula expected pCO2 in metabolic acidosis
+- cche-238: Partially compensated respiratory acidosis in COPD (pH 7.31, pCO2 60, HCO3- 30)
+- cche-239: ABG/electrolyte table chart (mixed HAGMA + respiratory alkalosis in salicylate toxicity)
+- cche-240: Partially compensated metabolic alkalosis from nasogastric suctioning
