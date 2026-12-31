@@ -180,3 +180,23 @@
 - micp-178: Microscopy figure of Trichuris trichiura barrel-shaped egg with bipolar plugs
 - micp-179: Strongyloides stercoralis L1 (short buccal cavity, prominent genital primordium) vs hookworm
 - micp-180: Four-specimen microscopy figure identifying fertilized Ascaris lumbricoides egg
+- micp-181: Wuchereria bancrofti sheathed microfilaria with pointed tail and no terminal nuclei
+- micp-182: Necator americanus semilunar cutting plates vs Ancylostoma duodenale ventral teeth
+- micp-183: Capillaria philippinensis peanut-shaped striated egg with flattened bipolar plugs
+- micp-184: Strongyloides stercoralis L1 (short buccal cavity) and L3 (notched tail) vs hookworm
+- micp-185: Unfertilized Ascaris lumbricoides egg (elongated, disorganized granules) vs hookworm
+- micp-186: Palawan Wuchereria bancrofti vs Brugia malayi (2 terminal tail nuclei, kinked)
+- micp-187: Delayed stool examination (>24 h) causes hookworm eggs to hatch into L1 larvae
+- micp-188: Enterobius vermicularis D-shaped egg on tape swab vs Ascaris adult
+- micp-189: Oncomelania hupensis quadrasi snail intermediate host of Schistosoma japonicum
+- micp-190: Encysted metacercaria in freshwater crab infective stage of Paragonimus westermani
+- micp-191: Microscopy figure of Schistosoma japonicum egg with small lateral knob
+- micp-192: Paragonimus westermani golden-brown operculated egg in rusty-brown sputum
+- micp-193: Three-specimen schistosome egg microscopy identifying S. haematobium
+- micp-194: Clonorchis/Opisthorchis/heterophyid small operculated eggs indistinguishable by microscopy
+- micp-195: Fasciola hepatica cephalic cone/branched ceca vs Fasciolopsis buski
+- micp-196: Taenia solium neurocysticercosis acquired by ingesting T. solium eggs
+- micp-197: Hymenolepis nana direct life cycle without obligate intermediate host
+- micp-198: Taenia saginata gravid proglottid (>13, typically 15-20 lateral uterine branches)
+- micp-199: Three-specimen cestode egg microscopy identifying Taenia species
+- micp-200: Diphyllobothrium latum vitamin B12 deficiency, rosette uterus, operculated egg
