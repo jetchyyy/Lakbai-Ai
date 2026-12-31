@@ -6,10 +6,10 @@ import { isValidDlDate } from '../../lib/driversLicense';
 import { inputClass } from '../auth/styles';
 import { api, ApiError } from '../../lib/api';
 import { useSession } from '../../lib/auth';
-import { DEFAULT_DAILY_QUESTIONS, nextCriminologySittings, nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextPsychometricianSittings, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
+import { DEFAULT_DAILY_QUESTIONS, nextCriminologySittings, nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMedtechSittings, nextMonths, nextPharmacySittings, nextPsychometricianSittings, nextSittings, useProfile, type Profile, type ReviewerStatus } from '../../lib/profile';
 import { toApiProfile } from '../../lib/sync';
 import { useTrack } from '../../lib/tracks';
-import { isCriminologyTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack, isDrivingTrack } from '../../shared/sync-keys';
+import { isCriminologyTrack, isEngineeringTrack, isGovernmentTrack, isMedtechTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack, isDrivingTrack } from '../../shared/sync-keys';
 
 const label = 'block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5';
 
@@ -21,6 +21,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
   const nursing = isNursingTrack(track.id);
   const pharmacy = isPharmacyTrack(track.id);
   const psychology = isPsychologyTrack(track.id);
+  const medtech = isMedtechTrack(track.id);
   const criminology = isCriminologyTrack(track.id);
   const teaching = isTeachingTrack(track.id);
   const engineering = isEngineeringTrack(track.id);
@@ -52,6 +53,8 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
               ? nextPharmacySittings()
               : psychology
                 ? nextPsychometricianSittings()
+              : medtech
+                ? nextMedtechSittings()
               : criminology
                 ? nextCriminologySittings()
               : nursing
@@ -63,7 +66,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
       options.unshift({ value: profile.targetExam, label: profile.targetExam });
     }
     return options;
-  }, [track.id, teaching, government, engineering, pharmacy, psychology, criminology, nursing, profile?.targetExam]);
+  }, [track.id, teaching, government, engineering, pharmacy, psychology, medtech, criminology, nursing, profile?.targetExam]);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,7 +128,7 @@ export const EditProfileDialog: React.FC<{ onClose: () => void }> = ({ onClose }
         <div>
           <label htmlFor="ep-status" className={label}>Where you are</label>
           <select id="ep-status" className={inputClass} value={status} onChange={(e) => setStatus(e.target.value as ReviewerStatus)}>
-            {!driving && <option value="student">{nursing ? 'Nursing student' : pharmacy ? 'Pharmacy student' : psychology ? 'Psychology student' : criminology ? 'Criminology student' : teaching ? 'Education student' : engineering ? 'Engineering student' : government ? 'College student' : 'BSA student'}</option>}
+            {!driving && <option value="student">{nursing ? 'Nursing student' : pharmacy ? 'Pharmacy student' : psychology ? 'Psychology student' : medtech ? 'MedTech student' : criminology ? 'Criminology student' : teaching ? 'Education student' : engineering ? 'Engineering student' : government ? 'College student' : 'BSA student'}</option>}
             <option value="first-taker">First-time taker</option>
             <option value="retaker">Retaker</option>
             <option value="working">Working while reviewing</option>

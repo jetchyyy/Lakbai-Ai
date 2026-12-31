@@ -17,6 +17,7 @@ const TRACK_SUBJECTS: Record<TrackId, readonly SubjectCode[]> = {
   mech: ['IPPE', 'MEMA', 'MDSP'],
   phle: ['PCHEM', 'PCOG', 'PPRAC', 'PCOL', 'PCEUT', 'PQAQC'],
   pmle: ['DEVP', 'ABNP', 'IOPS', 'PSAS'],
+  mtle: ['CCHE', 'MICP', 'CMIC', 'HEMA', 'BBSR', 'HIST'],
   crim: ['CLAJ', 'LEAD', 'CDIN', 'FSCI', 'CRIM', 'CORA'],
   cse: ['VERB', 'NUMA', 'ANLY', 'CLER', 'GINF'],
   dl: ['DSGN', 'DRUL', 'DLAW', 'DSAF', 'DPRO'],

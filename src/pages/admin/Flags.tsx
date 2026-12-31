@@ -69,6 +69,11 @@ const FLAG_COPY: Record<string, FlagCopy> = {
     description:
       'When on, every user can pick Criminologist Licensure Exam in sign-up and Settings, and the public /criminology page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
   },
+  medtech_enabled: {
+    label: 'Medical Technology (MTLE) for everyone',
+    description:
+      'When on, every user can pick Medical Technologist Licensure Exam in sign-up and Settings, and the public /medtech page can switch from waitlist to sign-up. Leave off while testing with early-access users.',
+  },
   drivers_license_enabled: {
     label: "Driver's License (LTO exam) for everyone",
     description:
@@ -212,6 +217,8 @@ const Flags: React.FC = () => {
                           ? 'This opens the Psychometricians Licensure Exam (PmLE) track to every user in sign-up and Settings, and allows the public /psychometrician page to switch from waitlist to sign-up.'
                         : confirmOn?.key === 'criminology_enabled'
                           ? 'This opens the Criminologist Licensure Exam (CLE) track to every user in sign-up and Settings, and allows the public /criminology page to switch from waitlist to sign-up.'
+                        : confirmOn?.key === 'medtech_enabled'
+                          ? 'This opens the Medical Technologist Licensure Exam (MTLE) track to every user in sign-up and Settings, and allows the public /medtech page to switch from waitlist to sign-up.'
                         : confirmOn?.key === 'drivers_license_enabled'
                           ? "This opens the Driver's License (LTO exam) track to every user in sign-up and Settings, and allows the public /drivers-license page to switch from waitlist to sign-up."
                 : confirmCopy?.description}

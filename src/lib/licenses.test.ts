@@ -70,9 +70,10 @@ describe('nextSwitchDate and canSwitch', () => {
 
 describe('driving group', () => {
   it('lists Driver\'s License in its own Driving group, after Government', () => {
-    const groups = groupTracks([makeTrack('cpa', 'CPA'), makeTrack('cse', 'CSE'), makeTrack('crim', 'CLE'), makeTrack('dl', "Driver's License")]);
+    const groups = groupTracks([makeTrack('cpa', 'CPA'), makeTrack('mtle', 'MTLE'), makeTrack('cse', 'CSE'), makeTrack('crim', 'CLE'), makeTrack('dl', "Driver's License")]);
     expect(groups.map((g) => ({ id: g.id, label: g.label, ids: g.tracks.map((t) => t.id) }))).toEqual([
       { id: 'accounting', label: 'Accounting', ids: ['cpa'] },
+      { id: 'healthcare', label: 'Healthcare', ids: ['mtle'] },
       { id: 'government', label: 'Government', ids: ['cse'] },
       { id: 'public-safety', label: 'Public Safety', ids: ['crim'] },
       { id: 'driving', label: 'Driving', ids: ['dl'] },

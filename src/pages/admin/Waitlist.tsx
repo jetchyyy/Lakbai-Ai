@@ -16,6 +16,7 @@ const LABELS: Record<WaitlistLicense | 'cse', { tab: string; title: string }> = 
   phle: { tab: 'Pharmacy (PhLE)', title: 'Pharmacist Licensure Exam' },
   cse: { tab: 'Civil Service (CSE)', title: 'Civil Service Exam' },
   crim: { tab: 'Criminology (CLE)', title: 'Criminologist Licensure Exam' },
+  mtle: { tab: 'MedTech (MTLE)', title: 'Medical Technologist Licensure Exam' },
   dl: { tab: "Driver's License (LTO)", title: "Driver's License exam" },
   pmle: { tab: 'Psychometrician (PmLE)', title: 'Psychometricians Licensure Exam' },
 };

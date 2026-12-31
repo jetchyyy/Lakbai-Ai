@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
 import { hasMockBoards } from './mockNav';
-import { LET_MAJORS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
+import { LET_MAJORS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isMedtechTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -299,6 +299,38 @@ describe('crim (Criminologist Licensure Exam) track', () => {
   });
 });
 
+describe('mtle (Medical Technologist Licensure Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['cche', 'micp', 'cmic', 'hema', 'bbsr', 'hist'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the six subjects, scientific calculator, weights and pass rule', () => {
+    const t = ALL_TRACKS.mtle;
+    expect([t.name, t.short, t.issuer, t.calculator, t.splitsQuestionTypes]).toEqual([
+      'Medical Technologist Licensure Exam', 'MTLE', 'PRC Board of Medical Technology', 'scientific', false,
+    ]);
+    expect(t.mock).toMatchObject({
+      items: 100,
+      minutes: 120,
+      papers: { CCHE: 100, MICP: 100, CMIC: 100, HEMA: 100, BBSR: 100, HIST: 100 },
+      weights: { CCHE: 20, MICP: 20, CMIC: 10, HEMA: 20, BBSR: 20, HIST: 10 },
+      passing: 75,
+      minPaper: 50,
+    });
+    expect(isMedtechTrack('mtle')).toBe(true);
+    expect(isNonAccountingTrack('mtle')).toBe(true);
+    expect(isHealthcareTrack('mtle')).toBe(true);
+    expect(hasMockBoards('mtle')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('mtle');
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'mtle')).toBe(false);
+    expect(tracksFor({ nursing: true, psychometrician: true }).some((t) => t.id === 'mtle')).toBe(false);
+    expect(tracksFor({ nursing: false, medtech: true }).some((t) => t.id === 'mtle')).toBe(shipped);
+    expect(trackOf('mtle').id).toBe(shipped ? 'mtle' : 'cpa');
+  });
+});
+
 describe('criminology migration', () => {
   const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20270102000000_criminology_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
 
@@ -308,6 +340,24 @@ describe('criminology migration', () => {
     expect(sql).toContain("('criminology_enabled', false) on conflict");
     for (const f of ['pharmacy', 'civil_service', 'psychometrician', 'drivers_license', 'criminology']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
     for (const code of ['CLAJ', 'LEAD', 'CDIN', 'FSCI', 'CRIM', 'CORA']) expect(sql.split(`'${code}'`)).toHaveLength(3); // table check and sign-up trigger
+  });
+
+  it('keeps the free Driver\'s License moves', () => {
+    expect(sql).toContain("free_move := new.track = 'dl' or (old.track = 'dl' and old.track_before_dl is not null and new.track = old.track_before_dl)");
+    expect(sql).toContain('if not free_move then');
+    expect(sql).not.toMatch(/grant [^;]*track_before_dl/);
+  });
+});
+
+describe('medtech migration', () => {
+  const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20270103000000_medtech_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
+
+  it('adds mtle and keeps the earlier licenses and flags', () => {
+    for (const t of ['nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle', 'dl', 'crim', 'mtle']) expect(sql).toContain(`'${t}'`);
+    for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician', 'drivers-license', 'criminology', 'medtech']) expect(sql).toContain(`'${f}'`);
+    expect(sql).toContain("('medtech_enabled', false) on conflict");
+    for (const f of ['pharmacy', 'civil_service', 'psychometrician', 'drivers_license', 'criminology', 'medtech']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+    for (const code of ['CCHE', 'MICP', 'CMIC', 'HEMA', 'BBSR', 'HIST']) expect(sql.split(`'${code}'`)).toHaveLength(3);
   });
 
   it('keeps the free Driver\'s License moves', () => {

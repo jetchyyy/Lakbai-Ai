@@ -415,10 +415,76 @@ export interface ForensicFigure extends FigureBase {
     | { kind: 'polygraph'; channels: { trace: 'breathing' | 'skin' | 'cardio'; label: string }[]; questions: { label: string; reacts?: boolean }[] };
 }
 
+export type BloodBankCell = '0' | 'w+' | '1+' | '2+' | '3+' | '4+' | 'mf' | 'H' | 'NT' | '+';
+
+/** Blood bank reaction grid (ABO/Rh typing, antibody screen/panel, crossmatch). */
+export interface BloodBankGridFigure extends FigureBase {
+  type: 'bloodBankGrid';
+  title?: string;
+  /** Optional label for the row-name column (e.g. "Sample", "Cell"). */
+  rowHeader?: string;
+  /** Optional grouped column headers above `headers`; spans must sum to `headers.length`. */
+  groups?: { label: string; span: number }[];
+  headers: string[];
+  rows: { label: string; cells: BloodBankCell[] }[];
+}
+
+export type RbcShape =
+  | 'discocyte'
+  | 'spherocyte'
+  | 'target'
+  | 'sickle'
+  | 'schistocyte'
+  | 'elliptocyte'
+  | 'teardrop'
+  | 'burr'
+  | 'acanthocyte'
+  | 'stomatocyte';
+
+export type RbcInclusion = 'howell-jolly' | 'basophilic-stippling' | 'pappenheimer';
+
+export type UrineCastKind = 'hyaline' | 'rbc' | 'wbc' | 'granular' | 'waxy' | 'fatty';
+
+export type UrineCrystalKind =
+  | 'calcium-oxalate-dihydrate'
+  | 'uric-acid'
+  | 'triple-phosphate'
+  | 'cystine'
+  | 'tyrosine'
+  | 'leucine'
+  | 'cholesterol'
+  | 'ammonium-biurate';
+
+export type ParasiteEggKind =
+  | 'ascaris-fertilized'
+  | 'trichuris'
+  | 'enterobius'
+  | 'hookworm'
+  | 'schistosoma-japonicum'
+  | 'schistosoma-mansoni'
+  | 'schistosoma-haematobium'
+  | 'taenia'
+  | 'diphyllobothrium'
+  | 'hymenolepis-nana';
+
+export type MicroscopySpecimen =
+  | { kind: 'rbc'; shape: RbcShape; inclusion?: RbcInclusion; label: string }
+  | { kind: 'urineCast'; cast: UrineCastKind; label: string }
+  | { kind: 'urineCrystal'; crystal: UrineCrystalKind; label: string }
+  | { kind: 'parasiteEgg'; egg: ParasiteEggKind; label: string };
+
+/** High-contrast schematic microscopy panels (HEMA, CMIC, MICP). Labels are single capital letters; never the answer. */
+export interface MicroscopyFigure extends FigureBase {
+  type: 'microscopy';
+  /** 1 to 4 specimens labelled with single capital letters. */
+  specimens: MicroscopySpecimen[];
+}
+
 export type Figure =
   | BeamFigure | TrussFigure | FrameFigure | SectionFigure | ConnectionFigure
   | WallFigure | SoilFigure | HydraulicFigure | SurveyFigure | PlotFigure | PictureFigure
   | CircuitFigure | OneLineFigure | PhasorFigure | LadderFigure | LogicFigure | BlockFigure
   | CycleFigure | PlantFigure | MachineFigure | MechanismFigure | PrescriptionFigure
-  | ChartFigure | PatternFigure | RoadFigure | SignalFigure | ForensicFigure;
+  | ChartFigure | PatternFigure | RoadFigure | SignalFigure | ForensicFigure
+  | BloodBankGridFigure | MicroscopyFigure;
 export type FigureType = Figure['type'];
