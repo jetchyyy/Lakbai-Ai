@@ -160,3 +160,23 @@
 - claj-158 testimonial: witness narrates personal knowledge
 - claj-159 knife shown vs letter: same writing as object when offered for physical condition
 - claj-160 electronic printout accurate = original
+- claj-161 direct vs circumstantial
+- claj-162 corroborative vs cumulative
+- claj-163 cumulative: third eyewitness same facts
+- claj-164 positive vs negative testimony
+- claj-165 primary vs secondary
+- claj-166 admissibility = relevant and not excluded
+- claj-167 collateral matters
+- claj-168 judicial notice mandatory: laws of nature
+- claj-169 testimony confined to personal knowledge
+- claj-170 spousal disqualification exception: crime by one against other
+- claj-171 parental and filial privilege
+- claj-172 offer of compromise implied admission in criminal case
+- claj-173 similar acts: identity/plan
+- claj-174 dying declaration
+- claj-175 res gestae spontaneous shout
+- claj-176 admission vs confession
+- claj-177 admission by conspirator: need independent proof
+- claj-178 ordinary witness opinion: handwriting/identity
+- claj-179 exclusionary rule: private person search vs state agent - instead private secretly recorded phone call
+- claj-180 accused good moral character; prosecution rebuttal
