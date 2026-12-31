@@ -40,3 +40,23 @@
 - micp-b01-038: Francisella tularensis cysteine-requiring BSL-3 coccobacillus growing on BCYE
 - micp-b01-039: Suprapubic bladder aspirate plated with 0.01 mL calibrated loop for low-count sensitivity
 - micp-b01-040: Activated charcoal in BCYE and Regan-Lowe adsorbs toxic fatty acids and free radicals
+- micp-b01-041: DOH HCWM4 poorly segregated infectious slide in black bin never re-sorted, treated as infectious sharps
+- micp-b01-042: Microscopy figure of Taenia egg asking for T. solium proglottid 7-13 lateral uterine branches
+- micp-b01-043: Microscopy figure of S. mansoni egg asking for Biomphalaria snail intermediate host
+- micp-b01-044: Kato-Katz glycerol clearing + malachite green contrast in 24-hour soaked cellophane strips
+- micp-b01-045: Voges-Proskauer detects acetoin using 5% alpha-naphthol and 40% KOH
+- micp-b01-046: Aerotolerance testing (anaerobic BAP vs CO2 chocolate agar) confirms obligate anaerobes
+- micp-b01-047: Direct fluorescent antibody (dFA) on postmortem brain tissue as gold standard for rabies
+- micp-b01-048: SYBR Green qPCR melt-curve analysis distinguishing 83C amplicon from 71.5C NTC primer-dimer
+- micp-b01-049: RA 10173 & PRB Res. 72 s. 2022 prohibit releasing patient AFB/HIV results to employer without consent
+- micp-b01-050: Toxocara canis visceral larva migrans has negative stool O&P (larvae do not mature in humans)
+- micp-b01-051: Beta-lactam disk cartridge left without desiccant loses potency via moisture hydrolysis
+- micp-b01-052: Loa loa diurnal sheathed microfilaria with continuous nuclei to the tail tip
+- micp-b01-053: 68C heat-stable catalase test (M. tuberculosis negative vs rapid growers positive)
+- micp-b01-054: CLSI M11 disk diffusion not recommended for obligate anaerobes due to variable slow growth
+- micp-b01-055: Delayed room-temp sputum transport (>2 h) overgrows oral flora and kills S. pneumoniae/H. influenzae
+- micp-b01-056: Early-morning deep-cough sputum (plus stool) for Paragonimus westermani eggs
+- micp-b01-057: Triatomine (reduviid) bug stercorarian fecal transmission of Trypanosoma cruzi
+- micp-b01-058: PIDSR prompt notification and RITM referral for Vibrio cholerae O1 cluster
+- micp-b01-059: Diphyllobothrium latum spatulate scolex with two bothria and broader-than-long rosette proglottids
+- micp-b01-060: Quantitative BAL culture >=10^4 CFU/mL threshold (25 colonies on 0.001 mL loop)
