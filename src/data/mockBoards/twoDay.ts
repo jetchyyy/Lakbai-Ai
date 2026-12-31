@@ -5,7 +5,7 @@ import { twoDayPapers, type TwoDayBoardId } from '../../lib/twoDayBoards';
  * Two-day mock board papers (phle/board-01/pchem.json, pmle/board-01/devp.json, ...), each
  * loaded on demand in its own chunk. A board is listed once all its papers exist.
  */
-const files = import.meta.glob<{ default: Question[] }>('./{phle,pmle}/board-*/*.json');
+const files = import.meta.glob<{ default: Question[] }>('./{phle,pmle,crim}/board-*/*.json');
 
 const keyOf = (id: TwoDayBoardId, board: number, paper: string) => `./${id}/board-${String(board).padStart(2, '0')}/${paper.toLowerCase()}.json`;
 

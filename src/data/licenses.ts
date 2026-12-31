@@ -233,6 +233,9 @@ export const LICENSES: License[] = [
     blurb: 'A Criminologist Licensure Exam reviewer is on the way. Join the waitlist and be first in when it opens.',
     facts: ['All six CLE subjects', 'Try the free "Will I pass?" calculator', 'Coming soon'],
     waitlist: 'crim',
+    flag: 'criminology',
+    openBlurb: 'Board-style practice, flashcards, study games and 3-day mock boards for all six CLE subjects.',
+    openFacts: ['All six CLE subjects', 'Built on the Board of Criminology table of specifications', 'Mock boards scored by the RA 11131 rule'],
   },
   {
     id: 'drivers-license',

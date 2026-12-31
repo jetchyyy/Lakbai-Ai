@@ -455,6 +455,8 @@ describe('crisis messages', () => {
     'Explain suicidal ideation in major depressive disorder',
     'A client says "I want to die". What should the psychometrician do first?',
     'A patient reports I want to kill myself. What is the next step?',
+    'A hostage-taker says I want to kill myself. What should the negotiator do first?',
+    'A detainee told the jail officer I want to die. What is the proper response?',
     'I want to understand why people hurt themselves',
     'I am thinking about suicide risk factors for the exam',
     'This exam is killing me, I want to pass',

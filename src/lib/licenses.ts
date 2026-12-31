@@ -1,15 +1,15 @@
-import { TRACK_SWITCH_DAYS, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isTeachingTrack, type TrackId } from '../shared/sync-keys';
+import { TRACK_SWITCH_DAYS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isTeachingTrack, type TrackId } from '../shared/sync-keys';
 import type { Track } from './tracks';
 
 const MS_PER_DAY = 86_400_000;
 
 export interface LicenseGroup {
-  id: 'accounting' | 'healthcare' | 'teaching' | 'engineering' | 'government' | 'driving';
+  id: 'accounting' | 'healthcare' | 'teaching' | 'engineering' | 'government' | 'public-safety' | 'driving';
   label: string;
   tracks: Track[];
 }
 
-/** Groups available tracks into Accounting (CPALE + certifications), Healthcare (NLE, NCLEX-RN, PhLE, PmLE), Teaching (LET), Engineering (Civil, Electrical, Master Electrician, Mechanical), Government (Civil Service), and Driving (LTO Driver's License). */
+/** Groups available tracks into Accounting (CPALE + certifications), Healthcare (NLE, NCLEX-RN, PhLE, PmLE), Teaching (LET), Engineering (Civil, Electrical, Master Electrician, Mechanical), Government (Civil Service), Public Safety (Criminology), and Driving (LTO Driver's License). */
 export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
   const accounting = tracks.filter((t) => !isNonAccountingTrack(t.id));
   const healthcare = tracks.filter((t) => isHealthcareTrack(t.id));
@@ -22,6 +22,8 @@ export function groupTracks(tracks: readonly Track[]): LicenseGroup[] {
   if (engineering.length > 0) groups.push({ id: 'engineering', label: 'Engineering', tracks: engineering });
   const government = tracks.filter((t) => isGovernmentTrack(t.id));
   if (government.length > 0) groups.push({ id: 'government', label: 'Government', tracks: government });
+  const publicSafety = tracks.filter((t) => isCriminologyTrack(t.id));
+  if (publicSafety.length > 0) groups.push({ id: 'public-safety', label: 'Public Safety', tracks: publicSafety });
   const driving = tracks.filter((t) => isDrivingTrack(t.id));
   if (driving.length > 0) groups.push({ id: 'driving', label: 'Driving', tracks: driving });
   return groups;

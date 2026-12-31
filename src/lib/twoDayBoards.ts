@@ -3,14 +3,14 @@ import { boardResult, paperDone, secondsLeft, type BoardResult, type PaperProgre
 import { ALL_TRACKS } from './tracks';
 
 /**
- * Two-day mock boards (PhLE and PmLE): 3 fixed boards. Board 1 is free, Boards 2-3 need Pro;
+ * Mock boards sat over several days (PhLE and PmLE two, CLE three): 3 fixed boards. Board 1 is free, Boards 2-3 need Pro;
  * each board opens once the board before it is finished.
  * Items, timers, weights and the pass rule live in ALL_TRACKS[id].mock.
  */
 export const TWO_DAY_BOARD_COUNT = 3;
 export const TWO_DAY_FREE_BOARDS = 1;
 
-export type TwoDayBoardId = 'phle' | 'pmle';
+export type TwoDayBoardId = 'phle' | 'pmle' | 'crim';
 
 interface TwoDayConfig {
   storageKey: string;
@@ -31,6 +31,14 @@ function pmleRetakeNote({ average, below }: BoardResult<string>): string | null 
   const { passing, minPaper } = ALL_TRACKS.pmle.mock;
   if (average === null || average < passing || below.length === 0) return null;
   return `Under RA 10029 (Sec. 18), you don't repeat the whole exam in this case. You retake only ${below.join(' and ')} within two years, and need at least ${passing}% in ${below.length > 1 ? 'each of them' : 'it'}, not just ${minPaper}%.`;
+}
+
+/** IRR of RA 11131 Sec. 17: a high enough average with one or two low subjects is deferred, not failed. */
+function crimDeferredNote({ average, below }: BoardResult<string>): string | null {
+  const { passing, minPaper } = ALL_TRACKS.crim.mock;
+  if (average === null || average < passing || below.length === 0) return null;
+  if (below.length >= 3) return `Your average is enough, but failing three or more subjects counts as failing the whole exam (rules of RA 11131, Sec. 17).`;
+  return `On the real exam this result is deferred (rules of RA 11131, Sec. 17). You retake only ${below.join(' and ')}, once, within two years, and need at least 80% in ${below.length > 1 ? 'each of them' : 'it'}, not just ${minPaper}%.`;
 }
 
 export const TWO_DAY_BOARDS: Record<TwoDayBoardId, TwoDayConfig> = {
@@ -69,9 +77,29 @@ export const TWO_DAY_BOARDS: Record<TwoDayBoardId, TwoDayConfig> = {
     },
     resultNote: pmleRetakeNote,
   },
+  crim: {
+    storageKey: 'cpa-crim-mock-boards',
+    exam: 'Criminologist Licensure Exam',
+    unit: 'subject',
+    tiered: false,
+    days: [
+      { title: 'Day 1: CLAJ and LEAD', papers: ['CLAJ', 'LEAD'] },
+      { title: 'Day 2: CDIN and FSCI', papers: ['CDIN', 'FSCI'] },
+      { title: 'Day 3: CRIM and CORA', papers: ['CRIM', 'CORA'] },
+    ],
+    paperNames: {
+      CLAJ: 'Criminal Law and Jurisprudence',
+      LEAD: 'Law Enforcement Administration',
+      CDIN: 'Crime Detection and Investigation',
+      FSCI: 'Forensic Science',
+      CRIM: 'Criminology',
+      CORA: 'Correctional Administration',
+    },
+    resultNote: crimDeferredNote,
+  },
 };
 
-export const isTwoDayBoardId = (id: string): id is TwoDayBoardId => id === 'phle' || id === 'pmle';
+export const isTwoDayBoardId = (id: string): id is TwoDayBoardId => id === 'phle' || id === 'pmle' || id === 'crim';
 
 export const twoDayPapers = (id: TwoDayBoardId): SubjectCode[] => TWO_DAY_BOARDS[id].days.flatMap((d) => d.papers);
 

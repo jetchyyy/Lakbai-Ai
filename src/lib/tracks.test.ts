@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TRACKS, contentReady, trackForProfile, trackOf, tracksFor, trackOfSubject } from './tracks';
 import { hasMockBoards } from './mockNav';
-import { LET_MAJORS, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
+import { LET_MAJORS, isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isHealthcareTrack, isNonAccountingTrack, isPharmacyTrack } from '../shared/sync-keys';
 
 describe('trackForProfile', () => {
   it('returns only LGE and LPE for Elementary LET (null letMajor)', () => {
@@ -267,5 +267,52 @@ describe('drivers license migration', () => {
     expect(sql).toContain('new.track_before_dl := old.track;');
     expect(sql).toContain('new.track_before_dl := old.track_before_dl;'); // users can't set it
     expect(sql).toContain('interval \'30 days\'');
+  });
+});
+
+describe('crim (Criminologist Licensure Exam) track', () => {
+  const quizFiles = Object.keys(import.meta.glob('../data/quizzes/*.json'));
+  const shipped = ['claj', 'lead', 'cdin', 'fsci', 'crim', 'cora'].every((c) => quizFiles.includes(`../data/quizzes/${c}.json`));
+
+  it('has the six subjects, no calculator, weights and pass rule', () => {
+    const t = ALL_TRACKS.crim;
+    expect([t.name, t.short, t.issuer, t.calculator, t.splitsQuestionTypes]).toEqual(['Criminologist Licensure Exam', 'CLE', 'PRC Board of Criminology', 'none', false]);
+    expect(t.mock).toMatchObject({
+      papers: { CLAJ: 100, LEAD: 100, CDIN: 100, FSCI: 100, CRIM: 100, CORA: 100 },
+      paperMinutes: { CLAJ: 210, LEAD: 150, CDIN: 210, FSCI: 150, CRIM: 210, CORA: 150 },
+      weights: { CLAJ: 20, LEAD: 15, CDIN: 20, FSCI: 15, CRIM: 20, CORA: 10 },
+      passing: 75,
+      minPaper: 60,
+    });
+    expect(isCriminologyTrack('crim')).toBe(true);
+    expect(isNonAccountingTrack('crim')).toBe(true);
+    expect(isHealthcareTrack('crim')).toBe(false);
+    expect(hasMockBoards('crim')).toBe(true);
+    for (const code of t.subjects) expect(trackOfSubject(code).id).toBe('crim');
+  });
+
+  it('is gated, and shows with the flag only once its content has shipped', () => {
+    expect(tracksFor(null).some((t) => t.id === 'crim')).toBe(false);
+    expect(tracksFor({ nursing: true, psychometrician: true }).some((t) => t.id === 'crim')).toBe(false);
+    expect(tracksFor({ nursing: false, criminology: true }).some((t) => t.id === 'crim')).toBe(shipped);
+    expect(trackOf('crim').id).toBe(shipped ? 'crim' : 'cpa');
+  });
+});
+
+describe('criminology migration', () => {
+  const sql = Object.values(import.meta.glob<string>('../../supabase/migrations/20270102000000_criminology_track.sql', { query: '?raw', import: 'default', eager: true }))[0];
+
+  it('adds crim and keeps the earlier licenses and flags', () => {
+    for (const t of ['nle', 'nclex', 'let', 'civil', 'ree', 'rme', 'mech', 'phle', 'cse', 'pmle', 'dl', 'crim']) expect(sql).toContain(`'${t}'`);
+    for (const f of ['nursing', 'nclex', 'let', 'civil', 'electrical', 'mechanical', 'pharmacy', 'civil-service', 'psychometrician', 'drivers-license', 'criminology']) expect(sql).toContain(`'${f}'`);
+    expect(sql).toContain("('criminology_enabled', false) on conflict");
+    for (const f of ['pharmacy', 'civil_service', 'psychometrician', 'drivers_license', 'criminology']) expect(sql).toContain(`can_use_${f}(old.early_access, old.role)`);
+    for (const code of ['CLAJ', 'LEAD', 'CDIN', 'FSCI', 'CRIM', 'CORA']) expect(sql.split(`'${code}'`)).toHaveLength(3); // table check and sign-up trigger
+  });
+
+  it('keeps the free Driver\'s License moves', () => {
+    expect(sql).toContain("free_move := new.track = 'dl' or (old.track = 'dl' and old.track_before_dl is not null and new.track = old.track_before_dl)");
+    expect(sql).toContain('if not free_move then');
+    expect(sql).not.toMatch(/grant [^;]*track_before_dl/);
   });
 });

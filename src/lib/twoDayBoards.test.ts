@@ -79,3 +79,24 @@ describe('twoDayBoards (PmLE)', () => {
     }
   });
 });
+
+describe('three-day boards (Criminology)', () => {
+  const boards = twoDayBoards('crim');
+  const done = (score: number) => ({ answers: {}, startedAt: 0, finishedAt: 1, score, total: 100 });
+  const saved = (scores: number[]) => Object.fromEntries(boards.papers.map((p, i) => [p, done(scores[i])]));
+
+  it('covers six papers over three days, 600 items, not tiered', () => {
+    expect(boards.days.map((d) => d.papers)).toEqual([['CLAJ', 'LEAD'], ['CDIN', 'FSCI'], ['CRIM', 'CORA']]);
+    expect([boards.totalItems, boards.passAverage, boards.passMinimum, boards.tiered]).toEqual([600, 75, 60, false]);
+    expect(boards.seconds('CLAJ')).toBe(12600);
+    expect(boards.seconds('CORA')).toBe(9000);
+  });
+
+  it('explains a deferred result, and only that', () => {
+    const note = (scores: number[]) => boards.resultNote!(boards.result(saved(scores)));
+    expect(note([90, 90, 90, 90, 90, 59])).toMatch(/deferred.*only CORA.*at least 80%/s);
+    expect(note([100, 59, 100, 59, 100, 59])).toMatch(/three or more subjects/);
+    expect(note([80, 80, 80, 80, 80, 80])).toBeNull();
+    expect(note([60, 60, 60, 60, 60, 50])).toBeNull();
+  });
+});

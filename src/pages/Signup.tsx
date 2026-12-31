@@ -8,6 +8,7 @@ import {
   BookCheck,
   BookOpen,
   Brain,
+  Fingerprint,
   Car,
   Briefcase,
   Calculator,
@@ -49,12 +50,12 @@ import { PENDING_PROFILE_KEY, toApiProfile } from '../lib/sync';
 import { GoogleSignIn } from '../components/auth/GoogleButton';
 import { EmailCodeForm } from '../components/auth/EmailCodeForm';
 import { TermsConsent } from '../components/auth/TermsConsent';
-import { nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextPsychometricianSittings, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
+import { nextCriminologySittings, nextCseSittings, nextEngineeringSittings, nextLetSittings, nextMonths, nextPharmacySittings, nextPsychometricianSittings, nextSittings, type Profile, type ReviewerStatus } from '../lib/profile';
 import { groupTracks } from '../lib/licenses';
 import { letMajors, subjectsOf, trackForProfile, trackOf, tracksFor, useTracks, type Track, type TrackId } from '../lib/tracks';
 import { cn } from '../lib/utils';
 import { REF_CODE_RE, clearRefCode, normalizeRefCode, readRefCode, saveRefCode } from '../lib/referral';
-import { CSE_LEVELS, isEngineeringTrack, isGovernmentTrack, isNonAccountingTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack, DL_LEVELS, isDrivingTrack, type CseLevel, type DlLevel, type Features } from '../shared/sync-keys';
+import { CSE_LEVELS, isCriminologyTrack, isEngineeringTrack, isGovernmentTrack, isNonAccountingTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, isTeachingTrack, DL_LEVELS, isDrivingTrack, type CseLevel, type DlLevel, type Features } from '../shared/sync-keys';
 import { CSE_EXAM, cseItems } from '../lib/civilService';
 import { DL_EXAM, dlItems } from '../lib/driversLicense';
 import { DlExamDate } from '../components/common/DlExamDate';
@@ -64,7 +65,7 @@ const EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Option<T> = { value: T; label: string; hint?: string; icon?: LucideIcon };
 
-const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, phle: Pill, pmle: Brain, dl: Car, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog, cse: Landmark };
+const TRACK_ICONS: Record<TrackId, LucideIcon> = { cpa: Scale, ctt: Percent, ctb: Receipt, cb: BookCheck, cat: Calculator, nle: Stethoscope, nclex: Stethoscope, phle: Pill, pmle: Brain, crim: Fingerprint, dl: Car, let: GraduationCap, civil: HardHat, ree: Zap, rme: PlugZap, mech: Cog, cse: Landmark };
 const toTrackOption = (t: Track): Option<TrackId> => ({
   value: t.id,
   label: t.id === 'cpa' ? 'CPA Licensure Exam (CPALE)' : `${t.name} (${t.short})`,
@@ -86,6 +87,8 @@ const statusOptionsFor = (trackId: TrackId): Option<ReviewerStatus>[] => isDrivi
         ? 'Pharmacy student'
         : isPsychologyTrack(trackId)
           ? 'Psychology student'
+        : isCriminologyTrack(trackId)
+          ? 'Criminology student'
         : isTeachingTrack(trackId)
           ? 'Education student'
           : isEngineeringTrack(trackId)
@@ -279,7 +282,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
   const step = steps[stepIndex];
   const questionCount = steps.length - 1; // "done" is not a question
 
-  // CPALE: May/October; LET & Civil: March/September; electrical: April/September; mechanical: February/August; pharmacy: April/October; psychometrician: August; NLE/NCLEX: next 12 months; certifications: next 3 months.
+  // CPALE: May/October; LET & Civil: March/September; electrical: April/September; mechanical: February/August; pharmacy: April/October; psychometrician: August; criminology: February/August; NLE/NCLEX: next 12 months; certifications: next 3 months.
   const sittings = useMemo(
     () => {
       if (track.id === 'dl') return []; // no sittings: the person picks a date
@@ -288,6 +291,7 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
       if (isEngineeringTrack(track.id)) return nextEngineeringSittings(track.id);
       if (isPharmacyTrack(track.id)) return nextPharmacySittings();
       if (isPsychologyTrack(track.id)) return nextPsychometricianSittings();
+      if (isCriminologyTrack(track.id)) return nextCriminologySittings();
       if (isCse) return nextCseSittings();
       return isNursingTrack(track.id) ? nextMonths(new Date(), 12) : nextMonths();
     },
@@ -538,6 +542,8 @@ export const Signup: React.FC<{ mode?: 'signup' | 'complete' }> = ({ mode = 'sig
                         ? 'Where are you in your pharmacy journey?'
                         : isPsychologyTrack(track.id)
                           ? 'Where are you in your psychometrician journey?'
+                        : isCriminologyTrack(track.id)
+                          ? 'Where are you in your criminology journey?'
                         : isTeachingTrack(track.id)
                         ? 'Where are you in your teaching journey?'
                         : isEngineeringTrack(track.id)
@@ -831,6 +837,7 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
       if (isNursingTrack(a.track)) return `Hi, I'm Ody! Steady daily practice makes all the difference for the ${a.track === 'nclex' ? 'NCLEX-RN' : 'NLE'}.`;
       if (isPharmacyTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the PhLE.";
       if (isPsychologyTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the PmLE.";
+      if (isCriminologyTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the CLE.";
       if (isTeachingTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the LET.";
       if (isEngineeringTrack(a.track)) return "Hi, I'm Ody! Steady daily practice makes all the difference for the " + (a.track === 'civil' ? 'CELE.' : a.track === 'ree' ? 'REELE.' : a.track === 'mech' ? 'MELE.' : 'RMELE.');
       return a.track && a.track !== 'cpa' ? 'Nice pick. Certifications reward steady practice.' : "Hi, I'm Ody! A few taps and your review is set up.";
@@ -842,6 +849,7 @@ function tipFor(step: StepId, a: Answers, sittingLabel: (v?: string) => string |
       if (isNursingTrack(a.track)) return `${a.track === 'nclex' ? 'NCLEX' : 'NLE'} schedules vary by year. Your best guess is fine.`;
       if (isPharmacyTrack(a.track)) return 'The PhLE runs every April and October.';
       if (isPsychologyTrack(a.track)) return 'The PmLE runs once a year, usually in August.';
+      if (isCriminologyTrack(a.track)) return 'The CLE is usually held in February and August.';
       if (isTeachingTrack(a.track)) return 'The LET runs every March and September.';
       if (a.track === 'mech') return 'The MELE runs in February and August.';
       if (isEngineeringTrack(a.track)) return a.track === 'civil' ? 'The CELE is usually held in March and September.' : 'In 2026 the electrical exams were in April and September.';

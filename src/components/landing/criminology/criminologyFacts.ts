@@ -1,20 +1,21 @@
-import type { PaperFact } from '../engineering/papers';
+import { paperFacts, type PaperFact } from '../engineering/papers';
+import { ALL_TRACKS } from '../../../lib/tracks';
 
 /**
  * Official CLE subjects, items, hours, weights, dates and pass rule: docs/research/criminology/overview.md
  * (Board of Criminology Res. No. 02 s. 2024, the August 2026 program, PRC's 2027 schedule, IRR of RA 11131).
  */
-export const CRIMINOLOGY_FACTS: PaperFact[] = [
-  { code: 'CLAJ', name: 'Criminal Law and Jurisprudence', when: 'Day 1 · 8:00–11:30', items: 100, hours: 3.5, weight: 20 },
-  { code: 'LEAD', name: 'Law Enforcement Administration', when: 'Day 1 · 1:30–4:00', items: 100, hours: 2.5, weight: 15 },
-  { code: 'CDIN', name: 'Crime Detection and Investigation', when: 'Day 2 · 8:00–11:30', items: 100, hours: 3.5, weight: 20 },
-  { code: 'FSCI', name: 'Forensic Science', when: 'Day 2 · 1:30–4:00', items: 100, hours: 2.5, weight: 15 },
-  { code: 'CRIM', name: 'Criminology', when: 'Day 3 · 8:00–11:30', items: 100, hours: 3.5, weight: 20 },
-  { code: 'CORA', name: 'Correctional Administration', when: 'Day 3 · 1:30–4:00', items: 100, hours: 2.5, weight: 10 },
-];
+export const CRIMINOLOGY_FACTS: PaperFact[] = paperFacts('crim', [
+  { code: 'CLAJ', name: 'Criminal Law and Jurisprudence', when: 'Day 1 · 8:00–11:30' },
+  { code: 'LEAD', name: 'Law Enforcement Administration', when: 'Day 1 · 1:30–4:00' },
+  { code: 'CDIN', name: 'Crime Detection and Investigation', when: 'Day 2 · 8:00–11:30' },
+  { code: 'FSCI', name: 'Forensic Science', when: 'Day 2 · 1:30–4:00' },
+  { code: 'CRIM', name: 'Criminology', when: 'Day 3 · 8:00–11:30' },
+  { code: 'CORA', name: 'Correctional Administration', when: 'Day 3 · 1:30–4:00' },
+]);
 
 /** IRR of RA 11131, Sec. 17. */
-export const CRIMINOLOGY_PASSING = { average: 75, floor: 60, retake: 80 } as const;
+export const CRIMINOLOGY_PASSING = { average: ALL_TRACKS.crim.mock.passing, floor: ALL_TRACKS.crim.mock.minPaper!, retake: 80 };
 
 export const CRIMINOLOGY_DATES = {
   exam: '2-4 August 2027',

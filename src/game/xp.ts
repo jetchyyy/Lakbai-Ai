@@ -1,5 +1,5 @@
 import type { QuestionCategory } from '../types';
-import { isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, type TrackId } from '../shared/sync-keys';
+import { isCriminologyTrack, isDrivingTrack, isEngineeringTrack, isGovernmentTrack, isNursingTrack, isPharmacyTrack, isPsychologyTrack, type TrackId } from '../shared/sync-keys';
 
 export type RankId = 'reviewee' | 'staff' | 'senior' | 'manager' | 'partner' | 'cpa';
 
@@ -74,6 +74,16 @@ export const PSYCHOMETRICIAN_RANKS: Rank[] = [
   { id: 'cpa', name: 'Board-Ready RPm', minXp: 12000 },
 ];
 
+/** Criminology: career steps (game ranks, not real PNP or agency ranks). */
+export const CRIMINOLOGY_RANKS: Rank[] = [
+  { id: 'reviewee', name: 'Reviewee', minXp: 0 },
+  { id: 'staff', name: 'Criminology Intern', minXp: 500 },
+  { id: 'senior', name: 'Junior Investigator', minXp: 1500 },
+  { id: 'manager', name: 'Case Officer', minXp: 3500 },
+  { id: 'partner', name: 'Lead Investigator', minXp: 7000 },
+  { id: 'cpa', name: 'Board-Ready RCrim', minXp: 12000 },
+];
+
 /** Driver's License: licence-to-road steps (game ranks, not real LTO classifications). */
 export const DRIVING_RANKS: Rank[] = [
   { id: 'reviewee', name: 'Reviewee', minXp: 0 },
@@ -97,6 +107,7 @@ export const CIVIL_SERVICE_RANKS: Rank[] = [
 export function ranksFor(trackId?: TrackId): Rank[] {
   if (isGovernmentTrack(trackId)) return CIVIL_SERVICE_RANKS;
   if (isDrivingTrack(trackId)) return DRIVING_RANKS;
+  if (isCriminologyTrack(trackId)) return CRIMINOLOGY_RANKS;
   if (trackId === 'ree') return ELECTRICAL_RANKS;
   if (trackId === 'rme') return RME_RANKS;
   if (trackId === 'mech') return MECHANICAL_RANKS;

@@ -13,7 +13,7 @@ export type { TrackId };
 /** What a user reviews for: the CPA board exam, one technician certification, or the Nursing board exam. */
 export interface Track {
   /** In-app calculator; default 'basic' (the desk type PRC allows for CPALE). */
-  /** 'none': no calculator button (Civil Service, Driver's License). */
+  /** 'none': no calculator button (Civil Service, Criminology, Driver's License). */
   calculator?: 'basic' | 'scientific' | 'none';
   /** False when Theory / Problem Solving doesn't fit the exam: every topic is one kind, so the filter would only empty topics (Civil Service, Driver's License). */
   splitsQuestionTypes?: false;
@@ -248,6 +248,25 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
       weights: { DEVP: 20, ABNP: 20, IOPS: 20, PSAS: 40 },
     },
   },
+  // Items, times, weights and pass rule: docs/research/criminology/overview.md (IRR of RA 11131, Sec. 17). No calculators on exam day.
+  crim: {
+    id: 'crim',
+    name: 'Criminologist Licensure Exam',
+    short: 'CLE',
+    issuer: 'PRC Board of Criminology',
+    subjects: ['CLAJ', 'LEAD', 'CDIN', 'FSCI', 'CRIM', 'CORA'],
+    calculator: 'none',
+    splitsQuestionTypes: false,
+    mock: {
+      items: 100,
+      minutes: 210,
+      paperMinutes: { CLAJ: 210, LEAD: 150, CDIN: 210, FSCI: 150, CRIM: 210, CORA: 150 },
+      passing: 75,
+      minPaper: 60,
+      papers: { CLAJ: 100, LEAD: 100, CDIN: 100, FSCI: 100, CRIM: 100, CORA: 100 },
+      weights: { CLAJ: 20, LEAD: 15, CDIN: 20, FSCI: 15, CRIM: 20, CORA: 10 },
+    },
+  },
   // Lists all five subtests; trackForProfile narrows them (and the mock numbers) to the person's level.
   cse: {
     id: 'cse',
@@ -274,7 +293,7 @@ export const ALL_TRACKS: Record<TrackId, Track> = {
 };
 
 /** Tracks behind a feature flag: shown only to users whose `features` allow them. */
-const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician', dl: 'driversLicense' };
+const GATED: Partial<Record<TrackId, keyof Features>> = { nle: 'nursing', nclex: 'nclex', let: 'let', civil: 'civil', ree: 'electrical', rme: 'electrical', mech: 'mechanical', phle: 'pharmacy', cse: 'civilService', pmle: 'psychometrician', crim: 'criminology', dl: 'driversLicense' };
 
 const SUBJECTS = subjectsData as Subject[];
 const LIVE_CODES = new Set(SUBJECTS.map((s) => s.code));

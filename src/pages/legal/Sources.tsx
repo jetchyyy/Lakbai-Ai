@@ -59,6 +59,14 @@ const sections: LegalSection[] = [
           affiliated with PRC, and we don&rsquo;t use questions from actual exams or real test items, scoring keys or norm tables.
         </p>
         <p>
+          The Criminologist Licensure Exam (CLE) subjects, item counts and topics follow the <strong>Board of Criminology</strong>&rsquo;s
+          Resolution No. 02, Series of 2024, as amended by {site('https://www.prc.gov.ph/sites/default/files/2025-06%20published%20Amendments%20To%20Board%20Resolution%20No.%2002%20(S.%202024)%20in%20the%20Subject%20Area%20of%20Criminology.pdf', 'Resolution No. 06, Series of 2025')}. We
+          read the 2024 table from a review center&rsquo;s copy and matched its subjects and weights with PRC&rsquo;s{' '}
+          {site('https://www.prc.gov.ph/sites/default/files/Crim%20Program%20of%20Exam%20August%202026.pdf', 'August 2026 exam program')}, which also gives the times. The passing rule is in the{' '}
+          {site('https://www.prc.gov.ph/sites/default/files/2020-02%20published%20IRR.pdf', 'rules of RA 11131')}. We are not affiliated with PRC, the Board of Criminology or the PNP, and we don&rsquo;t use
+          questions from actual exams.
+        </p>
+        <p>
           The Civil Service Exam subtests, number of items, time limits and passing rating follow the <strong>Civil Service Commission</strong>&rsquo;s
           Examinee&rsquo;s Guide for the pen and paper test (July 2026). The CSC does not publish how many items each subtest has, so that
           split is our estimate, and our questions have four choices while the CSC answer sheet has five. We are not affiliated with the
