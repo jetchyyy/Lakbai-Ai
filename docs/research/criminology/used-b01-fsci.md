@@ -59,7 +59,7 @@
 - fsci-b01-057: drawing: the rim gripped by the extractor
 - fsci-b01-058: drawing: exclusion by number of lands
 - fsci-b01-059: drawing: double loop whorl type
-- fsci-b01-060: red filter darkens blue sky in black and white
+- fsci-b01-060: blue filter darkens a yellow stain in black and white
 - fsci-b01-061: drawing: same twist is consistency not identification
 - fsci-b01-062: drawing: plain arch has no ridge count
 - fsci-b01-063: acetylcysteine for acetaminophen overdose
