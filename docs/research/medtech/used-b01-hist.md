@@ -65,7 +65,7 @@
 - hist-b01-063: RA 9288 Sec. 6 7-day newborn screening limit for NICU infants
 - hist-b01-064: Chi-square test of independence for categorical HER2 vs tumor grade counts
 - hist-b01-065: Prolonged 6-week 10% NBF fixation masking IHC epitopes via excessive cross-linking
-- hist-b01-066: DOH AO 2021-0037 maximum 3-month referral duration for equipment breakdown
+- hist-b01-066: DOH AO 2021-0037 National Reference Laboratory (NRL) confirmatory testing and NEQAS role
 - hist-b01-067: Hereditary (germline DNA) vs congenital (present at birth) disease distinction
 - hist-b01-068: Acetone rapid dehydration for tiny urgent biopsies vs shrinkage/flammability
 - hist-b01-069: Fresh unfixed skeletal muscle biopsy in saline-dampened gauze on ice for ATPase/NADH-TR

@@ -22,14 +22,13 @@ def cche_b01_049():
 
 
 def cche_b01_050():
-    tc, hdl, tg = 6.20, 1.10, 2.64
-    return tc - hdl - (tg / 2.2)
+    tc_mmol, mw = 6.20, 386.65
+    return (tc_mmol * mw) / 10.0
 
 
 def cche_b01_069():
-    meas_osm, na, glu, bun = 328.0, 138.0, 108.0, 14.0
-    calc_osm = 2.0 * na + glu / 18.0 + bun / 2.8
-    return meas_osm - calc_osm
+    wt_kg, tbw_factor, na = 70.0, 0.60, 161.0
+    return tbw_factor * wt_kg * (na / 140.0 - 1.0)
 
 
 def cche_b01_071():
@@ -38,8 +37,8 @@ def cche_b01_071():
 
 
 def cche_b01_081():
-    na, k, cl, hco3 = 140.0, 4.6, 102.0, 16.0
-    return (na + k) - (cl + hco3)
+    ag, hco3 = 24.0, 18.0
+    return (ag - 12.0) / (24.0 - hco3)
 
 
 def cche_b01_085():
