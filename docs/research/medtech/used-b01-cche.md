@@ -49,7 +49,7 @@
 - cche-b01-047: Ionized calcium anaerobic handling preventing CO2 loss, pH rise, and falsely low iCa2+
 - cche-b01-048: Substrate depletion (hook effect) in extreme transaminase activity requiring dilution
 - cche-b01-049: Proficiency testing Standard Deviation Index (SDI / z-score) calculation
-- cche-b01-050: Friedewald LDL-C calculation in SI units (mmol/L, TG / 2.2)
+- cche-b01-050: Total cholesterol mmol/L to mg/dL conversion using MW 386.65 g/mol
 - cche-b01-051: Inner-ring 5-deiodinase converting T4 to inactive reverse T3 (rT3)
 - cche-b01-052: Renal 1-alpha-hydroxylase calcitriol activation stimulated by PTH
 - cche-b01-053: Two-level Levey-Jennings plot showing R_4s random error violation at Run 7
@@ -68,7 +68,7 @@
 - cche-b01-066: First-pass hepatic metabolism reducing oral drug bioavailability relative to IV dosing
 - cche-b01-067: Apo B-100 reflecting total atherogenic particle number when LDL-C and TG are discordant
 - cche-b01-068: CLRW deionization resin exhaustion raising conductivity and causing erratic ALP/Ca blanks
-- cche-b01-069: Serum osmolal gap calculation from measured osmolality, Na+, glucose, and BUN
+- cche-b01-069: Free water deficit calculation in hypernatremia from weight, TBW factor, and Na+
 - cche-b01-070: HPLC pump air bubbles or worn check-valves causing pressure fluctuations and RT shifts
 - cche-b01-071: Converting BUN (mg/dL) to blood urea (mg/dL) using MW 60.06 and 2N = 28.02
 - cche-b01-072: NFPA 704 white quadrant W-with-slash warning against water contact
@@ -80,7 +80,7 @@
 - cche-b01-078: Primary biliary cholangitis (elevated ALP/GGT, elevated IgM, positive AMA)
 - cche-b01-079: Late-night salivary cortisol screening for loss of nocturnal nadir in Cushing syndrome
 - cche-b01-080: Nephrotic syndrome SPEP pattern (low albumin, low gamma, prominent elevated alpha-2 band)
-- cche-b01-081: Anion gap with potassium calculation from Na+, K+, Cl-, and HCO3-
+- cche-b01-081: Delta ratio (delta AG / delta HCO3-) calculation in HAGMA
 - cche-b01-082: Cotlove coulometric-amperometric chloridometry generating Ag+ at constant rate
 - cche-b01-083: Beta-hydroxybutyrate enzymatic assay vs nitroprusside test missing it in DKA
 - cche-b01-084: Secondary (hypogonadotropic) hypogonadism (low testosterone with low/normal LH and FSH)
