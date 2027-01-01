@@ -1,7 +1,7 @@
 # Used ideas: BBSR Mock Board 1 (`b01-bbsr`)
 
 - bbsr-b01-001: Paroxysmal cold hemoglobinuria (Donath-Landsteiner biphasic IgG anti-P binding at 4C, lysing at 37C)
-- bbsr-b01-002: CDC HIV algorithm HIV-2 antibody differentiation confirmation (do not use HIV-1 RNA NAT)
+- bbsr-b01-002: Acute Hepatitis A (HAV) confirmation via anti-HAV IgM immunoassay
 - bbsr-b01-003: Cytokine redundancy (multiple cytokines exerting overlapping effects via shared receptor chains)
 - bbsr-b01-004: CA 15-3 (MUC1) for monitoring metastatic breast cancer therapy/recurrence, not screening
 - bbsr-b01-005: Drug-induced immune complex (innocent bystander) mechanism depositing C3d on DAT
@@ -11,7 +11,7 @@
 - bbsr-b01-009: ELISPOT assay for single-cell enumeration of IFN-gamma-secreting T cells
 - bbsr-b01-010: SYBR Green real-time PCR melt-curve analysis distinguishing specific amplicon Tm from primer-dimers
 - bbsr-b01-011: Single-donor apheresis platelets reducing donor exposure and HLA alloimmunization vs pooled
-- bbsr-b01-012: DOH HCWM4 (2020) liquid chemical waste into brown-lined container, never down the drain
+- bbsr-b01-012: DOH HCWM4 (2020) poorly segregated waste never re-sorted; treat entire bag as infectious yellow waste
 - bbsr-b01-013: Cryoprecipitate-reduced (cryo-poor) plasma indication for plasma exchange in TTP
 - bbsr-b01-014: BloodBankGrid — Major tube crossmatch (Donor 2 compatible + 2+ CC; Donor 1 invalid 0 CC)
 - bbsr-b01-015: Drug-induced lupus serology (anti-histone+, negative anti-dsDNA, normal C3/C4)
@@ -55,7 +55,7 @@
 - bbsr-b01-053: Coccidioides IgG complement fixation (CF) titer >=1:16 correlating with dissemination
 - bbsr-b01-054: Past resolved EBV serology (VCA-IgM-, VCA-IgG+, EBNA-1 IgG+) ruling out acute IM
 - bbsr-b01-055: Acid/glycine-HCl elution recovering bound IgG from DAT+ RBCs in delayed reaction
-- bbsr-b01-056: Anti-thyroglobulin autoantibodies causing falsely low immunometric thyroglobulin results
+- bbsr-b01-056: Chromogranin A (CgA) monitoring neuroendocrine/carcinoid tumors (PPIs cause false elevation)
 - bbsr-b01-057: Kernicterus (unconjugated bilirubin crossing neonatal BBB into basal ganglia in severe HDFN)
 - bbsr-b01-058: Western blot principle (SDS-PAGE MW separation, electrotransfer to membrane, serum probe)
 - bbsr-b01-059: Alternative complement pathway C3 convertase (C3bBb) stabilized by properdin
@@ -64,7 +64,7 @@
 - bbsr-b01-062: AABB donor oral temperature cutoff <=37.5C (temporary deferral for 37.9C + sore throat)
 - bbsr-b01-063: BloodBankGrid — Daily ABO reagent QC failure on B cells (quarantine vial, open new vial)
 - bbsr-b01-064: Type I interferons (IFN-alpha/beta) inducing antiviral state and upregulating MHC Class I
-- bbsr-b01-065: BloodBankGrid — Major crossmatch for anti-Jkb patient (dosage on heterozygous Donor 3, invalid CC on Donor 4)
+- bbsr-b01-065: BloodBankGrid — Subgroup A2 with IS-reactive anti-A1 incompatible with Group A1 donor, compatible with A2/O
 - bbsr-b01-066: AABB reissue rule (>10C RBC unit quarantine and discard, never reissue)
 - bbsr-b01-067: Anti-P1 IgM cold antibody in P2 individuals neutralized by soluble P1 substance
 - bbsr-b01-068: Th17 IL-17 deficiency in STAT3 hyper-IgE syndrome causing mucocutaneous candidiasis
@@ -80,3 +80,23 @@
 - bbsr-b01-078: BloodBankGrid — Rh phenotyping D+C+E+c+e+ corresponding to probable genotype R1R2 (DCe/DcE)
 - bbsr-b01-079: Immediate-spin/RT-only reactivity suggesting IgM cold-reactive antibodies (anti-M, -P1, -I)
 - bbsr-b01-080: Delayed post-donation vasovagal dizziness (lay supine, elevate legs, loosen clothing, monitor vitals)
+- bbsr-b01-081: BloodBankGrid — Partial D (D^VI) discrepancy (patient Anti-D 0 vs donor Anti-D 2+ at AHG, Rh control 0)
+- bbsr-b01-082: Sulfhydryl reagents (DTT, 2-ME) destroy Kell antigens by cleaving disulfide bonds
+- bbsr-b01-083: Westgard 10_x systematic positive bias on quantitative nephelometry IgG Levey-Jennings chart
+- bbsr-b01-084: T cells express HLA Class I only vs B cells expressing both Class I and Class II in crossmatch
+- bbsr-b01-085: HTLV-I/II supplemental Western blot or line immunoassay (LIA) after reactive EIA screen
+- bbsr-b01-086: High-dose biotin interference in streptavidin-biotin sandwich immunoassay causing falsely low result
+- bbsr-b01-087: Opsonization by C3b and IgG Fc accelerating phagocytosis via CR1 and Fc-gamma receptors
+- bbsr-b01-088: BloodBankGrid — Positive antibody screen (SC II 2+ at AHG) requiring full AHG crossmatch over IS
+- bbsr-b01-089: AABB irradiated RBC expiration (28 days from irradiation or original expiration, whichever is sooner)
+- bbsr-b01-090: Beta-2-microglobulin (B2M) + albumin for multiple myeloma International Staging System (ISS) prognosis
+- bbsr-b01-091: High-glycerol (40% w/v) RBC cryopreservation at <=-65C for up to 10 years (AABB)
+- bbsr-b01-092: BloodBankGrid — Antibody identification panel (Anti-E, 6 cells + AC, D/C/c/e/K/Fya/Fyb/Jka/Jkb excluded)
+- bbsr-b01-093: CH50 assay measures serum dilution lysing 50% of antibody-sensitized sheep RBCs (classical pathway)
+- bbsr-b01-094: Congenital toxoplasmosis confirmed by neonatal Toxoplasma IgM (fetal synthesis, does not cross placenta)
+- bbsr-b01-095: Immunofixation electrophoresis (IFE) identifying monoclonal M-protein heavy and light chains
+- bbsr-b01-096: Syphilis reinfection evidenced by >=4-fold RPR titer rise with persistently reactive TP-PA
+- bbsr-b01-097: Filarial circulating antigen ICT detects Wuchereria bancrofti antigen in daytime blood
+- bbsr-b01-098: Real-time RT-qPCR No-Template Control (NTC) amplification indicating contamination -> reject run
+- bbsr-b01-099: Neonatal exchange transfusion RBCs (<7 days old to limit K+, irradiated to prevent TA-GVHD)
+- bbsr-b01-100: WHO HLA molecular nomenclature (HLA-A*02:01 allele group and specific HLA protein)
