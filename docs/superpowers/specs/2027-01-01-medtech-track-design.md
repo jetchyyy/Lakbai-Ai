@@ -135,5 +135,9 @@ Quota is limited: run **at most 1–2 agents at a time**, and **commit every 20 
 | `BBSR` practice, 240 + study files | 2027-01-01 | blind check: 240 of 240 agreed, 6 items changed |
 | `HEMA` practice, 240 + study files | 2027-01-01 | blind check: 240 of 240 agreed, 19 items changed |
 | `CMIC` practice, 120 + study files | 2027-01-01 | blind check: 120 of 120 agreed, 19 items changed |
-| `MICP` practice, 240 + study files | 2027-01-01 | being checked |
-| Board 1, all six papers | being written | |
+| `MICP` practice, 240 + study files | 2027-01-01 | blind check: 240 of 240 agreed; 47 items changed by two checkers; the quota stopped the second, so the lead read the remaining items and the study files |
+| All six banks built into `src/data` | 2027-01-01 | used in the app as a signed-in student (mock data), desktop and phone, three 100-item papers clicked through, no errors |
+| Board 1 `CCHE`, `HIST` | 2027-01-01 | blind picks done; repeats, arithmetic and 40 items fixed; validators OK. The quota stopped the checker before it wrote item-by-item notes |
+| Board 1 `HEMA`, `CMIC`, `MICP` | 2027-01-01 | blind picks 100 of 100 agreed on each; **fix pass still to do** (repeats and weak options; `CMIC` and `MICP` fail the validator) |
+| Board 1 `BBSR` | 2027-01-01 | **not checked yet**; fails choice-bias, and 045 and 092 repeat `bbsr-115` |
+| Boards 2 and 3 | | |
