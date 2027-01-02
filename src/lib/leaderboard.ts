@@ -29,6 +29,9 @@ export interface LeaderboardResponse {
   me: LeaderboardEntry | null;
 }
 
+/** How many players the ranking lists. "Your standing" shows even below this. */
+export const LEADERBOARD_SIZE = 10;
+
 export const LEADERBOARD_BOARDS: {
   id: LeaderboardBoard;
   label: string;

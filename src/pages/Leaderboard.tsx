@@ -7,11 +7,12 @@ import { Button } from '../components/common/Button';
 import { rankForXp } from '../game/xp';
 import { SPECIES, stageFor, type PetSpecies } from '../game/pet';
 import { PetAvatar } from '../components/play/PetAvatar';
-import { trackOf, useTrack, useTracks, type TrackId } from '../lib/tracks';
+import { trackOf, useTrack } from '../lib/tracks';
 import {
   fetchLeaderboard,
   formatLeaderboardScore,
   LEADERBOARD_BOARDS,
+  LEADERBOARD_SIZE,
   type LeaderboardBoard,
   type LeaderboardEntry,
   type LeaderboardPet,
@@ -84,8 +85,8 @@ export const Leaderboard: React.FC = () => {
     return LEADERBOARD_BOARDS.find((x) => x.id === b)?.id ?? 'overall';
   });
   const [visiting, setVisiting] = useState<string | null>(null);
-  const tracks = useTracks();
-  const [trackFilter, setTrackFilter] = useState<TrackId | 'all'>(userTrack.id);
+  const [allTracks, setAllTracks] = useState(false);
+  const trackFilter = allTracks ? 'all' : userTrack.id;
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [me, setMe] = useState<LeaderboardEntry | null>(null);
   const [loading, setLoading] = useState(true);
@@ -97,7 +98,7 @@ export const Leaderboard: React.FC = () => {
     setError(null);
     fetchLeaderboard(board, trackFilter, (res) => {
       if (!active) return;
-      setEntries(res.entries);
+      setEntries(res.entries.slice(0, LEADERBOARD_SIZE));
       setMe(res.me);
       setLoading(false);
     })
@@ -134,31 +135,24 @@ export const Leaderboard: React.FC = () => {
           </p>
         </div>
 
-        {/* Track Filter Pills */}
+        {/* Everyone, or only the license this user is on */}
         <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setTrackFilter('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-              trackFilter === 'all'
-                ? 'bg-navy text-white dark:bg-blue-600'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-            }`}
-          >
-            All Tracks
-          </button>
-          {tracks.map((t) => (
+          {[
+            { all: true, label: 'All Tracks' },
+            { all: false, label: userTrack.short },
+          ].map((f) => (
             <button
-              key={t.id}
+              key={f.label}
               type="button"
-              onClick={() => setTrackFilter(t.id)}
+              aria-pressed={allTracks === f.all}
+              onClick={() => setAllTracks(f.all)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                trackFilter === t.id
+                allTracks === f.all
                   ? 'bg-navy text-white dark:bg-blue-600'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
-              {t.short}
+              {f.label}
             </button>
           ))}
         </div>
@@ -302,9 +296,11 @@ export const Leaderboard: React.FC = () => {
                             You
                           </span>
                         )}
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                          {entryTrack.short}
-                        </span>
+                        {allTracks && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {entryTrack.short}
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                         {rankTitle}

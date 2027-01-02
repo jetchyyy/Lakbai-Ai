@@ -796,7 +796,7 @@ async function route(request: Request, url: URL, env: Env, sb: SupabaseClient): 
         p_board: board,
         p_track: track,
         p_user_id: user.id,
-        p_limit: 25,
+        p_limit: 10,
       });
       if (error) throw new HttpError(400, 'Could not load leaderboard.');
       const res = (data ?? {}) as { entries?: unknown[]; me?: unknown };
