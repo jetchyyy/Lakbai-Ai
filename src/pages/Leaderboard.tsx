@@ -48,31 +48,45 @@ function PetVisit({ pet, open, size }: { pet: LeaderboardPet; open: boolean; siz
   );
 }
 
+/** Gold, silver and bronze for the top 3: the medal, the row's tint and edge, and the score. */
+const PODIUM: Record<number, { icon: typeof Crown; medal: string; row: string; score: string }> = {
+  1: {
+    icon: Crown,
+    medal: 'from-[#fff0a8] via-[#f5c02c] to-[#c98a00] text-[#5c3d00] ring-[#f5c02c]/50',
+    row: 'border-l-[#f5c02c] from-[#f5c02c]/25 dark:from-[#f5c02c]/15',
+    score: 'text-[#8a5c00] dark:text-[#ffd95a]',
+  },
+  2: {
+    icon: Medal,
+    medal: 'from-[#ffffff] via-[#c9d1db] to-[#8b97a6] text-[#36414f] ring-[#c9d1db]/50',
+    row: 'border-l-[#aab5c2] from-[#aab5c2]/25 dark:from-[#aab5c2]/15',
+    score: 'text-[#4d5a6a] dark:text-[#dbe2ea]',
+  },
+  3: {
+    icon: Medal,
+    medal: 'from-[#f6c9a0] via-[#cd7f32] to-[#8a4b14] text-[#3d1d02] ring-[#cd7f32]/50',
+    row: 'border-l-[#cd7f32] from-[#cd7f32]/20',
+    score: 'text-[#8a4b14] dark:text-[#eda666]',
+  },
+};
+
 function RankMedal({ rank }: { rank: number }) {
-  if (rank === 1) {
+  const podium = PODIUM[rank];
+  if (!podium) {
     return (
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
-        <Crown className="w-4 h-4" />
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-xs font-extrabold text-slate-400 dark:text-slate-500">
+        #{rank}
       </span>
     );
   }
-  if (rank === 2) {
-    return (
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-        <Medal className="w-4 h-4" />
-      </span>
-    );
-  }
-  if (rank === 3) {
-    return (
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400">
-        <Medal className="w-4 h-4" />
-      </span>
-    );
-  }
+  const Icon = podium.icon;
   return (
-    <span className="inline-flex h-8 w-8 items-center justify-center text-xs font-extrabold text-slate-400 dark:text-slate-500">
-      #{rank}
+    <span
+      role="img"
+      aria-label={`Rank ${rank}`}
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ring-2 shadow-sm ${podium.medal}`}
+    >
+      <Icon className="w-[18px] h-[18px]" strokeWidth={2.5} />
     </span>
   );
 }
@@ -262,9 +276,10 @@ export const Leaderboard: React.FC = () => {
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {entries.map((entry) => {
               const entryTrack = trackOf(entry.track);
+              const podium = PODIUM[entry.rank];
               const rankTitle = rankForXp(entry.xp, entryTrack.id).rank.name;
               return (
-                <li key={entry.userId} className={entry.isMe ? 'bg-blue-50/60 dark:bg-blue-950/25' : ''}>
+                <li key={entry.userId} className={`border-l-4 ${podium ? `bg-gradient-to-r to-transparent ${podium.row}` : 'border-l-transparent'} ${entry.isMe ? 'bg-blue-50/60 dark:bg-blue-950/25' : ''}`}>
                 <div
                   className={`px-5 py-3.5 flex items-center justify-between gap-4 ${entry.pet ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40' : ''}`}
                   {...(entry.pet
@@ -308,7 +323,7 @@ export const Leaderboard: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="font-display font-extrabold text-sm md:text-base text-slate-900 dark:text-slate-50">
+                    <span className={`font-display font-extrabold text-sm md:text-base ${podium?.score ?? 'text-slate-900 dark:text-slate-50'}`}>
                       {formatLeaderboardScore(board, entry.score)}
                     </span>
                   </div>
