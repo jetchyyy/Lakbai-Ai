@@ -60,6 +60,7 @@ import {
 } from './hitpay';
 import { cleanSettings } from '../src/shared/mpRoom';
 import { NONCE_COOKIE, STATE_COOKIE, buildGoogleAuthUrl, exchangeCode, oauthCookie, randomToken, readCookie, safeEqual, sha256Hex } from './googleAuth';
+import { staticFallback } from './staticFallback';
 import { EXAM_MONTH_RE, isWaitlistLicense, type WaitlistBody, type WaitlistEntry } from '../src/shared/waitlist';
 import { ROOM_CODE_ALPHABET, ROOM_CODE_RE, type CreateRoomBody, type RoomKind } from '../src/shared/multiplayer';
 import { AI_DAILY_LIMIT, AI_KB_PREFIX, AI_MESSAGE_MAX, AI_MODES, type AiExplainBody, type AiExplainResponse, type AiMode, type AiStatus } from '../src/shared/aiTutor';
@@ -128,7 +129,7 @@ export default {
     const url = new URL(request.url);
     // Ask Ody's private question bank: only the Worker reads it (through ASSETS), never the public.
     if (url.pathname.startsWith(AI_KB_PREFIX)) return new Response('Not found', { status: 404 });
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith('/api/')) return staticFallback(request, env.ASSETS);
 
     const cookies: string[] = [];
     try {
